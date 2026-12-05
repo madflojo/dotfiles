@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     groups:
       github-actions:
         patterns:
@@ -11,7 +11,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     groups:
       validation-tools:
         patterns:
@@ -19,7 +19,7 @@ updates:
   - package-ecosystem: npm
     directory: /.github/commitlint
     schedule:
-      interval: weekly
+      interval: daily
     commit-message:
       prefix: ci
       include: scope
