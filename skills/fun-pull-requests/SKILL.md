@@ -214,6 +214,15 @@ gh pr create --draft ...
 
 Prefer `gh` for the actual PR creation, but handle failures cleanly.
 
+The user's explicit authorization to publish this PR survives a transport change
+for the same repository, branch, base, and reviewed content. An authentication
+failure does not require another publication confirmation. Use an available
+authorized connector or browser when appropriate; a permission denial still
+requires its stated resolution and must not be bypassed through another tool.
+Before retrying an ambiguous create, inspect remote state for the exact
+head/base
+to avoid duplicates. Read back the created PR through the successful transport.
+
 If `gh pr create` fails:
 
 1. Read the error and determine whether it is caused by auth, missing remote
@@ -233,6 +242,24 @@ Reasonable fallbacks:
   creation itself
 
 Avoid `/tmp` if the environment may be sandboxed or ephemeral.
+
+## Follow-up handoff
+
+After creation, record the verified PR URL, repository, head/base, originating
+chat, requested outcome, accountable follow-up owner, allowed actions and their
+human authority, next check, and stopping condition. Reuse an existing
+authorized
+owner or schedule; do not create a schedule or expand a manager's repository
+scope implicitly. The originating chat retains responsibility until a transfer
+is accepted. Creating a PR does not grant ongoing repair or merge permission.
+
+When available, use `work-follow-up` for registration and subsequent
+inspections.
+This skill remains standalone: otherwise record those fields in existing durable
+chat history or authorized storage and report the gap. Confirm owner acceptance
+and a covering wake mechanism before saying follow-up is configured; call it
+active only after a verified inspection covers the PR. If no ongoing mechanism
+exists, explicitly report “PR opened; no ongoing follow-up configured.”
 
 ## Title and Body Rules
 
@@ -292,3 +319,5 @@ When helping the user, provide:
 - the proposed PR body
 - whether the PR should be draft or ready, with reasoning
 - the exact `gh pr create` command if the user wants to run or review it
+- after creation, the verified PR URL and follow-up owner/status, next check,
+  and any missing authorization or monitoring mechanism
