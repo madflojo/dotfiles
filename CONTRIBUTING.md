@@ -41,8 +41,9 @@ skills. The three development skills stay within `0.x`, as described in the
 `chore`, `ci`, and `test` changes normally do not request a release.
 
 Review the latest head and the **Skill validation** check before merging.
-Review Dependabot PR diffs and CI just like other changes. Weekly grouped
-updates cover GitHub Actions and the locked npm validation tools. Action
+Review Dependabot PR diffs and CI just like other changes. Grouped updates
+run daily (Monday through Friday) for GitHub Actions and the locked npm
+validation tools. Action
 references use immutable commit pins with version annotations; Dependabot
 updates those references. No automatic merging is configured.
 
