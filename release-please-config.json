@@ -62,6 +62,15 @@
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
       "bump-minor-pre-major": true
+    },
+    "skills/work-follow-up": {
+      "release-type": "simple",
+      "component": "work-follow-up",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
     }
   }
 }
