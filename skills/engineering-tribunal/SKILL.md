@@ -1,6 +1,6 @@
 ---
 name: engineering-tribunal
-description: Facilitate independent, risk-shaped sub-agent reviews of consequential engineering decisions, designs, contracts, and readiness claims. Use for a tribunal, review board, or multidisciplinary review; scale ordinary artifact reviews to their risks.
+description: Facilitates independent, risk-shaped sub-agent reviews of consequential engineering decisions, designs, contracts, and readiness claims. Use for a tribunal, review board, or multidisciplinary review; scale ordinary artifact reviews to their risks.
 ---
 
 # Engineering Tribunal

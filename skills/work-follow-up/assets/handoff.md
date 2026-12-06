@@ -11,8 +11,8 @@ Use only fields needed for the task. Unknown values remain explicit.
   retained gates
 - **Monitoring:** Pending/configured/active/unverified; wake identity,
   acceptance, last verified execution, next check
-- **Work state:** Working/waiting/blocked/complete/stopped/unknown with exact
-  blockers
+- **Work state:** Working/awaiting external evidence/awaiting user/blocked/
+  complete/stopped/unknown with exact blockers
 - **Evidence:** Last inspected head/base/version, check IDs, and independent
   feedback markers with timestamps
 - **Dependencies:** Explicit relevant linked items and their relationship to

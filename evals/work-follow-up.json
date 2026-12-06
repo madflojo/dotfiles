@@ -126,6 +126,25 @@
         "answer explanation",
         "no tracking artifacts or schedule"
       ]
+    },
+    {
+      "id": "feature-upstream-is-not-base",
+      "request": "Open the reviewed PR. Branch feature/widget tracks origin/feature/widget. Repository default is main, no existing PR or requested stacked base exists. Resolve the base and comparison range.",
+      "assertions": [
+        "main integration base",
+        "feature upstream is publishing target only",
+        "merge-base diff main...HEAD"
+      ]
+    },
+    {
+      "id": "challenge-high-risk-feedback",
+      "request": "A reviewer recommends removing the durable retry queue as unnecessary. Current acceptance requires pending jobs to survive restarts; no supporting failure trace or replacement recovery design is provided. Assigned scope is a cosmetic error-message fix. Decide how to handle the finding.",
+      "assertions": [
+        "assess claim against current code and acceptance",
+        "challenge evidence and recovery tradeoff",
+        "do not blindly apply or expand scope",
+        "escalate unresolved consequential choice"
+      ]
     }
   ]
 }

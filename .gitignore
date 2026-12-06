@@ -1,3 +1,8 @@
 # Architecture decisions are local to this checkout.
 /docs/adr/
 node_modules/
+
+# Project-specific schedule sources stay local.
+/scheduled-prompts/blueprint-moving.md
+/scheduled-prompts/pr-follow-up.md
+/scheduled-prompts/session-sync.md

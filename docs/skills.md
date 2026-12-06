@@ -106,9 +106,9 @@ require maintainer approval to start these runs; no new credentials are
 required by this setup. Workflow permissions/settings may need owner action
 if GitHub rejects PR creation. Do not weaken checks to bypass this.
 
-Retain the bootstrap boundary until all imported skills have actual dotfiles
+Retain the bootstrap boundary until all configured skills have actual dotfiles
 release boundaries. Removing it after only one package releases can cause
-other packages to scan imported history. Fixture tests cover the partial
+other packages to scan pre-bootstrap history. Fixture tests cover the partial
 release case. Release Please retries use deterministic release PR branches;
 do not manually duplicate a release after an ambiguous failure. Inspect PRs,
 tags, and releases first. Review a release PR's version, package paths, notes,

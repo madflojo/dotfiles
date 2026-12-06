@@ -23,3 +23,14 @@ requested exploratory review may proceed with gaps explicitly declared, without
 claiming readiness. Missing checker tooling is an evidence gap, not a passing
 result. This preflight does not prove semantic adequacy, security, reviewer
 agreement, or human approval.
+
+## Examples
+
+- **Input:** An implementation-ready packet references a mandatory fixture ID
+  absent from the catalog.
+  **Result:** Report the missing fixture and block readiness dispatch. Fix it
+  within existing authority and rerun the affected checks before freezing.
+- **Input:** The user explicitly requests an exploratory contract review while
+  fixture ownership is unresolved.
+  **Result:** Declare that gap in the packet and review the available contract;
+  leave implementation readiness unverified. Existing round limits still apply.
