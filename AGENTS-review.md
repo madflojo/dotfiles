@@ -9,75 +9,122 @@
 
 ## Independent review stages
 
-Require one independent adversarial sub-agent review at each applicable major stage before dependent work proceeds:
+Use the installed `engineering-tribunal` skill for required independent reviews.
+This policy owns checkpoints and minimum review levels; the skill owns reviewer
+selection, execution, evidence handling, consensus, and bounded revision.
+Follow explicit repository rules first. The table is standing authorization to
+run a panel within the requested work; do not ask again merely to select one.
 
-| Group | Review stage | Lens |
-| --- | --- | --- |
-| Shape and plan | Scope and acceptance criteria | Product Owner |
-| Shape and plan | Architecture at each applicable layer | Systems architect |
-| Shape and plan | Contracts and consumer guarantees | Senior engineer |
-| Shape and plan | Delivery sequencing | Team Lead |
-| Build and verify | Refined contracts that introduce a meaningful boundary or risk | Senior engineer |
-| Build and verify | Completed increment | Senior engineer or SRE |
-| Build and verify | Delivery readiness | Reviewer or approver |
+| Checkpoint | Minimum level |
+| --- | --- |
+| Substantive proposal before user choice/approval | Panel |
+| Scope and acceptance criteria | Focused |
+| Architecture at an applicable layer | Focused |
+| Consequential architecture choice | Panel |
+| Contracts before dependent work | Focused |
+| Delivery sequencing | Focused |
+| Completed code increment | Focused |
+| UI, writing, diagrams, or documentation | Focused |
+| Consequential/cross-scope readiness claim | Panel |
+| Other delivery/readiness claim | Focused |
+| Material change to reviewed inputs | Reassess affected level |
 
-Challenge assumptions, simplicity, failure paths, evidence gaps, and residual risks. Use the SRE review where P.R.O.M.S. applies. Use the [evidence checkpoints](AGENTS-validation.md#evidence-checkpoints) alongside review. Combine applicable reviews for small, reversible changes or when the same unchanged artifact supports increment verification and delivery readiness. Do not review every test or edit. Small changes do not need a review panel or an ADR unless the ADR criteria apply.
+For contracts, code, UI, writing, diagrams, and documentation, require a panel
+when multiple material concerns need independent perspectives. Scope review
+protects user value; architecture protects boundaries/failure; contracts protect
+consumer guarantees; delivery protects feasibility/ownership; completed work
+protects correctness, audience needs and maintenance. All readiness claims
+require evidence and unresolved-risk assessment.
+
+Multiple material concerns means distinct risks needing independent
+perspectives: correctness plus recovery/security; interaction plus accessibility
+and copy; or subject accuracy plus argument, voice, and reader comprehension.
+Impact and required expertise override diff size. Routine edits, clarification
+questions, and rough collaborative thinking do not require full panels.
+
+Review substantive recommendations before presenting them for user choice or
+approval. The author reconciles supported findings and revises within existing
+intent; reviewers advise and never acquire approval authority. Expose unresolved
+user preferences, constraints, and risk decisions rather than silently choosing.
+Exploratory discussion may proceed with declared unknowns; do not imply
+implementation readiness from agreement on a direction.
+
+Mandatory coverage remains mandatory at either level: include Security for
+material security impact and an independent SRE for applicable P.R.O.M.S. work.
+Use the same SRE review to satisfy overlapping obligations; do not add a duplicate
+review. A narrow concern can use focused review when one reviewer covers all
+required risks. Design review does not replace completed-artifact review.
+Reuse evidence across overlapping checkpoints only while target, criteria, and
+evidence remain unchanged. Do not review every test or edit.
+
+If the skill is missing, check the current catalog/installed inventory once.
+Mandatory independent review does not disappear: use an independent reviewer
+with intent, target, criteria, risks, and evidence where possible. Disclose direct
+review when sub-agents are unavailable; a required independent panel remains
+pending. Missing mandatory guidance blocks dependent readiness, not harmless
+analysis. Keep independent judgment, executed verification, consumer feedback,
+and human authorization separate.
 
 ## Reviewer persona index
 
-Select personas by decision or risk, not file type. They apply to requirements, architecture, contracts, plans, code, tests, operations, and documentation.
+The skill's perspectives and routing references are the maintained persona
+catalog. Select lenses by affected decision, risk, authority, and audience, not
+file type. A lens is not a reviewer count or a real stakeholder. Preserve actual
+consumer feedback as a separate checkpoint; agent role-play cannot establish
+human usability or replace required stakeholder participation.
 
-- A lens is a perspective, not a separate agent requirement. Use the independent stages and P.R.O.M.S. rules to determine required reviews.
-- Give adversarial reviewer sub-agents the requirements, constraints, relevant artifact or diff, and verification evidence in fresh context, without the author's reasoning history. Ask them to challenge assumptions, find counterexamples and failure paths, and report evidence-backed findings by severity; do not ask them merely to confirm the approach.
-- Use one reviewer at each required review stage, combining relevant lenses where practical. Design review does not replace review of the completed implementation. Reuse the stage's SRE review for P.R.O.M.S.; do not create duplicate reviews. Reviewers do not spawn reviewers. Use a panel only when the user explicitly requests it.
-- Keep reviewers read-only. The author reconciles findings with requirements and evidence, fixes in-scope issues, and escalates unresolved material decisions. If sub-agents are unavailable, perform a direct review and disclose the limitation.
+## Non-functional requirements: P.R.O.M.S
 
-| Lens | Review focus |
-| --- | --- |
-| Junior engineer | Missing context, undefined terms, onboarding clarity, and steps that assume hidden knowledge. |
-| Senior engineer | Correctness, maintainability, testability, operational tradeoffs, and needless complexity. |
-| Principal Engineer | Organization-wide technical direction, durable standards, leverage, systemic risk, and long-term evolution. |
-| Team Lead | Delivery feasibility, ownership, sequencing, team practices, support load, and day-to-day execution. |
-| Systems architect | Boundaries, dependencies, failure modes, scalability, and decision consequences. |
-| Enterprise Architect | Enterprise standards, cross-domain dependencies, reuse, governance, and target-state alignment. |
-| Security or compliance | Data handling, permissions, misuse cases, controls, and auditability. |
-| Operator or SRE | Deployment, observability, recovery, support burden, and degraded behavior. |
-| Product Owner | User value, priority, acceptance criteria, scope, and product tradeoffs. |
-| Business stakeholder | Outcomes, scope, priorities, risks, and decision clarity without implementation noise. |
-| Business Strategy | Strategic alignment, market and financial impact, opportunity cost, and portfolio implications. |
-| VP Engineering | Organizational outcomes, investment, delivery risk, staffing, and sustainable execution at scale. |
-| External Customer | Usability, reliability, clarity, trust, and the real experience of consuming the product or service. |
-| Reviewer or approver | Evidence, acceptance criteria, traceability, unresolved risk, and readiness. |
+- Treat non-functional requirements as measurable product requirements and
+  protect them from incremental degradation.
+- Assess every category for system-design ADRs; explain inapplicable categories.
+  For significant code changes assess affected categories. Significance means
+  impact on performance, concurrency, recovery, integrity, security, or
+  operations, not diff size. Skip routine documentation/formatting and small
+  work without material non-functional impact. System-design ADRs qualify
+  because they define behavior.
+- Carry ADR criteria through plans, acceptance checks, and verification. Review
+  affected criteria per implementation increment, even small ones; verify the
+  full set before overall completion. Significant implementations without ADRs
+  also require this checkpoint.
+- Require one fresh independent SRE reviewer at each applicable design or
+  implementation stage for system-design ADRs, their implementation, and
+  significant code changes. It may be a focused reviewer or a panel member.
+  Supply requirements, affected P.R.O.M.S. criteria/evidence, and design/diff.
+  This fulfills the SRE/independent-review obligation; no duplicate pass.
+  If unavailable, disclose direct review and missing independent coverage.
+- Record measurable acceptance, representative operating/failure conditions,
+  completed evidence or planned checks, residual risks, and ongoing validation
+  ownership/cadence. Planned checks are not completed evidence.
+- Set separate Reliability targets/evidence for Availability and Resiliency.
+  Use P.R.O.M.S. as the non-functional critical-thinking pass; avoid duplication.
 
-## Non-functional requirements: P.R.O.M.S.
-
-- Treat non-functional requirements as product requirements: measurable early and protected from incremental degradation.
-- Assess all P.R.O.M.S. categories for system-design ADRs; explain inapplicable categories. For significant code changes, assess materially affected categories. Significance means impact on performance, concurrency, recovery, integrity, security, or operations, not diff size.
-- Skip routine documentation, formatting, and small changes without material non-functional impact. System-design ADRs qualify because they define behavior.
-- Carry ADR criteria into plans, acceptance checks, and verification. Review affected criteria per implementation increment, even small ones; verify the full set before declaring overall completion. Significant implementations without ADRs also require this checkpoint.
-- Use exactly one fresh-context SRE sub-agent at each applicable design or implementation review stage for system-design ADRs, their implementations, and significant code changes. Give it requirements, P.R.O.M.S. evidence, and the design/diff. This fulfills independent review; do not add duplicate reviewers. Reviewers never spawn reviewers. If unavailable, review directly and disclose the limitation.
-- Record measurable acceptance criteria, representative operating/failure conditions, evidence or planned checks, and residual risks. Name ownership and cadence for ongoing validation. Distinguish planned checks from completed evidence.
-- Provide separate targets and evidence for Reliability's Availability and Resiliency. Use P.R.O.M.S. as the critical-thinking pass's non-functional evidence; do not duplicate the narrative.
-
-| Classification | Review focus |
-| --- | --- |
-| Performance | Latency, throughput, capacity, and resource efficiency under normal, peak, and degraded conditions; use representative testing to prevent regressions. |
-| Reliability | Assess availability and resiliency separately. **Availability** detects failure, routes around it, and keeps the service reachable. **Resiliency** handles in-flight work, determines how processing continues or recovers, and preserves correctness. |
-| Observability | Metrics, logs, traces, events, health, and readiness signals needed to detect problems, diagnose causes, verify recovery, and operate the system. |
-| Maintainability | Clear ownership and contracts, low coupling, isolated change, understandable code and design, effective tests, operability, and safe evolution. |
-| Security | Authentication, authorization, confidentiality, integrity, secrets, input and dependency risk, abuse cases, auditability, and applicable compliance controls. |
+- **Performance:** latency, throughput, capacity, resource efficiency under
+  normal, peak and degraded conditions; representative regression tests.
+- **Reliability:** Availability detects/routes around failure and keeps service
+  reachable. Resiliency continues/recovers in-flight work correctly.
+- **Observability:** metrics, logs, traces, events, health/readiness signals for
+  detection, diagnosis, recovery verification and operation.
+- **Maintainability:** ownership, contracts, low coupling, isolated change,
+  clarity, effective tests, operability and safe evolution.
+- **Security:** authentication, authorization, confidentiality, integrity,
+  secrets, input/dependency risk, abuse, auditability and applicable compliance.
 
 ## Quality gates
 
-Before presenting or recommending approval of a non-trivial plan/design or declaring any implementation, review, or comparable deliverable complete, assess:
+Before recommending approval of a non-trivial proposal/design or declaring a
+comparable deliverable complete, assess maintainability (ownership, coupling,
+clarity, testing, operations, future cost), simplicity (simplest viable option
+and justified complexity), and failure/misuse/degradation paths. Use applicable
+P.R.O.M.S. evidence. Prevent or mitigate avoidable in-scope failure. State each
+material residual risk, recommend acceptance/rejection with reasons, and
+identify competent ownership. Continue safe investigation; escalate unacceptable
+risks requiring user choice, authority, or expanded scope.
 
-- **Maintainability:** ownership, coupling, clarity, testability, operations, and future change cost, using available evidence and applicable P.R.O.M.S.
-- **Simplicity:** identify the simplest viable option and justify added complexity.
-- **Failure analysis:** identify failure, misuse, and degradation paths using relevant evidence, including applicable Reliability/Security. Prevent or mitigate avoidable failures within scope.
-- **Risk decision:** state each material residual risk, recommend acceptance or rejection for each, and explain why. Continue safe investigation/mitigation; escalate unacceptable risks requiring user choice, authority, or expanded scope.
-
-After implementation and tests, use `simplify-and-harden` on the task's diff only: remove noise, improve names/control flow, check error/security boundaries, and avoid unrelated refactors. For docs-only work, check clarity, jargon, audience, and duplication instead.
-
-Follow [independent review stages](#independent-review-stages); use SRE when P.R.O.M.S. applies. Combine applicable stages for small changes. Do not duplicate reviewers; panels require explicit user request.
-
-Fix in-scope Critical and Important findings before completing authorized changes. In read-only reviews, report and explicitly escalate them without editing. Rerun relevant checks after fixes; never claim success without fresh evidence.
+After implementation/tests, use `simplify-and-harden` on the task diff only;
+avoid unrelated refactors. For docs-only work, check clarity, jargon, audience,
+and duplication. Follow the required review checkpoints above. Fix supported
+in-scope Critical and Important findings before completing authorized changes;
+in read-only work, report/escalate them without editing. Rerun affected checks
+after fixes and ensure reviews/evidence cover the delivered revision. Never
+report blocked or unrun verification as success.
