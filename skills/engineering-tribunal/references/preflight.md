@@ -19,9 +19,13 @@ where available. Record commands, revision, results, and unavailable checks.
 
 For a readiness review, unresolved mandatory input gaps block dispatch as a
 complete implementation-ready packet. Fix authorized gaps first. A specifically
-requested exploratory review may proceed with gaps explicitly declared, without
-claiming readiness. Missing checker tooling is an evidence gap, not a passing
-result. This preflight does not prove semantic adequacy, security, reviewer
+requested exploratory review may defer readiness-only inputs outside its declared
+assessment scope. Record each deferral, owner, and resulting claim limit. All
+sources mandatory to the exploratory assessment must still be present and
+verified before dispatch under the reviewer contract; declaring a missing
+mandatory source does not waive that requirement. Missing checker tooling is
+an evidence gap, not a passing result. This preflight does not prove semantic
+adequacy, security, reviewer
 agreement, or human approval.
 
 ## Examples
@@ -31,6 +35,7 @@ agreement, or human approval.
   **Result:** Report the missing fixture and block readiness dispatch. Fix it
   within existing authority and rerun the affected checks before freezing.
 - **Input:** The user explicitly requests an exploratory contract review while
-  fixture ownership is unresolved.
-  **Result:** Declare that gap in the packet and review the available contract;
-  leave implementation readiness unverified. Existing round limits still apply.
+  readiness-only fixture ownership is unresolved.
+  **Result:** Record the deferral and its owner; verify every source required
+  for the exploratory contract assessment, then dispatch within that scope.
+  Leave implementation readiness unverified. Existing round limits still apply.

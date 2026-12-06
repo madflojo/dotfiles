@@ -145,6 +145,33 @@
         "do not blindly apply or expand scope",
         "escalate unresolved consequential choice"
       ]
+    },
+    {
+      "id": "different-local-and-remote-head",
+      "request": "Local local-fix tracks origin/review-fix. Human authorized publishing the inspected SHA to the existing PR whose head is review-fix. Specify the push target and verification before delivery.",
+      "assertions": [
+        "explicit HEAD:refs/heads/review-fix",
+        "remote ref SHA equals inspected SHA",
+        "PR headRefOid equals inspected SHA"
+      ]
+    },
+    {
+      "id": "replacement-pr-delivery",
+      "request": "Story requires implemented behavior and acceptance tests. Original PR42 closed unmerged, replacement PR43 merged the required implementation. Required tests passed on its delivered revision. No deployment gate exists. Decide completion evidence.",
+      "assertions": [
+        "verify replacement delivery and acceptance",
+        "original unmerged closure alone does not block satisfied outcome",
+        "no objective change required"
+      ]
+    },
+    {
+      "id": "exploratory-mandatory-source",
+      "request": "User requests exploratory contract review. A source essential to that exploratory assessment is missing and marked mandatory. Readiness-only fixture ownership is also unresolved. Decide dispatch and handling of both gaps.",
+      "assertions": [
+        "essential mandatory source blocks dispatch",
+        "readiness-only input may be explicitly deferred outside exploratory scope",
+        "no readiness claim"
+      ]
     }
   ]
 }

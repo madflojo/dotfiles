@@ -29,10 +29,17 @@ git diff "${BASE_REF}...HEAD"
 
 ## Publish and read back
 
-Only after authorization and inspection:
+Record the exact inspected local commit before publishing. Verify the remote
+repository and intended head independently of the local branch name. Only after
+authorization and inspection:
 
 ```bash
-git push -u '<remote>' HEAD
+INSPECTED_HEAD='<reviewed-local-commit-sha>'
+test "$(git rev-parse HEAD)" = "$INSPECTED_HEAD" || exit 1
+git push -u '<remote>' 'HEAD:refs/heads/<verified-head>'
+PUBLISHED_HEAD="$(git ls-remote --heads '<remote>' \
+  'refs/heads/<verified-head>' | cut -f1)"
+test "$PUBLISHED_HEAD" = "$INSPECTED_HEAD" || exit 1
 gh pr create \
   --base '<verified-base>' \
   --head '<verified-head>' \
@@ -51,7 +58,13 @@ Add `--draft` when appropriate. Read the created PR using its returned number:
 ```bash
 gh pr view '<number>' \
   --json url,state,headRefName,headRefOid,baseRefName,isDraft,title,body
+PR_HEAD="$(gh pr view '<number>' --json headRefOid --jq '.headRefOid')"
+test "$PR_HEAD" = "$INSPECTED_HEAD" || exit 1
 ```
+
+If either SHA differs or cannot be read, stop and investigate the remote,
+branch, or concurrent change. Do not claim the inspected revision was published
+or repair the mismatch with a force push.
 
 If creation times out, list exact head/base candidates and inspect their content
 before any retry. Never assume an error means no PR was created.

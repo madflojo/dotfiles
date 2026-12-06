@@ -61,12 +61,15 @@ matters, relevant validation and material risks. Distinguish tests actually run
 from planned checks. Prefer a draft PR for incomplete work or known failing
 checks; use ready status for completed scope unless directed otherwise.
 
-For publication, push the intended head to the verified remote when necessary,
-then create with an explicit base, head, title, and body. Use `--body-file` or a
-literal heredoc to preserve Markdown and avoid shell substitution. Read back
-repository, URL/number, head/base, title/body, and draft state before reporting
-success. Fix discrepancies within authority and verify again; unresolved
-readback gaps remain visible.
+For publication, record the inspected local SHA and push to the explicit remote
+head ref, even when its name differs from the local branch. Verify the remote
+head SHA matches before creating with an explicit base, head, title, and body.
+Use `--body-file` or a literal heredoc to preserve Markdown and avoid shell
+substitution. Read back
+repository, URL/number, head/base, title/body, and draft state; require its
+`headRefOid` to match the inspected SHA before reporting success. Fix
+discrepancies within authority and verify again; unresolved readback gaps remain
+visible.
 
 ## Recover safely
 

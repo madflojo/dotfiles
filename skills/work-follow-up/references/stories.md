@@ -8,9 +8,11 @@ change assignment/status merely because tracking was requested.
 Inspect new feedback, answered decisions, dependencies, and linked PRs that are
 material to acceptance. Bind implementation evidence to the relevant revision.
 “PR opened” does not mean implemented; “PR merged” does not satisfy a requested
-deployment or user acceptance step unless its evidence is also verified. A closed
-unmerged PR leaves the story's implementation requirement unresolved unless the
-competent owner explicitly changes the outcome.
+deployment or user acceptance step unless its evidence is also verified. After
+an unmerged closure, check for alternate delivery through a replacement PR or
+cherry-pick. Verify the delivered revision and every acceptance criterion before
+completing the story. Without sufficient delivery evidence, implementation
+remains unresolved unless the competent owner changes the required outcome.
 
 When a blocker clears, return the changed evidence to the responsible worker
 through an authorized channel, or continue already-authorized work in this chat.
