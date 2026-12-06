@@ -14,6 +14,8 @@ This policy owns checkpoints and minimum review levels; the skill owns reviewer
 selection, execution, evidence handling, consensus, and bounded revision.
 Follow explicit repository rules first. The table is standing authorization to
 run a panel within the requested work; do not ask again merely to select one.
+Complete each applicable checkpoint review before dependent work proceeds.
+Small, reversible changes may combine applicable reviews.
 
 | Checkpoint | Minimum level |
 | --- | --- |
