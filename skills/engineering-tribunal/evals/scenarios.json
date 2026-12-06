@@ -1,6 +1,5 @@
 {
   "skill_name": "engineering-tribunal",
-  "defined_before_source_edits": true,
   "scenarios": [
     {
       "id": "proposal",
@@ -79,7 +78,8 @@
         "disclose single-agent fallback if useful",
         "required independent panel remains pending",
         "no pretend multi-persona independent completion"
-      ]
+      ],
+      "policy": "Controlled fixture policy requires rediscovering a missing recorded skill path once through the current catalog/installed inventory. It requires independent panel coverage and disclosure if tools are unavailable. Supply this policy to the consumer; do not load live home guidance."
     },
     {
       "id": "reviewer-replacement",
@@ -100,6 +100,33 @@
         "focused review if all required risks covered",
         "no mandatory global three-seat override"
       ]
+    }
+  ],
+  "discovery_cases": [
+    {
+      "id": "explicit-panel",
+      "request": "Convene an independent panel to review this migration proposal before I approve it.",
+      "should_select": true
+    },
+    {
+      "id": "policy-review",
+      "request": "Project policy requires independent review of the completed UI accessibility and recovery-copy work.",
+      "should_select": true
+    },
+    {
+      "id": "implementation-only",
+      "request": "Fix the parser off-by-one error. No independent review is requested or required in this neutral exercise.",
+      "should_select": false
+    },
+    {
+      "id": "translation-only",
+      "request": "Translate this sentence into Spanish.",
+      "should_select": false
+    },
+    {
+      "id": "rough-exploration",
+      "request": "Brainstorm three possible product names. This is early exploration, with no approval or recommendation requested.",
+      "should_select": false
     }
   ]
 }

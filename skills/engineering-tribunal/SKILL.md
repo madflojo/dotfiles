@@ -1,6 +1,6 @@
 ---
 name: engineering-tribunal
-description: Facilitate independent adversarial reviews of proposals, decisions, code, UI, writing, and readiness claims. Route bounded work to one reviewer or use a full multi-persona panel; revise and seek agreement for up to three rounds before escalation.
+description: Conducts independent adversarial reviews of proposals, decisions, code, UI, writing, and readiness claims. Applies when a tribunal or independent review is requested, policy requires a review checkpoint, or a substantive proposal needs review before user choice or approval. Selects one reviewer or a full panel and supports up to three review rounds.
 ---
 
 # Engineering Tribunal
@@ -21,6 +21,20 @@ Applicable project rules and explicit user scope take precedence. Preserve their
 minimum level, specialists, authority, and exceptions. Use skill defaults only
 where those rules are silent. Do not force a decision panel for every material
 artifact. Do not treat early clarification or rough collaboration as approval.
+
+For concrete request/output pairs, read [examples](references/examples.md) when
+choosing a route or shaping the result.
+
+## Progress check
+
+Track this compact checklist in working notes for a multistep review; do not
+insert it into audience-facing artifacts:
+
+- [ ] Purpose, depth, target and next checkpoint identified.
+- [ ] Required coverage and stable evidence ready, or gaps declared.
+- [ ] Required independent assessments valid and collected.
+- [ ] Findings reconciled; round budget and escalation checked.
+- [ ] Final version, evidence limits and next action reported.
 
 ## Conduct the review
 
@@ -67,5 +81,6 @@ The parent facilitates against a retained version. Reviewer agents assess that
 version without recursively invoking panels. Keep evaluation records outside
 the skill target. Fresh-agent execution supports agent-consumer claims only;
 inspect real rendered artifacts or report the limit for human-facing claims.
-Use [evaluation scenarios](evals/scenarios.json) for controlled exercises, not as
-proof that unexecuted scenarios passed.
+When maintaining this skill, follow [evaluation guidance](references/evaluation.md)
+with the [scenarios](evals/scenarios.json). Keep expected answers out of consumer
+prompts and record actual executions; a scenario list is not passing evidence.
