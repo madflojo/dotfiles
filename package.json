@@ -4,8 +4,8 @@
     "ajv-formats": "3.0.1",
     "js-yaml": "5.5.0",
     "markdownlint-cli2": "0.24.2",
-    "release-please": "17.11.2",
-    "skills": "1.10.0"
+    "release-please": "17.12.0",
+    "skills": "1.10.1"
   },
   "name": "dotfiles-skill-tooling",
   "private": true,
