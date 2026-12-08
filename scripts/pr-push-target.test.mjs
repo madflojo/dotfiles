@@ -58,8 +58,11 @@ for (const moveHead of [false, true]) {
 }
 
 test('GitHub examples bind PR lookup, creation and readback to the verified repository', () => {
-  const commands = [...reference.matchAll(/gh pr (?:list|create|view) [^\n]+/g)].map(match => match[0]);
-  assert(commands.length >= 4);
+  const shell = [...reference.matchAll(/```bash\n([\s\S]*?)```/g)]
+    .map(match => match[1]).join('\n');
+  const commands = [...shell.matchAll(/gh pr (?:list|create|view) [^\n]+/g)]
+    .map(match => match[0]);
+  assert(commands.length >= 3);
   for (const command of commands) {
     assert.match(command, /--repo '<verified-owner\/repository>'/);
   }

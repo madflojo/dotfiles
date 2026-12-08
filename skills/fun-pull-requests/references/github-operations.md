@@ -13,18 +13,24 @@ git remote -v
 gh auth status
 gh repo view '<verified-owner/repository>' --json nameWithOwner,defaultBranchRef
 HEAD_FIELDS='headRefName,headRefOid,headRepositoryOwner,headRepository'
-gh pr list --repo '<verified-owner/repository>' \
-  --state all --head '<head-branch>' \
-  --json "number,url,state,$HEAD_FIELDS,baseRefName"
+gh api --paginate \
+  'repos/<verified-owner/repository>/pulls?state=open&per_page=100' \
+  --jq '.[] | {number,html_url,state,head,base}'
 ```
+
+The API lookup must finish every page successfully before selection. Its `head`
+contains the repository owner/name, branch, and SHA; `base` identifies the target.
+Use only open PRs for updates. Closed/merged historical PRs are terminal records;
+inspect them separately when needed, never select them for an update.
 
 Select an existing PR only after its head repository owner and repository name,
 head branch, and intended base match the verified values. During discovery,
 compare its SHA with the current remote branch tip, before publishing local
 commits. A stale remote head is valid for selecting the existing PR to update;
 post-push verification must instead match `INSPECTED_HEAD`. Branch names alone
-cannot distinguish forks. With no matching candidate, continue to creation after
-publishing. Stop if a candidate lacks identity fields or multiple candidates
+cannot distinguish forks. Only after a complete lookup finds no matching open
+PR, continue to creation
+after publishing. Stop if a candidate lacks identity fields or multiple candidates
 match. If an existing PR matches, update it and read it back; do not create
 another PR.
 
@@ -48,8 +54,14 @@ authorization and inspection, resolve all push URLs with
 verify its repository identity and expected fork owner. Record that URL below;
 do not substitute the fetch URL or use a remote with multiple push destinations.
 For `gh pr create`, set `PR_HEAD_ARG` to the verified branch for a same-repository
-PR, or `<verified-fork-owner>:<verified-head>` for a fork PR targeting upstream.
-Keep the Git refspec branch unqualified in both cases:
+PR, or `<verified-fork-owner>:<verified-head>` for a user-owned fork targeting
+upstream. `gh pr create --head organization:branch` does not support
+organization-owned forks. For that case, use an authorized GitHub REST
+`POST /repos/{owner}/{repo}/pulls` or browser creation path, with the verified
+head repository and branch (including `head_repo` for the REST same-organization
+fork case). Preserve the same target-repository and exact-SHA readback checks.
+Do not run the CLI creation example for an organization-owned fork.
+Keep the Git refspec branch unqualified in every case:
 
 ```bash
 INSPECTED_HEAD='<reviewed-local-commit-sha>'
