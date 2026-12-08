@@ -13,12 +13,18 @@ git remote -v
 gh auth status
 gh repo view '<verified-owner/repository>' --json nameWithOwner,defaultBranchRef
 HEAD_FIELDS='headRefName,headRefOid,headRepositoryOwner,headRepository'
-gh api --paginate \
-  'repos/<verified-owner/repository>/pulls?state=open&per_page=100' \
-  --jq '.[] | {number,html_url,state,head,base}'
+gh api --method GET --paginate \
+  'repos/<verified-owner/repository>/pulls' \
+  -f state=open -F per_page=100 \
+  -f head='<verified-head-owner>:<verified-head>' \
+  --jq '.[] | {number,html_url,state,
+    head: {ref:.head.ref,sha:.head.sha,repo:.head.repo.full_name},
+    base:.base.ref}'
 ```
 
-The API lookup must finish every page successfully before selection. Its `head`
+Filter by the verified head owner and branch, then finish every matching page
+successfully before selection. Keep checking the head repository name, since an
+owner may have multiple forks. Its `head`
 contains the repository owner/name, branch, and SHA; `base` identifies the target.
 Use only open PRs for updates. Closed/merged historical PRs are terminal records;
 inspect them separately when needed, never select them for an update.
@@ -85,9 +91,12 @@ gh pr create --repo '<verified-owner/repository>' \
 EOF
 ```
 
-Add `--draft` when appropriate. Read the created PR using its returned number:
+Add `--draft` when appropriate. Read the created PR using its returned number.
+Restore the recorded publication SHA and field list if using a fresh shell:
 
 ```bash
+INSPECTED_HEAD='<recorded-publication-commit-sha>'
+HEAD_FIELDS='headRefName,headRefOid,headRepositoryOwner,headRepository'
 gh pr view '<number>' --repo '<verified-owner/repository>' \
   --json "url,state,$HEAD_FIELDS,baseRefName,isDraft,title,body"
 PR_HEAD="$(gh pr view '<number>' --repo '<verified-owner/repository>' \

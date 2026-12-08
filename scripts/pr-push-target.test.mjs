@@ -63,6 +63,9 @@ test('GitHub examples bind PR lookup, creation and readback to the verified repo
   const commands = [...shell.matchAll(/gh pr (?:list|create|view) [^\n]+/g)]
     .map(match => match[0]);
   assert(commands.length >= 3);
+  assert.match(shell, /gh api --method GET --paginate/);
+  assert.match(shell, /'repos\/<verified-owner\/repository>\/pulls'/);
+  assert.match(shell, /-f head='<verified-head-owner>:<verified-head>'/);
   for (const command of commands) {
     assert.match(command, /--repo '<verified-owner\/repository>'/);
   }
