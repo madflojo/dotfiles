@@ -18,7 +18,7 @@
     "lint:markdown": "node scripts/lint-markdown.mjs",
     "lint:links": "node scripts/check-links.mjs",
     "check": "node scripts/check-packages.mjs",
-    "test": "node --test scripts/release.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "test:install": "node scripts/check-installs.mjs",
     "lint": "npm run lint:markdown && npm run lint:links"
   }

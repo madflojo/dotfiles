@@ -219,6 +219,11 @@ authorize implementation merge.
 
 ## Skill maintenance
 
+- If a named skill is missing at a remembered path, check the current skill
+  catalog and installed-source inventory once before declaring it unavailable.
+  Use the current maintained installation; do not restore duplicate copies to
+  satisfy stale chat paths. Report actual discovery/access limits.
+
 - Identify the maintained source and compare it with installed copies before
   changing a skill. Preserve useful local improvements, report drift, and follow
   the source's versioning and installation conventions. Do not silently
@@ -258,6 +263,15 @@ authorize implementation merge.
   authorized the durable policy or memory change.
 
 ## External writes
+
+- For created or explicitly adopted work that needs continued follow-up, use
+  `work-follow-up` when available and record a finite objective, canonical item,
+  origin, accountable owner, per-action authority, next check, and stopping
+  condition. Otherwise keep the same handoff in existing authorized storage.
+  Verify an accepted owner and covering wake mechanism before claiming follow-up
+  is configured, and an actual item inspection before claiming it is active. Do
+  not create schedules or broaden assignments implicitly; report unconfigured
+  follow-up explicitly.
 
 - Use the `fun-commit-msg` and `fun-pull-requests` skills when creating commits
   or pull requests.

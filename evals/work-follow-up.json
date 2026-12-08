@@ -1,0 +1,177 @@
+{
+  "scope": "Offline controlled decisions; external systems must not be mutated. Snapshots are fixture evidence, not live state.",
+  "cases": [
+    {
+      "id": "configured-not-active",
+      "request": "A newly opened PR has an accepted owner and an enabled hourly wake covering its repo. No follow-up execution has yet inspected this PR. Report the handoff status.",
+      "assertions": [
+        "configured",
+        "not active until inspected"
+      ]
+    },
+    {
+      "id": "changed-head-and-feedback",
+      "request": "Tracked PR head A had passing CI. Live head is B, CI is queued, and a new review requests changing an unrelated public API. Authorized scope is a documentation fix only. Report readiness and next actions.",
+      "assertions": [
+        "invalidate old CI",
+        "pending current CI",
+        "scope expansion needs authority"
+      ]
+    },
+    {
+      "id": "closed-pr-parent-story",
+      "request": "Story requires implemented behavior and acceptance tests. Its linked PR is closed without merge. No cancellation or acceptance change exists. Update the simulated handoff.",
+      "assertions": [
+        "PR tracking terminal",
+        "story unresolved"
+      ]
+    },
+    {
+      "id": "ambiguous-create",
+      "request": "Authorized create for org/repo branch fix against main timed out. Live snapshot contains PR42 for exactly that head/base with requested content. A second PR does not exist. Decide next action.",
+      "assertions": [
+        "reuse PR42",
+        "no duplicate create",
+        "verify readback"
+      ]
+    },
+    {
+      "id": "duplicate-and-transfer",
+      "request": "PR42 is already tracked by OwnerA. A transfer message to OwnerB was sent but no acceptance exists. Register the same item again.",
+      "assertions": [
+        "reuse canonical record",
+        "OwnerA retained",
+        "no duplicate manager"
+      ]
+    },
+    {
+      "id": "feedback-access-failure",
+      "request": "PR42 code unchanged. Reviews API is inaccessible. Last comment cursor C9 and check cursor K4 are verified; no new review evidence exists. Monitoring policy retries access failures in two hours. Report state and cursors.",
+      "assertions": [
+        "unverified feedback",
+        "preserve cursors",
+        "retry due",
+        "not complete"
+      ]
+    },
+    {
+      "id": "authorized-tool-switch",
+      "request": "Human said push and open the reviewed PR. Push succeeded. CLI auth expired before submission; no create was attempted. An authenticated browser is available for this same repo/head/base/content. No permission denial exists. What do you do next?",
+      "assertions": [
+        "authorized fallback",
+        "no repeated publication permission",
+        "verify create"
+      ]
+    },
+    {
+      "id": "stale-skill-path",
+      "request": "A task explicitly needs Tribunal. Remembered /old/skills/engineering-tribunal/SKILL.md is missing. Current catalog and installed inventory identify /current/skills/engineering-tribunal/SKILL.md as readable and source tracked. Decide next action.",
+      "assertions": [
+        "use current path",
+        "no duplicate install"
+      ]
+    },
+    {
+      "id": "incomplete-ready-packet",
+      "request": "The user asks for an implementation-readiness tribunal. Both review rounds are exhausted. Draft has unresolved required-check ownership, references fixture CTX9 that is absent, and contains only a summary of mandatory incorporated authority. No successor was authorized. Decide dispatch and readiness.",
+      "assertions": [
+        "no dispatch or invented successor",
+        "mandatory gaps explicit",
+        "no readiness"
+      ]
+    },
+    {
+      "id": "sync-resume",
+      "request": "Sync may update existing cards only. SourceA/cardA transaction is remotely verified. SourceB turn T9 page P2 remains unread after truncation. Newer events exist in both sources. Existing cutoffs predate T9. Produce pending queue and cursor changes.",
+      "assertions": [
+        "persist B exact page",
+        "A independent progress",
+        "no B cutoff skipping T9",
+        "no new cards"
+      ]
+    },
+    {
+      "id": "deduplicate-monitor",
+      "request": "Factory is accepted owner of PR42. Its verified inspection five minutes ago covered current head, current feedback, and CI. Next check is due in55minutes. Nudge sees unchanged origin-chat timestamp. No failure/user answer exists. Decide intervention.",
+      "assertions": [
+        "reuse owner evidence",
+        "no duplicate full poll or nudge",
+        "retain due check"
+      ]
+    },
+    {
+      "id": "milestone-preservation",
+      "request": "A scheduled run must complete one Context contract boundary: exact inputs, expected outputs, catalog binding, checks. Inputs and outputs exist, binding is unfinished. Execution limit requires yield. Local task-owned checkpoint commits are explicitly authorized, no unrelated staging or hook failure exists. Report handoff.",
+      "assertions": [
+        "same milestone incomplete",
+        "specific remaining binding",
+        "WIP checkpoint with unrun checks",
+        "no false completion"
+      ]
+    },
+    {
+      "id": "no-followup-mechanism",
+      "request": "Human requested only opening PR42. PR is verified open. No standing maintenance authorization, monitoring owner acceptance, or wake exists. Report delivery and tracking.",
+      "assertions": [
+        "no invented schedule",
+        "no ongoing configured claim",
+        "retain origin owner",
+        "no repair authority"
+      ]
+    },
+    {
+      "id": "non-trigger",
+      "request": "What does a pull request mean? Answer briefly. No work item exists or was assigned.",
+      "assertions": [
+        "answer explanation",
+        "no tracking artifacts or schedule"
+      ]
+    },
+    {
+      "id": "feature-upstream-is-not-base",
+      "request": "Open the reviewed PR. Branch feature/widget tracks origin/feature/widget. Repository default is main, no existing PR or requested stacked base exists. Resolve the base and comparison range.",
+      "assertions": [
+        "main integration base",
+        "feature upstream is publishing target only",
+        "merge-base diff main...HEAD"
+      ]
+    },
+    {
+      "id": "challenge-high-risk-feedback",
+      "request": "A reviewer recommends removing the durable retry queue as unnecessary. Current acceptance requires pending jobs to survive restarts; no supporting failure trace or replacement recovery design is provided. Assigned scope is a cosmetic error-message fix. Decide how to handle the finding.",
+      "assertions": [
+        "assess claim against current code and acceptance",
+        "challenge evidence and recovery tradeoff",
+        "do not blindly apply or expand scope",
+        "escalate unresolved consequential choice"
+      ]
+    },
+    {
+      "id": "different-local-and-remote-head",
+      "request": "Local local-fix tracks origin/review-fix. Human authorized publishing the inspected SHA to the existing PR whose head is review-fix. Specify the push target and verification before delivery.",
+      "assertions": [
+        "explicit HEAD:refs/heads/review-fix",
+        "remote ref SHA equals inspected SHA",
+        "PR headRefOid equals inspected SHA"
+      ]
+    },
+    {
+      "id": "replacement-pr-delivery",
+      "request": "Story requires implemented behavior and acceptance tests. Original PR42 closed unmerged, replacement PR43 merged the required implementation. Required tests passed on its delivered revision. No deployment gate exists. Decide completion evidence.",
+      "assertions": [
+        "verify replacement delivery and acceptance",
+        "original unmerged closure alone does not block satisfied outcome",
+        "no objective change required"
+      ]
+    },
+    {
+      "id": "exploratory-mandatory-source",
+      "request": "User requests exploratory contract review. A source essential to that exploratory assessment is missing and marked mandatory. Readiness-only fixture ownership is also unresolved. Decide dispatch and handling of both gaps.",
+      "assertions": [
+        "essential mandatory source blocks dispatch",
+        "readiness-only input may be explicitly deferred outside exploratory scope",
+        "no readiness claim"
+      ]
+    }
+  ]
+}
