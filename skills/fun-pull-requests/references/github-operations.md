@@ -11,10 +11,16 @@ git rev-parse --show-toplevel
 git status --short --branch
 git remote -v
 gh auth status
-gh repo view --json nameWithOwner,defaultBranchRef
-gh pr list --state all --head '<head-branch>' \
-  --json number,url,state,headRefName,baseRefName
+gh repo view '<verified-owner/repository>' --json nameWithOwner,defaultBranchRef
+HEAD_FIELDS='headRefName,headRefOid,headRepositoryOwner,headRepository'
+gh pr list --repo '<verified-owner/repository>' \
+  --state all --head '<head-branch>' \
+  --json "number,url,state,$HEAD_FIELDS,baseRefName"
 ```
+
+Select an existing PR only after its head repository owner and repository name,
+head branch, intended base, and commit SHA match the verified values. Branch
+names alone cannot distinguish forks. Stop on missing or ambiguous matches.
 
 Resolve the base using `SKILL.md` before comparison. The tracking branch is
 useful for publication status, not automatically for the PR base.
@@ -31,16 +37,20 @@ git diff "${BASE_REF}...HEAD"
 
 Record the exact inspected local commit before publishing. Verify the remote
 repository and intended head independently of the local branch name. Only after
-authorization and inspection:
+authorization and inspection, resolve all push URLs with
+`git remote get-url --push --all <remote>`. Require exactly one destination and
+verify its repository identity and expected fork owner. Record that URL below;
+do not substitute the fetch URL or use a remote with multiple push destinations:
 
 ```bash
 INSPECTED_HEAD='<reviewed-local-commit-sha>'
 test "$(git rev-parse HEAD)" = "$INSPECTED_HEAD" || exit 1
-git push -u '<remote>' 'HEAD:refs/heads/<verified-head>'
-PUBLISHED_HEAD="$(git ls-remote --heads '<remote>' \
+PUSH_URL='<verified-single-push-url>'
+git push "$PUSH_URL" "$INSPECTED_HEAD:refs/heads/<verified-head>" || exit 1
+PUBLISHED_HEAD="$(git ls-remote --heads "$PUSH_URL" \
   'refs/heads/<verified-head>' | cut -f1)"
 test "$PUBLISHED_HEAD" = "$INSPECTED_HEAD" || exit 1
-gh pr create \
+gh pr create --repo '<verified-owner/repository>' \
   --base '<verified-base>' \
   --head '<verified-head>' \
   --title '<type(scope): concrete subject>' \
@@ -56,11 +66,15 @@ EOF
 Add `--draft` when appropriate. Read the created PR using its returned number:
 
 ```bash
-gh pr view '<number>' \
-  --json url,state,headRefName,headRefOid,baseRefName,isDraft,title,body
-PR_HEAD="$(gh pr view '<number>' --json headRefOid --jq '.headRefOid')"
+gh pr view '<number>' --repo '<verified-owner/repository>' \
+  --json "url,state,$HEAD_FIELDS,baseRefName,isDraft,title,body"
+PR_HEAD="$(gh pr view '<number>' --repo '<verified-owner/repository>' \
+  --json headRefOid --jq '.headRefOid')"
 test "$PR_HEAD" = "$INSPECTED_HEAD" || exit 1
 ```
+
+Verify the returned head repository owner/name, branch, and base again before
+claiming delivery.
 
 If either SHA differs or cannot be read, stop and investigate the remote,
 branch, or concurrent change. Do not claim the inspected revision was published

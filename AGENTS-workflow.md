@@ -209,13 +209,13 @@ authorize implementation merge.
   correctness.
 - Before finishing documentation, remove repetition, tighten long passages, and
   check that different audiences can find the decision and its consequences.
-- Select and name documentation review lenses from the reviewer persona index
-  according to the audience and risk. Routine documentation uses a bounded
-  intended-reader clarity and accuracy review, combining applicable major steps
-  into one adversarial review rather than a panel. For substantial architecture
-  documentation, include the intended reader and relevant technical
-  perspectives; reconcile conflicting recommendations against the audience and
-  goal.
+- Route documentation and writing through the [review
+  policy](AGENTS-review.md#independent-review-stages) and installed
+  engineering-tribunal skill. Preserve audience/technical accuracy and requested
+  detail; use representative reader tasks and rendered evidence where
+  applicable. Routine work can combine unchanged clarity/accuracy checkpoints;
+  substantive cross-concern artifacts retain panel review. Reconcile findings
+  against the intended audience and goal.
 
 ## Skill maintenance
 

@@ -23,19 +23,11 @@ requested exploratory review may defer readiness-only inputs outside its declare
 assessment scope. Record each deferral, owner, and resulting claim limit. All
 sources mandatory to the exploratory assessment must still be present and
 verified before dispatch under the reviewer contract; declaring a missing
-mandatory source does not waive that requirement. Missing checker tooling is
-an evidence gap, not a passing result. This preflight does not prove semantic
-adequacy, security, reviewer
+mandatory source does not waive that requirement.
+Missing checker tooling is an evidence gap, not a passing
+result. This preflight does not prove semantic adequacy, security, reviewer
 agreement, or human approval.
 
-## Examples
-
-- **Input:** An implementation-ready packet references a mandatory fixture ID
-  absent from the catalog.
-  **Result:** Report the missing fixture and block readiness dispatch. Fix it
-  within existing authority and rerun the affected checks before freezing.
-- **Input:** The user explicitly requests an exploratory contract review while
-  readiness-only fixture ownership is unresolved.
-  **Result:** Record the deferral and its owner; verify every source required
-  for the exploratory contract assessment, then dispatch within that scope.
-  Leave implementation readiness unverified. Existing round limits still apply.
+For focused reviews use the compact brief in [routing](routing.md), unless the
+applicable policy or evidence risk requires full packet checks. Implementation
+contract completeness is required only for claims depending on that readiness.

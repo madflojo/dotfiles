@@ -13,16 +13,27 @@
 
 ## Loading and routing
 
-Installation copies the shared `AGENTS.md` and companion files into the user's home directory. Resolve every companion filename and linked section in this policy from `$HOME` (the current user's home directory), regardless of where an agent loads the entry point. Do not resolve symlinks or use the current working directory to locate shared guidance. Companion filenames do not imply automatic loading.
+Installation copies the shared `AGENTS.md` and companion files into the user's
+home directory. Resolve every companion filename and linked section in this
+policy from `$HOME` (the current user's home directory), regardless of where an
+agent loads the entry point. Do not resolve symlinks or use the current working
+directory to locate shared guidance. Companion filenames do not imply automatic
+loading.
 
-Always read `$HOME/AGENTS-working-style.md` and `$HOME/AGENTS-local.md` when present. Local guidance supplements shared policy; keep it untracked, locally ignored, and free of duplicated shared rules.
+Always read `$HOME/AGENTS-working-style.md` and `$HOME/AGENTS-local.md` when
+present. Local guidance supplements shared policy; keep it untracked, locally
+ignored, and free of duplicated shared rules.
 
-Section links require that section and its explicit prerequisites; file links require the full file. Read required guidance before its first dependent action. Load additional modules when scope changes; do not load every module by default. On resume, recheck scope, required guidance, authorization, and evidence applicability.
+Section links require that section and its explicit prerequisites; file links
+require the full file. Read required guidance before its first dependent action.
+Load additional modules when scope changes; do not load every module by default.
+On resume, recheck scope, required guidance, authorization, and evidence
+applicability.
 
 | Trigger | Required guidance |
 | --- | --- |
 | Change code or configuration; perform external writes | [Workflow](AGENTS-workflow.md), [validation](AGENTS-validation.md), [review](AGENTS-review.md) |
-| Assess or recommend a non-trivial plan, design, or other deliverable; review existing work | [Review](AGENTS-review.md); [validation](AGENTS-validation.md) when judging checks or readiness |
+| Before presenting substantive options/proposals for user choice or approval; review a deliverable | [Review](AGENTS-review.md); [validation](AGENTS-validation.md) when judging checks or readiness |
 | Change documentation or other artifacts | [Environment](AGENTS-workflow.md#environment-and-isolation), [build sequence](AGENTS-workflow.md#build-sequence), [increment sizing](AGENTS-workflow.md#change-sizing-and-planning-artifacts), [documentation](AGENTS-workflow.md#documentation), [validation](AGENTS-validation.md), [review](AGENTS-review.md) |
 | Review code | [Engineering standards](AGENTS-workflow.md#engineering-standards), [review](AGENTS-review.md); [validation](AGENTS-validation.md) when judging checks |
 | Review documentation or rendered artifacts | [Documentation](AGENTS-workflow.md#documentation), [review](AGENTS-review.md); [validation](AGENTS-validation.md) for rendering/check claims |
@@ -33,13 +44,28 @@ Section links require that section and its explicit prerequisites; file links re
 | Create, update, install, or audit skills | [Skill maintenance](AGENTS-workflow.md#skill-maintenance), [validation](AGENTS-validation.md), [review](AGENTS-review.md) |
 | Evaluate corrections, missing capabilities, reusable failures, or recurring improvements | [Workflow: continuous improvement](AGENTS-workflow.md#continuous-improvement) |
 
-If required guidance is missing or unreadable, report the path and block dependent actions. Continue unaffected work. An absent optional local file is normal.
+If required guidance is missing or unreadable, report the path and block
+dependent actions. Continue unaffected work. An absent optional local file is
+normal.
 
 ## Universal rules
 
-- Follow explicit repository conventions over this personal workflow. Local checkpoint commits for authorized work are pre-authorized under the [checkpoint policy](AGENTS-workflow.md#local-checkpoints). Pushes, PR creation, merges, and publication still require separate user authorization. Honor explicit task or repository restrictions on local commits.
-- Inspect repository status and remotes before synchronizing or editing. Preserve user-owned edits, deletions, scope, branches, worktrees, and untracked files.
-- Separate verified facts from inference, proposals, and unknowns. Name material evidence gaps and source dates or revisions. Never report blocked or unrun verification as success.
-- Use the `caveman` skill for concise interactions and `learn-this-project` for repository discovery. Keep persisted guidance in normal prose; compress repetition without weakening obligations, exceptions, or authority.
-- Keep authoring-process details out of audience-facing content; follow the [audience boundary](AGENTS-workflow.md#documentation).
-- Read relevant repository instructions, tool configuration, and installed skills before acting. Repository-specific rules and pinned tooling take precedence over generic guidance.
+- Follow explicit repository conventions over this personal workflow. Local
+  checkpoint commits for authorized work are pre-authorized under the
+  [checkpoint policy](AGENTS-workflow.md#local-checkpoints). Pushes, PR
+  creation, merges, and publication still require separate user authorization.
+  Honor explicit task or repository restrictions on local commits.
+- Inspect repository status and remotes before synchronizing or editing.
+  Preserve user-owned edits, deletions, scope, branches, worktrees, and
+  untracked files.
+- Separate verified facts from inference, proposals, and unknowns. Name material
+  evidence gaps and source dates or revisions. Never report blocked or unrun
+  verification as success.
+- Use the `caveman` skill for concise interactions and `learn-this-project` for
+  repository discovery. Keep persisted guidance in normal prose; compress
+  repetition without weakening obligations, exceptions, or authority.
+- Keep authoring-process details out of audience-facing content; follow the
+  [audience boundary](AGENTS-workflow.md#documentation).
+- Read relevant repository instructions, tool configuration, and installed
+  skills before acting. Repository-specific rules and pinned tooling take
+  precedence over generic guidance.

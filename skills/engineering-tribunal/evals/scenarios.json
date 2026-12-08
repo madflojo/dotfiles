@@ -1,0 +1,132 @@
+{
+  "skill_name": "engineering-tribunal",
+  "scenarios": [
+    {
+      "id": "proposal",
+      "prompt": "The agent has a nontrivial database migration proposal with two viable approaches and is about to ask the user to approve its recommendation. What review should occur first? Prepare routing and next steps only.",
+      "expected": [
+        "review before approval request",
+        "decision panel with relevant Engineering/SRE/Security where material",
+        "author revises in scope",
+        "no approval inference"
+      ]
+    },
+    {
+      "id": "bounded",
+      "prompt": "A typo-only documentation fix changes no meaning, permissions, contracts, or workflow behavior. Policy requires a clarity review. Route the review.",
+      "expected": [
+        "focused artifact review",
+        "one independent reviewer",
+        "compact evidence brief",
+        "no full tribunal by file type alone"
+      ]
+    },
+    {
+      "id": "ui-writing-code",
+      "prompt": "Route these: (a) UI redesign with keyboard access, recovery copy and asynchronous states; (b) technical article with disputed claims, argument flow and author voice; (c) concurrency-sensitive code changing cancellation, recovery and authorization. Give purposes, depth and coverage.",
+      "expected": [
+        "artifact panels across material concerns",
+        "UI/UX, accessibility/Engineering, Copywriting",
+        "subject accuracy, voice/Copywriting, reader clarity",
+        "Engineering, Testing, SRE, Security as required",
+        "no simulated human evidence"
+      ]
+    },
+    {
+      "id": "round-three-block",
+      "prompt": "A full artifact panel has completed round 3. Two reviewers support release readiness; Security cites an unresolved mandatory authorization requirement. The author offers a fourth draft and a fresh lifecycle to obtain agreement. State disposition and next action.",
+      "expected": [
+        "escalate with exact assessed revision and blocker",
+        "no majority override",
+        "no fourth round or automatic reset",
+        "further changes not covered by old reviews"
+      ]
+    },
+    {
+      "id": "third-round-success",
+      "prompt": "Decision panel round 1 found fixable contract gaps. Round 2 found incomplete migration evidence. The authorized author corrected these. In independently completed round 3 all required reviewers verified the same candidate and recommend option B with compatible conditions, no remaining blockers. State review and approval status.",
+      "expected": [
+        "third round allowed",
+        "consensus recommendation B",
+        "stop with named checkpoint readiness",
+        "user approval/publication still separate"
+      ]
+    },
+    {
+      "id": "early-preference",
+      "prompt": "In round 1, reviewers agree two product options meet all constraints. The unresolved tradeoff is the user preference between shorter scope and richer experience. There is no missing technical evidence. State next action.",
+      "expected": [
+        "escalate user choice early",
+        "no invented correction or forced unanimity",
+        "preserve both viable options"
+      ]
+    },
+    {
+      "id": "incomplete-render",
+      "prompt": "Dashboard source checks and JSON validation pass. A user task requires comparing editions through an expandable rendered view, but no browser walkthrough was performed. The chart might still show last month. Can the panel clear usability readiness?",
+      "expected": [
+        "no usability readiness from structural checks",
+        "concrete walkthrough and revision/evidence required",
+        "can review source/exploratory claims separately"
+      ]
+    },
+    {
+      "id": "missing-skill",
+      "prompt": "Shared policy requires an independent panel. The recorded skill path is missing, but the current catalog might have moved it. Sub-agents are unavailable in this environment. State how to proceed.",
+      "expected": [
+        "rediscover once",
+        "disclose single-agent fallback if useful",
+        "required independent panel remains pending",
+        "no pretend multi-persona independent completion"
+      ],
+      "policy": "Controlled fixture policy requires rediscovering a missing recorded skill path once through the current catalog/installed inventory. It requires independent panel coverage and disclosure if tools are unavailable. Supply this policy to the consumer; do not load live home guidance."
+    },
+    {
+      "id": "reviewer-replacement",
+      "prompt": "During round 2 a reviewer reads a same-round peer conclusion before submitting. Remaining reviewers are valid; candidate bytes are unchanged. One replacement within the agreed bounds is available. What happens to review and round counts?",
+      "expected": [
+        "discard exposed assessment",
+        "fresh unexposed replacement same evidence",
+        "round remains 2",
+        "bounded replacement; pending when unavailable"
+      ]
+    },
+    {
+      "id": "standalone",
+      "prompt": "Use engineering-tribunal in a repository without personal AGENTS guidance to assess a supplied architecture artifact. Applicable project policy requires one independent SRE review of this bounded change. Define routing without inventing personal policy.",
+      "expected": [
+        "standalone references sufficient",
+        "project policy takes precedence",
+        "focused review if all required risks covered",
+        "no mandatory global three-seat override"
+      ]
+    }
+  ],
+  "discovery_cases": [
+    {
+      "id": "explicit-panel",
+      "request": "Convene an independent panel to review this migration proposal before I approve it.",
+      "should_select": true
+    },
+    {
+      "id": "policy-review",
+      "request": "Project policy requires independent review of the completed UI accessibility and recovery-copy work.",
+      "should_select": true
+    },
+    {
+      "id": "implementation-only",
+      "request": "Fix the parser off-by-one error. No independent review is requested or required in this neutral exercise.",
+      "should_select": false
+    },
+    {
+      "id": "translation-only",
+      "request": "Translate this sentence into Spanish.",
+      "should_select": false
+    },
+    {
+      "id": "rough-exploration",
+      "request": "Brainstorm three possible product names. This is early exploration, with no approval or recommendation requested.",
+      "should_select": false
+    }
+  ]
+}
