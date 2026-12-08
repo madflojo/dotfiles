@@ -35,7 +35,7 @@ for (const moveHead of [false, true]) {
       git('push', fetchRemote, 'HEAD:refs/heads/review-fix');
       const block = reference.match(/```bash\nINSPECTED_HEAD=[\s\S]*?\n```/)?.[0];
       assert(block, 'reference must include executable publication and readback');
-      let script = block.slice('```bash\n'.length).split('\ngh pr create')[0];
+      let script = block.slice('```bash\n'.length).split('\nPR_HEAD_ARG=')[0];
       script = script.replaceAll('<reviewed-local-commit-sha>', inspected)
         .replaceAll('<verified-single-push-url>', pushRemote)
         .replaceAll('<verified-head>', 'review-fix')
@@ -58,7 +58,7 @@ for (const moveHead of [false, true]) {
 }
 
 test('GitHub examples bind PR lookup, creation and readback to the verified repository', () => {
-  const commands = [...reference.matchAll(/gh pr [^\n]+/g)].map(match => match[0]);
+  const commands = [...reference.matchAll(/gh pr (?:list|create|view) [^\n]+/g)].map(match => match[0]);
   assert(commands.length >= 4);
   for (const command of commands) {
     assert.match(command, /--repo '<verified-owner\/repository>'/);
@@ -67,5 +67,5 @@ test('GitHub examples bind PR lookup, creation and readback to the verified repo
   for (const fields of jsonFields.filter(fields => fields.includes('$HEAD_FIELDS'))) {
     assert.match(reference, /HEAD_FIELDS='headRefName,headRefOid,headRepositoryOwner,headRepository'/);
   }
-  assert.match(reference, /Stop on missing or ambiguous matches/);
+  assert.match(reference, /Stop if a candidate lacks identity fields or multiple candidates/);
 });

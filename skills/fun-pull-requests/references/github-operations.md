@@ -19,8 +19,14 @@ gh pr list --repo '<verified-owner/repository>' \
 ```
 
 Select an existing PR only after its head repository owner and repository name,
-head branch, intended base, and commit SHA match the verified values. Branch
-names alone cannot distinguish forks. Stop on missing or ambiguous matches.
+head branch, and intended base match the verified values. During discovery,
+compare its SHA with the current remote branch tip, before publishing local
+commits. A stale remote head is valid for selecting the existing PR to update;
+post-push verification must instead match `INSPECTED_HEAD`. Branch names alone
+cannot distinguish forks. With no matching candidate, continue to creation after
+publishing. Stop if a candidate lacks identity fields or multiple candidates
+match. If an existing PR matches, update it and read it back; do not create
+another PR.
 
 Resolve the base using `SKILL.md` before comparison. The tracking branch is
 useful for publication status, not automatically for the PR base.
@@ -40,7 +46,10 @@ repository and intended head independently of the local branch name. Only after
 authorization and inspection, resolve all push URLs with
 `git remote get-url --push --all <remote>`. Require exactly one destination and
 verify its repository identity and expected fork owner. Record that URL below;
-do not substitute the fetch URL or use a remote with multiple push destinations:
+do not substitute the fetch URL or use a remote with multiple push destinations.
+For `gh pr create`, set `PR_HEAD_ARG` to the verified branch for a same-repository
+PR, or `<verified-fork-owner>:<verified-head>` for a fork PR targeting upstream.
+Keep the Git refspec branch unqualified in both cases:
 
 ```bash
 INSPECTED_HEAD='<reviewed-local-commit-sha>'
@@ -50,9 +59,10 @@ git push "$PUSH_URL" "$INSPECTED_HEAD:refs/heads/<verified-head>" || exit 1
 PUBLISHED_HEAD="$(git ls-remote --heads "$PUSH_URL" \
   'refs/heads/<verified-head>' | cut -f1)"
 test "$PUBLISHED_HEAD" = "$INSPECTED_HEAD" || exit 1
+PR_HEAD_ARG='<verified-PR-head-argument>'
 gh pr create --repo '<verified-owner/repository>' \
   --base '<verified-base>' \
-  --head '<verified-head>' \
+  --head "$PR_HEAD_ARG" \
   --title '<type(scope): concrete subject>' \
   --body-file - <<'EOF'
 ## Summary
