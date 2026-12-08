@@ -1,17 +1,22 @@
 # Independent assessment
 
-- Review/round, reviewer execution identity, lens, qualification/context basis, independence and conflicts.
-- Packet digest and source verification: commands/method, results, missing or mismatched sources.
-- Criteria assessed and evidence limitations.
+- Review ID/round, purpose/depth, target and named next checkpoint.
+- Reviewer execution identity, lens, qualification/context basis, independence,
+  conflicts, packet/brief verification method and actual results.
+- Criteria assessed, mandatory missing evidence and limits.
 
 ## Findings
 
-| ID | Severity | Blocking? | Source location and evidence | Impact and governing criterion | Resolution or evidence needed |
-| --- | --- | --- | --- | --- | --- |
+For each finding record ID, severity, blocking status, source/evidence,
+causal impact, governing criterion, and resolving correction/evidence.
+Label preferences and hypotheses separately; do not invent issues to fill slots.
 
 ## Recommendation
 
-Decision mode: option ranking, rationale, disqualifiers, viable conditions, and tradeoffs.
-Artifact mode: satisfied/unsatisfied/unknown criteria and readiness for the named checkpoint.
-
-Record blocking preconditions separately from non-blocking follow-up obligations. Include residual risks, affected owners, open questions, confidence, and required verification or consumer feedback. Do not assert approval or completed testing from review agreement.
+Decision: option ranking, rationale, disqualifiers, compatible conditions and
+reserved user choice. Artifact: satisfied/unsatisfied/unknown criteria and
+support or rejection of the named checkpoint. Keep conditions classified as
+blocking preconditions or non-blocking obligations with owner/due event/failure
+response. Include residual risks, affected owners, questions and confidence.
+Do not assert passed tests, actual consumer feedback, or human approval from
+reviewer agreement. Follow the [round limit](../references/rounds.md).
