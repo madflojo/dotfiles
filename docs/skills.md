@@ -93,13 +93,14 @@ and changelog entries. The bootstrap boundary is the merged import commit
 `303626387d238095d18317844469300d77609d5d`; later skill changes remain eligible.
 Unrelated repository changes do not select skill packages for release.
 
-Tag and GitHub Release publication remain disabled by the action's explicit
-`skip-github-release: true` input. Creating a reviewable release PR does not
-require enabling publication. Do not merge generated release PRs while
-publication is disabled: a merged but untagged release can block subsequent
-release creation. Once publication is authorized, a separate reviewed PR must
-enable it in both the workflow input and release configuration. Do not publish
-a real release as a test.
+Component tag and GitHub Release publication are enabled in both the workflow
+input and release configuration. Merging a generated release PR causes the
+next successful `main` workflow to publish its component tag and GitHub Release.
+Review its version, package paths, notes, and checks before merging, and obtain
+owner authorization for the release. Routine maintenance authority to open a
+release proposal does not authorize merging or publishing it. Do not publish a
+real release as a test. Keep the workflow input and configuration aligned; an
+untagged merged release can block subsequent release proposals.
 
 Verify hosted bot-created PR checks before merging a release PR. GitHub can
 require maintainer approval to start these runs; no new credentials are
