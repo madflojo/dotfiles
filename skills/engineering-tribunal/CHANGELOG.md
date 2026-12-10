@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0](https://github.com/madflojo/dotfiles/compare/engineering-tribunal-v0.1.0...engineering-tribunal-v0.2.0) (2026-12-10)
+
+
+### Features
+
+* **engineering-tribunal:** route reviews through three bounded rounds ([#25](https://github.com/madflojo/dotfiles/issues/25)) ([e013351](https://github.com/madflojo/dotfiles/commit/e013351fd78326ac7343e9d670fde3781d52532c))
+* **work-follow-up:** track ownership through delivery ([#22](https://github.com/madflojo/dotfiles/issues/22)) ([03255b8](https://github.com/madflojo/dotfiles/commit/03255b8e3de5044835b9140d6f00ae32fdcee49e))
+
 ## [Unreleased]
 
 Initial development baseline: `0.1.0`. No releases have been published.
