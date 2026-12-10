@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/madflojo/dotfiles/compare/fun-pull-requests-v1.1.0...fun-pull-requests-v1.2.0) (2026-12-10)
+
+
+### Features
+
+* **fun-pull-requests:** guide diagrams and evidence in PRs ([#31](https://github.com/madflojo/dotfiles/issues/31)) ([d1ab43c](https://github.com/madflojo/dotfiles/commit/d1ab43cc1bb78d7d8d4c0b0986969f451064a93f))
+* **work-follow-up:** track ownership through delivery ([#22](https://github.com/madflojo/dotfiles/issues/22)) ([03255b8](https://github.com/madflojo/dotfiles/commit/03255b8e3de5044835b9140d6f00ae32fdcee49e))
+
 ## [1.1.0](https://github.com/madflojo/fun-pull-requests/compare/v1.0.0...v1.1.0) (2026-04-25)
 
 
