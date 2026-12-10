@@ -2,7 +2,7 @@
   "devDependencies": {
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "js-yaml": "5.5.0",
+    "js-yaml": "5.5.1",
     "markdownlint-cli2": "0.24.2",
     "release-please": "17.12.0",
     "skills": "1.10.1"
