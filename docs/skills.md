@@ -30,7 +30,7 @@ Run it in the intended target project with an absolute checkout path in place
 of `.` when the target project differs from this repository. Repeat with
 `fun-pull-requests`, `learn-this-project`, `review-this`,
 `engineering-tribunal`, `material-design-m3`, `diagram-quality`, or
-`work-follow-up` as needed.
+`work-follow-up`, or `session-analyzer` as needed.
 
 The former `m3` skill is now named `material-design-m3`. Before updating an
 existing installation, inspect and back up the old `m3` directory, then remove
