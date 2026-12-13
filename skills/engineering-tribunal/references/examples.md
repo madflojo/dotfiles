@@ -26,8 +26,9 @@ Sr. Engineer (`senior-engineer`) and QE Engineer (`qe-engineer`). Add
 Technical Writer (`technical-writer`) for recovery copy: four distinct
 instances, with qualification/context basis recorded. Supply identical
 retained r12 evidence and a keyboard/recovery task. Source inspection can
-proceed with declared gaps; usability readiness remains pending rendered
-observations. Do not present predicted user reactions as collected feedback."
+proceed with declared gaps; usability readiness remains pending actual
+intended user observations, for engineers or non-engineers as appropriate. Do
+not present predicted user reactions as collected feedback."
 
 ## Escalation after the final round
 
@@ -42,3 +43,24 @@ history. Escalate the exact authorization requirement and viable remedies to
 the competent authority. Do not run round 4 or reset the lifecycle to obtain
 agreement. A later draft has no readiness coverage from the r19 assessments;
 favorable votes supply neither an exception nor approval."
+
+## Newcomer comprehension
+
+**Input:** "Review this system ADR for architecture and for engineers new to
+this subsystem. It changes authorization boundaries."
+
+**Output:** "Retain Staff Engineer, System Architect and SRE; add
+Cybersecurity Expert for security impact and Jr. Engineer for requested
+comprehension. The junior inspection identifies missing prerequisites,
+undefined terms and skipped reasoning. It supplies no technical approval or
+actual junior-user evidence."
+
+## PR body and readiness to open
+
+**Input:** "The exact code diff already has applicable review evidence. Check
+the PR description and whether it is ready to open."
+
+**Output:** "Focused Engineering Manager delivery check: inspect the body and
+complete proposed diff/base/head, verify applicable reviews/checks and expose
+unresolved obligations. Reuse unchanged code assessment. This does not approve
+new code, imply merge readiness, or grant permission to publish the PR."

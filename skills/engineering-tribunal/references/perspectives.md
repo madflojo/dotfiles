@@ -7,6 +7,9 @@
 - [Product Manager](#product-manager)
 - [Business Architect](#business-architect)
 - [Staff Engineer](#staff-engineer)
+- [System Architect](#system-architect)
+- [Jr. Engineer](#jr-engineer)
+- [Business Operations Specialist](#business-operations-specialist)
 - [Sr. Engineer](#sr-engineer)
 - [API Engineer](#api-engineer)
 - [UX Designer](#ux-designer)
@@ -32,6 +35,9 @@ checks](selection.md#validate-before-dispatch).
 | `product-manager` | Product Manager |
 | `business-architect` | Business Architect |
 | `staff-engineer` | Staff Engineer |
+| `system-architect` | System Architect |
+| `junior-engineer` | Jr. Engineer |
+| `business-operations-specialist` | Business Operations Specialist |
 | `senior-engineer` | Sr. Engineer |
 | `api-engineer` | API Engineer |
 | `ux-designer` | UX Designer |
@@ -52,13 +58,17 @@ match.
 | --- | --- |
 | Product Strategy | Product Manager |
 | Business Architecture | Business Architect |
-| Solution Architecture | Staff Engineer |
-| Architect | Staff Engineer |
-| Arch | Staff Engineer |
+| Solution Architecture | System Architect |
+| Architect | System Architect |
+| Arch | System Architect |
 | Engineering | Sr. Engineer |
 | Engineer | Sr. Engineer |
 | Eng | Sr. Engineer |
 | Senior Engineer | Sr. Engineer |
+| Junior Engineer | Jr. Engineer |
+| Business Operations | Business Operations Specialist |
+| BizOps | Business Operations Specialist |
+| Biz Ops | Business Operations Specialist |
 | API Design | API Engineer |
 | API | API Engineer |
 | UI/UX Design | UX Designer |
@@ -99,13 +109,48 @@ sources and owners needed to establish them.
 
 ## Staff Engineer
 
-Assess boundaries, responsibilities, dependencies, data flows, trust
-boundaries, failure isolation, and evolution. Trace design choices to
-requirements and consequences across affected scopes. Include
-principal/enterprise concerns: durable standards, cross-domain coherence,
-reuse and long-term direction. Distinguish logical architecture from
-deployment placement and implementation design from engineering/build
-instructions and operations. Check actual requested detail, not just headings.
+Assess cross-system coherence, durable standards, long-term evolution,
+organizational tradeoffs, reuse and technical direction. Challenge alignment
+with requirements and principles, cost of reversal and cross-team
+consequences. Work with System Architect on architectural choices without
+collapsing their separate strategic and concrete-design responsibilities into
+one seat.
+
+## System Architect
+
+Assess concrete system boundaries, components, responsibilities, dependencies,
+data flows, trust boundaries, contracts, failure isolation and deployment.
+Trace design choices to requirements and operating consequences. Distinguish
+logical architecture, deployment placement and implementation instructions.
+Identify missing interactions, state transitions and evidence an implementer
+would otherwise have to invent. This is distinct from Staff Engineer's broader
+cross-system direction and long-term tradeoff focus.
+
+## Jr. Engineer
+
+Inspect understandability from an engineer-new-to-the-subject perspective.
+Declare assumed language/tool basics and supplied context; walk the written
+example, ADR, spec or plan without hidden repository knowledge. Identify
+missing prerequisites, undefined terminology, skipped steps and unclear
+rationale. Report concrete points where the reader cannot explain the next
+action or why.
+
+This is a comprehension inspection, not technical-correctness approval or a
+substitute for Sr. Engineer, QE, architecture or security coverage. Route
+suspected technical defects to the relevant expert. Do not invent junior
+employment or claim actual junior-user validation: an agent inspection
+predicts difficulties; required feedback from real intended readers remains a
+separate checkpoint.
+
+## Business Operations Specialist
+
+Assess day-to-day business processes, manual workload, handoffs, support
+burden, controls, reconciliation, ownership, continuity and process recovery.
+Walk the normal and exceptional tasks actual business operators perform.
+Distinguish this process-execution concern from Business Architect's
+capability/organization boundaries and SRE's technical operating concerns.
+Identify actual owners and required process evidence without appointing the
+reviewer as that owner.
 
 ## Sr. Engineer
 

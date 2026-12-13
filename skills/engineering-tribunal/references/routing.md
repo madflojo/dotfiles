@@ -30,42 +30,174 @@ applicable concerns are covered.
 
 ## Work-type defaults
 
+An architecture decision record (ADR) compares options and records a durable
+choice and its consequences. A product requirements document (PRD) defines
+the user problem, scope, outcomes and acceptance requirements. SRE means site
+reliability engineering; QE means quality engineering. Keep the canonical
+reviewer titles SRE and QE Engineer when dispatching.
+
 Use exact [catalog titles and IDs](perspectives.md). These are starting groups
 for substantive work, not automatic panels by file extension. Record the
 actual work type, review question, next checkpoint and any applicable focused
-exception. Issue/defect reporting and commit/PR delivery checks start focused;
-the other rows start as panels unless the focused exception applies. These
-delivery checks do not replace a required code/artifact panel.
+exception. Commit and PR delivery checks start focused. Other substantive rows
+start as panels unless a qualified focused exception applies; a routine
+bounded defect report may remain focused QE Engineer. Delivery checks do not
+replace required code/artifact review.
 
-The focused rows already select one default role: retain QE Engineer for an
-issue/defect report, Sr. Engineer for commit preparation, and Engineering Manager
-for PR preparation. A general clarity concern does not rename these defaults.
-The routine focused exception for a panel row selects its qualified lead before
-panel defaults are chosen; it does not replace a focused-row default.
+Retain the fixed focused lead: QE Engineer for a routine defect report, Sr.
+Engineer for commit preparation, Engineering Manager for PR preparation. A
+general clarity concern does not rename these defaults. A panel-row routine
+exception selects its qualified lead before panel defaults are chosen; it does
+not prune already selected defaults. A report with material
+technical/reproduction questions uses the substantive defect group below
+rather than two seats.
 
-| Work | Default role IDs |
+| Work | Roster definition |
 | --- | --- |
-| System ADR | staff-engineer, senior-engineer, sre |
-| Product/process ADR | product-manager, business-architect, senior-engineer |
-| Implementation plan | engineering-manager, senior-engineer, qe-engineer |
-| Technical spec/proposal | staff-engineer, senior-engineer, qe-engineer |
-| PRD | product-manager, senior-engineer, qe-engineer |
-| Features/user stories | product-manager, senior-engineer, qe-engineer |
-| Issue/defect report | qe-engineer |
-| Commit preparation | senior-engineer |
-| Open a PR | engineering-manager |
-| Own/user/agent code | senior-engineer, qe-engineer, engineering-manager |
-| Others' code | senior-engineer, qe-engineer, engineering-manager |
-| API/schema change | api-engineer, senior-engineer, qe-engineer |
-| UI/interaction change | ux-designer, senior-engineer, qe-engineer |
-| Technical writing/diagram | technical-writer, senior-engineer, ux-designer |
-| Skill/policy/workflow | senior-engineer, qe-engineer, engineering-manager |
-| Operations/migration/CI | sre, senior-engineer, qe-engineer |
+| System ADR | [system-adr](#system-adr) |
+| Product/process ADR | [process-adr](#process-adr) |
+| Implementation plan | [implementation-plan](#implementation-plan) |
+| Technical spec/proposal | [specification](#specification) |
+| PRD | [prd](#prd) |
+| Features/user stories | [stories](#stories) |
+| Issue/defect report | [defect-report](#defect-report) |
+| Commit preparation | [commit-preparation](#commit-preparation) |
+| Open a PR | [pr-preparation](#pr-preparation) |
+| Own/user/agent code | [own-code](#own-code) |
+| Others' code | [external-code](#external-code) |
+| API/schema change | [api-change](#api-change) |
+| UI/interaction change | [ui-change](#ui-change) |
+| Writing/diagrams/examples | [writing](#writing) |
+| Skill/agent-policy | [skill-policy](#skill-policy) |
+| Automation/workflows | [workflows](#workflows) |
+| Operations/migration/CI | [operations](#operations) |
 
-For unlisted work, select relevant canonical roles against the actual concerns
-and governing minimum; record the rationale instead of inventing a persona. Do
-not add irrelevant seats to reach three. If required independent coverage
-cannot be assembled, keep that checkpoint pending and escalate the gap.
+The linked rosters use canonical role IDs. For unlisted work, select relevant
+catalog roles against the actual concerns and governing minimum; record why.
+Do not add irrelevant seats to reach three. Missing required independent
+coverage leaves its checkpoint pending. Definitions apply to the review
+question, not merely the file extension.
+
+### System ADR
+
+Defaults: `staff-engineer`, `system-architect`, `sre`.
+
+Add Cybersecurity Expert when security impact is material. Staff Engineer
+examines direction/tradeoffs; System Architect examines concrete design.
+Neither replaces the other.
+
+### Process ADR
+
+Defaults: `product-manager`, `business-architect`, `senior-engineer`, `sre`,
+`business-operations-specialist`.
+
+Business Operations Specialist checks ongoing process work; SRE checks
+technical operating/maintenance burden. Business Architect checks capability
+and organization boundaries.
+
+### Implementation plan
+
+Defaults: `senior-engineer`, `qe-engineer`, `sre`.
+
+Review implementation feasibility, testable increments, operational
+dependencies, rollout and recovery. Engineering Manager is not an automatic
+plan default.
+
+### Specification
+
+Defaults: `staff-engineer`, `senior-engineer`, `qe-engineer`.
+
+Review precise contracts, error behavior, compatibility and measurable
+acceptance. Add System Architect when concrete system design needs independent
+coverage.
+
+### PRD
+
+Defaults: `product-manager`, `senior-engineer`, `qe-engineer`, `sre`,
+`cybersecurity-expert`.
+
+Keep operating feasibility and security/abuse requirements visible during
+product shaping, with user value and measurable acceptance.
+
+### Stories
+
+Defaults: `product-manager`, `senior-engineer`, `qe-engineer`.
+
+### Defect report
+
+Defaults: `qe-engineer`, `senior-engineer`, `technical-writer`.
+
+For a substantive report, QE checks reproduction/evidence, Sr. Engineer checks
+technical claims, and Technical Writer checks an actionable description. These
+are three distinct concerns, not an arbitrary third seat. A typo-only routine
+report with no material technical question may use focused QE.
+
+### Commit preparation
+
+Defaults: `senior-engineer`.
+
+### PR preparation
+
+Defaults: `engineering-manager`.
+
+Assess BOTH the PR body and readiness to open: explanation, complete diff
+scope, intended base/head, applicable code reviews, actual checks and
+unresolved obligations. It does not re-review unchanged code or assert merge
+readiness. See delivery rules below.
+
+### Own code
+
+Defaults: `senior-engineer`, `qe-engineer`, `engineering-manager`.
+
+### External code
+
+Defaults: `senior-engineer`, `qe-engineer`, `engineering-manager`, `sre`.
+
+The SRE default checks operability and recovery; retain the
+same quality criteria as own code and add SRE there whenever its operating
+trigger applies. Read-only review grants no permission to repair.
+
+### API change
+
+Defaults: `api-engineer`, `senior-engineer`, `qe-engineer`.
+
+### UI change
+
+Defaults: `ux-designer`, `senior-engineer`, `qe-engineer`.
+
+Define a real intended-user feedback checkpoint: users may be engineers or
+non-engineers. Identify the representative population and tasks rather than
+inventing a generic user-agent seat. Expert review may proceed with declared
+gaps; observed usability cannot clear without the required real-user evidence.
+
+### Writing
+
+Defaults: `technical-writer`, `senior-engineer`, `ux-designer`,
+`junior-engineer`.
+
+Always retain Jr. Engineer for substantive technical writing, diagrams and
+code examples, solely for understandability. Expert roles retain
+technical/design judgment; this is not evidence from actual junior readers.
+
+### Skill policy
+
+Defaults: `senior-engineer`, `qe-engineer`, `technical-writer`.
+
+Technical Writer checks executable instruction clarity alongside engineering
+and QE. Engineering Manager is not automatic here; add it only for material
+ownership, delivery coordination or decision-process changes.
+
+### Workflows
+
+Defaults: `sre`, `senior-engineer`, `qe-engineer`.
+
+Use the operating group for automation/workflow behavior. A combined skill and
+operating workflow retains both applicable groups; do not relabel work to omit
+required coverage.
+
+### Operations
+
+Defaults: `sre`, `senior-engineer`, `qe-engineer`.
 
 ## Add specialists
 
@@ -84,7 +216,11 @@ canonical role with separate focus; record why, not invented job titles.
 | API or schema contract semantics/compatibility | API Engineer |
 | Material interaction/accessibility/visual hierarchy | UX Designer |
 | Substantial user-facing wording, voice or explanation | Technical Writer |
-| Material business process or organizational boundary | Business Architect |
+| Material capability or organizational boundary | Business Architect |
+| Material ongoing business-process operation | Business Operations Specialist |
+| Independent concrete system-design coverage | System Architect |
+| Requested/newcomer comprehension of ADRs/specs/plans/examples | Jr. Engineer |
+| Material coordination, ownership or decision process | Engineering Manager |
 
 Required specialists are not waived by missing tools, budget or a familiar
 reviewer's general expertise. Missing qualification/context leaves the
@@ -110,11 +246,11 @@ evade a group.
 
 Example: an implementation plan changes an API authorization model, migrates
 credentials with rollback, and changes an accessible recovery screen/error
-copy. Retain Engineering Manager, Sr. Engineer and QE Engineer. Add API
-Engineer, Cybersecurity Expert, SRE, UX Designer and Technical Writer. This is
-one combined plan panel with eight distinct instances, not several overlapping
-panels or a three-seat substitution. Its question remains plan feasibility;
-implementation and rendered-user evidence are separate later checkpoints.
+copy. Retain Sr. Engineer, QE Engineer and SRE. Add API Engineer,
+Cybersecurity Expert, UX Designer and Technical Writer. This is one combined
+plan panel with seven distinct instances, not several overlapping panels or a
+three-seat substitution. Its question remains plan feasibility; implementation
+and rendered-user evidence are separate later checkpoints.
 
 Commit/PR preparation reviews the delivery artifact. Reuse an earlier code
 review only for the exact unchanged target/diff, criteria and evidence it

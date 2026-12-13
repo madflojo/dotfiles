@@ -75,6 +75,13 @@ pending. A domain focus cannot hide an extra persona or missing expertise.
 
 ## Consumer feedback checkpoint
 
+UI work requires an explicit feedback checkpoint with actual intended users,
+including engineers or non-engineers as the audience warrants. Record who,
+which representative tasks, when, and what acceptance claims depend on the
+observations. Missing participants or observations leave usability claims
+pending; expert exploration can proceed with declared limits. A Jr. Engineer
+agent inspection is not real-reader participation or user feedback.
+
 Treat consumers as evidence providers at a defined checkpoint, not automatic
 board members. Consumers can still hold decision authority or require
 consultation under the project's rules.
