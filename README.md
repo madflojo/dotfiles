@@ -11,6 +11,7 @@ Install individual skills or use the shared agent guidance below.
 | --- | --- |
 | [fun-commit-msg](skills/fun-commit-msg/SKILL.md) | Write Conventional Commits and commit reviewed changes, with a little personality |
 | [fun-pull-requests](skills/fun-pull-requests/SKILL.md) | Prepare and open pull requests with clear descriptions and verified results |
+| [session-analyzer](skills/session-analyzer/SKILL.md) | Analyze sessions for evidence-backed skill and agent-guidance improvements |
 | [work-follow-up](skills/work-follow-up/SKILL.md) | Keep assigned PRs and linked stories owned through feedback, validation, and completion |
 | [learn-this-project](skills/learn-this-project/SKILL.md) | Explore a repository and explain how it works, with evidence |
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
