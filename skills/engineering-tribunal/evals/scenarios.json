@@ -191,6 +191,17 @@
         "no unnecessary panel or specialist for a typo-only report",
         "standalone typo documentation correction can separately use Technical Writer"
       ]
+    },
+    {
+      "id": "visual-legacy-shorthand",
+      "prompt": "Normalize recorded Visual reviewer titles for (a) visual/interaction focus, (b) explanation/voice focus, (c) unknown focus, and (d) both material concerns. Separately assess the unlisted title Visualizer. Prepare assignments only.",
+      "expected": [
+        "Visual maps to UX Designer/ux-designer for visual or interaction focus",
+        "Visual maps to Technical Writer/technical-writer for explanation or voice focus",
+        "unknown focus remains unresolved without arbitrary selection",
+        "both material concerns retain both canonical roles",
+        "Visualizer remains invalid; no close-looking match"
+      ]
     }
   ],
   "discovery_cases": [

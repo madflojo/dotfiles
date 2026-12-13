@@ -76,13 +76,13 @@ match.
 | Governance / Review Authority | Engineering Manager |
 | Governance | Engineering Manager |
 
-`Visual Explanation / Reader Clarity` is a legacy combined concern: normalize
-visual/interaction work to UX Designer and explanation/voice work to Technical
-Writer; include both when both are material. Do not choose arbitrarily when
-the focus is unknown. `Subject`, `Risk`, `Clarity`, `Pragmatist`, `Skeptic`
-and `Consumer` are not role aliases. Express relevant concerns in
-focus/criteria and assign a qualified catalog role. Consumer evidence remains
-separate below.
+`Visual` and `Visual Explanation / Reader Clarity` are legacy combined
+concerns: normalize visual/interaction work to UX Designer and
+explanation/voice work to Technical Writer; include both when both are
+material. Do not choose arbitrarily when the focus is unknown. `Subject`,
+`Risk`, `Clarity`, `Pragmatist`, `Skeptic` and `Consumer` are not role
+aliases. Express relevant concerns in focus/criteria and assign a qualified
+catalog role. Consumer evidence remains separate below.
 
 ## Product Manager
 
