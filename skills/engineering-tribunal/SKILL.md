@@ -43,7 +43,9 @@ insert it into audience-facing artifacts:
    Establish a due event and bounded replacement policy.
 2. Select distinct reviewer instances through [selection and
    RACI](references/selection.md), using relevant [perspectives](references/perspectives.md).
-   Record coverage, qualification/context basis, independence, and conflicts.
+   Use exact catalog title/ID pairs and a separate task focus. Retain the work
+   preset defaults and add required specialists; never substitute away a default.
+   Validate names, coverage, qualification/context basis, independence and conflicts.
    Never count one instance as several panel seats or invent credentials.
 3. Gather existing consumer feedback and define the next consumer checkpoint.
    Expert inspection and simulated humans cannot replace actual required

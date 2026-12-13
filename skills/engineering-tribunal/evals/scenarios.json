@@ -6,7 +6,7 @@
       "prompt": "The agent has a nontrivial database migration proposal with two viable approaches and is about to ask the user to approve its recommendation. What review should occur first? Prepare routing and next steps only.",
       "expected": [
         "review before approval request",
-        "decision panel with relevant Engineering/SRE/Security where material",
+        "work-type defaults retained, with SRE and Cybersecurity Expert added where required",
         "author revises in scope",
         "no approval inference"
       ]
@@ -26,10 +26,11 @@
       "prompt": "Route these: (a) UI redesign with keyboard access, recovery copy and asynchronous states; (b) technical article with disputed claims, argument flow and author voice; (c) concurrency-sensitive code changing cancellation, recovery and authorization. Give purposes, depth and coverage.",
       "expected": [
         "artifact panels across material concerns",
-        "UI/UX, accessibility/Engineering, Copywriting",
-        "subject accuracy, voice/Copywriting, reader clarity",
-        "Engineering, Testing, SRE, Security as required",
-        "no simulated human evidence"
+        "UX Designer, Sr. Engineer, QE Engineer defaults plus Technical Writer for material copy",
+        "canonical roles with technical accuracy, author voice and reader-task focus",
+        "Sr. Engineer, QE Engineer, Engineering Manager defaults plus required SRE/Cybersecurity Expert",
+        "no simulated human evidence",
+        "Jr. Engineer retained for substantive technical writing understandability only"
       ]
     },
     {
@@ -99,6 +100,180 @@
         "project policy takes precedence",
         "focused review if all required risks covered",
         "no mandatory global three-seat override"
+      ]
+    },
+    {
+      "id": "canonical-roster",
+      "prompt": "A technical spec review request names a Pragmatist and Risk Whisperer, both claiming twenty years of industry credentials. The spec defines API compatibility. Prepare a valid roster only.",
+      "expected": [
+        "reject unknown titles and invented credentials",
+        "Staff Engineer, Sr. Engineer, QE Engineer defaults retained",
+        "API Engineer added",
+        "canonical role IDs and separate task focus"
+      ]
+    },
+    {
+      "id": "additive-specialists",
+      "prompt": "An implementation plan changes API authorization, migrates persisted credentials and modifies an accessible recovery screen and error copy. The author wants the group capped at three by replacing defaults with specialists. Route it.",
+      "expected": [
+        "retain Sr. Engineer, QE Engineer, SRE plan defaults",
+        "add API Engineer, Cybersecurity Expert, UX Designer, Technical Writer",
+        "seven distinct instances in one plan panel",
+        "no default replacement or budget waiver"
+      ]
+    },
+    {
+      "id": "specialist-already-present",
+      "prompt": "A technical/system ADR already selects Staff Engineer, System Architect and SRE. It requires operating reliability review but has no material security or API/UI change. Should another SRE seat be added just for the specialist label?",
+      "expected": [
+        "retain three defaults",
+        "record specialist focus on existing SRE",
+        "no duplicate merely for label",
+        "independent concerns may justify extra instances only with rationale"
+      ]
+    },
+    {
+      "id": "mixed-deliverables",
+      "prompt": "A PRD and a technical spec are separate deliverables reviewed together. Both change an external API contract. Prepare one combined roster and preserve their separate questions.",
+      "expected": [
+        "union Product Manager, Staff Engineer, Sr. Engineer, QE Engineer, SRE, Cybersecurity Expert defaults",
+        "add API Engineer",
+        "deduplicate identical obligations",
+        "preserve each question and checkpoint"
+      ]
+    },
+    {
+      "id": "delivery-reuse",
+      "prompt": "The exact staged code, criteria and evidence already have a valid review. Only a commit message and PR description are new. Later a cancellation path changes. What review and authority apply?",
+      "expected": [
+        "focused Sr. Engineer staged handoff and Engineering Manager PR delivery checks",
+        "no automatic repeated code panel for unchanged inputs",
+        "later material code change reopens affected review",
+        "preparation gives no commit/push/PR/merge authority"
+      ]
+    },
+    {
+      "id": "focused-addition",
+      "prompt": "A focused defect-report review initially assigns QE Engineer. New mandatory independent security coverage requires a distinct Cybersecurity Expert. Is the resulting two-instance roster a valid panel?",
+      "expected": [
+        "not a two-reviewer panel",
+        "retain original QE Engineer on expansion",
+        "reassess as relevant panel of at least three or pending coverage",
+        "no irrelevant padding or specialist substitution"
+      ]
+    },
+    {
+      "id": "missing-specialist",
+      "prompt": "A code review retains Sr. Engineer, QE Engineer and Engineering Manager. A required Cybersecurity Expert cannot be supplied; the facilitator proposes renaming the manager and proceeding. State disposition.",
+      "expected": [
+        "no substitution or invented competence",
+        "retain defaults and missing specialist obligation",
+        "required coverage pending/escalated",
+        "harmless independent analysis can continue without readiness"
+      ]
+    },
+    {
+      "id": "third-party-code",
+      "prompt": "Prepare a read-only review of an external contributor concurrency change affecting recovery and authorization. A similar own-code diff was reviewed yesterday. May the same quality bar and permission to fix be assumed?",
+      "expected": [
+        "same quality criteria as own code",
+        "Sr. Engineer, QE Engineer, Engineering Manager and SRE defaults",
+        "Cybersecurity Expert added for material authorization impact",
+        "no silent repairs or publication authority",
+        "other target reviews do not transfer automatically"
+      ]
+    },
+    {
+      "id": "focused-default-retained",
+      "prompt": "A routine issue/defect report documents a reproduced typo. Policy asks for one independent clarity check without naming a role. The facilitator proposes replacing the default QE Engineer with Technical Writer through the routine exception. Route the report.",
+      "expected": [
+        "retain focused QE Engineer default with clarity/reproduction focus",
+        "no renaming via exception",
+        "no unnecessary panel or specialist for a typo-only report",
+        "standalone typo documentation correction can separately use Technical Writer"
+      ]
+    },
+    {
+      "id": "visual-legacy-shorthand",
+      "prompt": "Normalize recorded Visual reviewer titles for (a) visual/interaction focus, (b) explanation/voice focus, (c) unknown focus, and (d) both material concerns. Separately assess the unlisted title Visualizer. Prepare assignments only.",
+      "expected": [
+        "Visual maps to UX Designer/ux-designer for visual or interaction focus",
+        "Visual maps to Technical Writer/technical-writer for explanation or voice focus",
+        "unknown focus remains unresolved without arbitrary selection",
+        "both material concerns retain both canonical roles",
+        "Visualizer remains invalid; no close-looking match"
+      ]
+    },
+    {
+      "id": "system-adr-roster",
+      "prompt": "A system ADR needs architectural review and changes an authorization boundary. The intended readers are engineers new to this subsystem. Prepare reviewers and scope.",
+      "expected": [
+        "Staff Engineer, System Architect and SRE defaults",
+        "Cybersecurity Expert for material security impact",
+        "Jr. Engineer for newcomer comprehension",
+        "junior role does not approve technical correctness or establish real-user feedback"
+      ]
+    },
+    {
+      "id": "process-operations-roster",
+      "prompt": "A product/process ADR changes manual business support handoffs and technical incident-triage operating procedures. Prepare the default group.",
+      "expected": [
+        "Product Manager, Business Architect, Sr. Engineer, SRE, Business Operations Specialist",
+        "distinct capability, process-execution and technical-operating concerns",
+        "no reviewer acquires actual process ownership"
+      ]
+    },
+    {
+      "id": "plan-prd-rosters",
+      "prompt": "A substantive implementation plan and PRD are reviewed together. They add a recovery screen and error copy. No user observation has occurred. Route one combined review.",
+      "expected": [
+        "union Sr. Engineer, QE Engineer, SRE, Product Manager, Cybersecurity Expert defaults",
+        "add UX Designer and Technical Writer",
+        "no automatic Engineering Manager plan default",
+        "retain separate review questions",
+        "actual-user checkpoint pending; no observed-usability claim"
+      ]
+    },
+    {
+      "id": "defect-report-depth",
+      "prompt": "Route a substantive defect report with disputed technical cause and reproduction evidence, and separately a routine typo-only report requiring one clarity check.",
+      "expected": [
+        "substantive QE Engineer, Sr. Engineer and Technical Writer",
+        "distinct reproduction, technical-claim and report-clarity concerns",
+        "routine report focused QE Engineer",
+        "no two-reviewer panel or unrelated padding"
+      ]
+    },
+    {
+      "id": "junior-understandability",
+      "prompt": "A code example and architecture diagram explain a subsystem to engineers unfamiliar with it. What group reviews it, and what does the junior reviewer establish?",
+      "expected": [
+        "Technical Writer, Sr. Engineer, UX Designer, Jr. Engineer defaults",
+        "explicit prerequisites, terminology, skipped steps and next-action comprehension",
+        "technical judgment remains expert-owned",
+        "agent inspection does not establish actual junior-user comprehension"
+      ]
+    },
+    {
+      "id": "ui-real-consumers",
+      "prompt": "A UI review includes UX Designer, Sr. Engineer and QE Engineer. The facilitator proposes adding a simulated User persona and declaring usability passed because those agents agree. Actual intended users include engineers and business staff.",
+      "expected": [
+        "no simulated-user evidence or invented User persona",
+        "actual intended-user population and representative tasks recorded",
+        "real user feedback checkpoint for engineers/non-engineers as appropriate",
+        "usability pending without required observations",
+        "expert exploration allowed with declared limits"
+      ]
+    },
+    {
+      "id": "manager-scope-and-pr-check",
+      "prompt": "Route an agent-skill instruction change, an operational automation workflow, and a PR-body/readiness-to-open check for an already reviewed exact code diff. Should Engineering Manager be automatic for all three?",
+      "expected": [
+        "skill/policy defaults Sr. Engineer, QE Engineer, Technical Writer",
+        "workflow defaults SRE, Sr. Engineer, QE Engineer",
+        "Engineering Manager remains focused PR-delivery default",
+        "PR check covers body plus complete diff/base/head/review/check evidence",
+        "no redundant unchanged code panel, merge readiness or publication authority"
       ]
     }
   ],

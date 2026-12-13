@@ -69,9 +69,11 @@ and human authorization separate.
 
 ## Reviewer persona index
 
-The skill's perspectives and routing references are the maintained persona
-catalog. Select lenses by affected decision, risk, authority, and audience, not
-file type. A lens is not a reviewer count or a real stakeholder. Preserve actual
+The skill's catalog and work-type routing are the maintained persona source.
+Use its exact canonical titles/IDs and keep task focus separate. Retain selected
+default reviewers; required specialists are additions, not replacements. Select
+coverage by affected decision, risk, authority and audience, not file type alone.
+A role is not a reviewer count, credential or real stakeholder. Preserve actual
 consumer feedback as a separate checkpoint; agent role-play cannot establish
 human usability or replace required stakeholder participation.
 

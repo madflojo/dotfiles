@@ -1,7 +1,8 @@
 # Independent assessment
 
 - Review ID/round, purpose/depth, target and named next checkpoint.
-- Reviewer execution identity, lens, qualification/context basis, independence,
+- Reviewer execution identity, canonical title/ID, separate task focus,
+  default/addition status, qualification/context basis, independence,
   conflicts, packet/brief verification method and actual results.
 - Criteria assessed, mandatory missing evidence and limits.
 
