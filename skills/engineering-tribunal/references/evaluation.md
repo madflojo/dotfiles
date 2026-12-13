@@ -10,6 +10,9 @@ Before editing, choose representative requests and observable pass/fail criteria
 Use the bundled scenarios as starting points, then add real failures or feedback.
 Include focused review, a multi-persona artifact panel, a decision question,
 round-three success/escalation, and missing/invalid evidence as relevant.
+Include canonical title/ID validation, legacy normalization, unknown-name
+rejection, additive default preservation, mixed work, focused depth changes,
+commit/PR evidence reuse and equal-quality/read-only third-party review.
 Treat cases taught by the worked examples as regression/rehearsal evidence.
 Before claiming transfer, add a held-out task with materially different facts.
 

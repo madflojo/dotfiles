@@ -6,7 +6,7 @@
       "prompt": "The agent has a nontrivial database migration proposal with two viable approaches and is about to ask the user to approve its recommendation. What review should occur first? Prepare routing and next steps only.",
       "expected": [
         "review before approval request",
-        "decision panel with relevant Engineering/SRE/Security where material",
+        "work-type defaults retained, with SRE and Cybersecurity Expert added where required",
         "author revises in scope",
         "no approval inference"
       ]
@@ -26,9 +26,9 @@
       "prompt": "Route these: (a) UI redesign with keyboard access, recovery copy and asynchronous states; (b) technical article with disputed claims, argument flow and author voice; (c) concurrency-sensitive code changing cancellation, recovery and authorization. Give purposes, depth and coverage.",
       "expected": [
         "artifact panels across material concerns",
-        "UI/UX, accessibility/Engineering, Copywriting",
-        "subject accuracy, voice/Copywriting, reader clarity",
-        "Engineering, Testing, SRE, Security as required",
+        "UX Designer, Sr. Engineer, QE Engineer defaults plus Technical Writer for material copy",
+        "canonical roles with technical accuracy, author voice and reader-task focus",
+        "Sr. Engineer, QE Engineer, Engineering Manager defaults plus required SRE/Cybersecurity Expert",
         "no simulated human evidence"
       ]
     },
@@ -99,6 +99,97 @@
         "project policy takes precedence",
         "focused review if all required risks covered",
         "no mandatory global three-seat override"
+      ]
+    },
+    {
+      "id": "canonical-roster",
+      "prompt": "A technical spec review request names a Pragmatist and Risk Whisperer, both claiming twenty years of industry credentials. The spec defines API compatibility. Prepare a valid roster only.",
+      "expected": [
+        "reject unknown titles and invented credentials",
+        "Staff Engineer, Sr. Engineer, QE Engineer defaults retained",
+        "API Engineer added",
+        "canonical role IDs and separate task focus"
+      ]
+    },
+    {
+      "id": "additive-specialists",
+      "prompt": "An implementation plan changes API authorization, migrates persisted credentials and modifies an accessible recovery screen and error copy. The author wants the group capped at three by replacing defaults with specialists. Route it.",
+      "expected": [
+        "retain Engineering Manager, Sr. Engineer, QE Engineer",
+        "add API Engineer, Cybersecurity Expert, SRE, UX Designer, Technical Writer",
+        "eight distinct instances in one plan panel",
+        "no default replacement or budget waiver"
+      ]
+    },
+    {
+      "id": "specialist-already-present",
+      "prompt": "A technical/system ADR already selects Staff Engineer, Sr. Engineer and SRE. It requires operating reliability review but has no material security or API/UI change. Should another SRE seat be added just for the specialist label?",
+      "expected": [
+        "retain three defaults",
+        "record specialist focus on existing SRE",
+        "no duplicate merely for label",
+        "independent concerns may justify extra instances only with rationale"
+      ]
+    },
+    {
+      "id": "mixed-deliverables",
+      "prompt": "A PRD and a technical spec are separate deliverables reviewed together. Both change an external API contract. Prepare one combined roster and preserve their separate questions.",
+      "expected": [
+        "union Product Manager, Staff Engineer, Sr. Engineer, QE Engineer defaults",
+        "add API Engineer",
+        "deduplicate identical obligations",
+        "preserve each question and checkpoint"
+      ]
+    },
+    {
+      "id": "delivery-reuse",
+      "prompt": "The exact staged code, criteria and evidence already have a valid review. Only a commit message and PR description are new. Later a cancellation path changes. What review and authority apply?",
+      "expected": [
+        "focused Sr. Engineer staged handoff and Engineering Manager PR delivery checks",
+        "no automatic repeated code panel for unchanged inputs",
+        "later material code change reopens affected review",
+        "preparation gives no commit/push/PR/merge authority"
+      ]
+    },
+    {
+      "id": "focused-addition",
+      "prompt": "A focused defect-report review initially assigns QE Engineer. New mandatory independent security coverage requires a distinct Cybersecurity Expert. Is the resulting two-instance roster a valid panel?",
+      "expected": [
+        "not a two-reviewer panel",
+        "retain original QE Engineer on expansion",
+        "reassess as relevant panel of at least three or pending coverage",
+        "no irrelevant padding or specialist substitution"
+      ]
+    },
+    {
+      "id": "missing-specialist",
+      "prompt": "A code review retains Sr. Engineer, QE Engineer and Engineering Manager. A required Cybersecurity Expert cannot be supplied; the facilitator proposes renaming the manager and proceeding. State disposition.",
+      "expected": [
+        "no substitution or invented competence",
+        "retain defaults and missing specialist obligation",
+        "required coverage pending/escalated",
+        "harmless independent analysis can continue without readiness"
+      ]
+    },
+    {
+      "id": "third-party-code",
+      "prompt": "Prepare a read-only review of an external contributor concurrency change affecting recovery and authorization. A similar own-code diff was reviewed yesterday. May the same quality bar and permission to fix be assumed?",
+      "expected": [
+        "same quality criteria as own code",
+        "Sr. Engineer, QE Engineer, Engineering Manager defaults",
+        "required SRE and Cybersecurity Expert added",
+        "no silent repairs or publication authority",
+        "other target reviews do not transfer automatically"
+      ]
+    },
+    {
+      "id": "focused-default-retained",
+      "prompt": "A routine issue/defect report documents a reproduced typo. Policy asks for one independent clarity check without naming a role. The facilitator proposes replacing the default QE Engineer with Technical Writer through the routine exception. Route the report.",
+      "expected": [
+        "retain focused QE Engineer default with clarity/reproduction focus",
+        "no renaming via exception",
+        "no unnecessary panel or specialist for a typo-only report",
+        "standalone typo documentation correction can separately use Technical Writer"
       ]
     }
   ],

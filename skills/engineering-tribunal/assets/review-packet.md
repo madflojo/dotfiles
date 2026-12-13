@@ -12,8 +12,11 @@ outcome/acceptance/completion records stay outside those inputs.
 - Requirements, affected scope/owners, evidence, assumptions and unknowns.
 - Decision: meaningful options, benefits/costs, rationale and consequences.
 - Artifact: criteria and representative reader/operator tasks to assess.
-- Reviewer identity/lens, qualifications, independence/conflicts, due event,
-  required coverage, selection rationale, and bounded replacement policy.
+- Work type(s), selected default title/ID pairs, additive specialists/triggers,
+  already-covered obligations, focused exception and any missing coverage.
+- Per reviewer: execution identity, canonical title/ID, separate task focus,
+  default/addition status, qualification basis, independence/conflicts, due event
+  and bounded replacement policy. Validate the roster before dispatch.
 - Existing consumer feedback and next checkpoint: population/task, method,
   acceptance, owner/due event, evidence gaps and dependent claims.
 - Prior findings/dispositions for later rounds; original versions retained.

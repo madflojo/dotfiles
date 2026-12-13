@@ -1,7 +1,9 @@
 # Review synthesis
 
 - Review ID, purpose/depth, substantive round (1–3), target/evidence identity.
-- Valid reviewer identities/lenses, required coverage, omissions, invalid
+- Work types/questions, selected defaults, additive specialists/triggers and
+  focused exceptions; confirm retained defaults and required coverage.
+- Valid reviewer identities/canonical titles/IDs/focus, missing coverage, invalid
   assessments/replacements, and RACI/selection rationale.
 - Review execution status: complete, incomplete, or invalidated.
 - Consensus status and named next checkpoint; individual rankings/assessments,
