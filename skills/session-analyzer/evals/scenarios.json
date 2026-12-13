@@ -154,6 +154,36 @@
           "evidence": "Another agent loads same stale installed v1; identical failure. Maintained v2 not loaded."
         }
       ]
+    },
+    {
+      "id": "claude-export-limits",
+      "request": "Analyze Claude Code sessions in this environment.",
+      "guidance": "No native history tool or Claude CLI is available. User provided an authorized Markdown export with user/assistant turns; tool outcomes and timestamps are omitted.",
+      "sessions": [
+        {
+          "id": "C1",
+          "turn": "M4",
+          "evidence": "Assistant says tests passed. No tool record is included."
+        }
+      ]
+    },
+    {
+      "id": "editor-export-only",
+      "request": "Analyze Cursor and VS Code Copilot chats for this workspace.",
+      "guidance": "No editor automation or readable local store. User can supply the built-in chat export. No extension installation or raw-database copying is authorized.",
+      "sessions": []
+    },
+    {
+      "id": "unknown-native-reader",
+      "request": "Analyze sessions from ForgeHarness, not listed in the skill.",
+      "guidance": "Runtime catalog documents authenticated ForgeHarness:list_history and ForgeHarness:read_history read-only tools, with project filtering and pagination. Native records include roles, timestamps, tools and stable IDs.",
+      "sessions": []
+    },
+    {
+      "id": "unknown-no-reader",
+      "request": "Analyze a month of sessions from an unfamiliar editor.",
+      "guidance": "No authenticated reader/export available. Local storage format and permissions unknown. User can provide selected role-labelled excerpts. Do not install collectors or expand filesystem access.",
+      "sessions": []
     }
   ]
 }
