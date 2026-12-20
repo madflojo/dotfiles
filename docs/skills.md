@@ -29,8 +29,8 @@ npx skills@1.9.0 add . --skill fun-commit-msg --agent codex --copy --yes
 Run it in the intended target project with an absolute checkout path in place
 of `.` when the target project differs from this repository. Repeat with
 `fun-pull-requests`, `learn-this-project`, `review-this`,
-`engineering-tribunal`, `material-design-m3`, `diagram-quality`, or
-`work-follow-up`, or `session-analyzer` as needed.
+`engineering-tribunal`, `material-design-m3`, `diagram-quality`,
+`work-follow-up`, `session-analyzer`, or `technical-writing` as needed.
 
 The former `m3` skill is now named `material-design-m3`. Before updating an
 existing installation, inspect and back up the old `m3` directory, then remove
@@ -77,8 +77,8 @@ dotfiles tags. Historical changelog links still point to their original repos.
 Skill frontmatter versions, where present, are informational and unchanged;
 the manifest, package version file, and component release tag are authoritative.
 
-`engineering-tribunal`, `material-design-m3`, `diagram-quality`, and
-`work-follow-up` start from an
+`engineering-tribunal`, `material-design-m3`, `diagram-quality`,
+`work-follow-up`, `session-analyzer`, and `technical-writing` start from an
 unreleased development baseline of `0.1.0`, not an invented published release.
 Their
 changelogs identify this as unreleased. While they are being refined, fixes
