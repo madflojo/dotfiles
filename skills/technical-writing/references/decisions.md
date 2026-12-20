@@ -1,23 +1,58 @@
 # Decisions and discussion
 
-Use the project's template and lifecycle. The following questions guide
-the content within that structure. All examples are hypothetical.
+## Contents
+
+- [Architecture decision records](#architecture-decision-records)
+- [Requests for discussion](#requests-for-discussion)
+
+Use the project template and lifecycle. Preserve recorded dates, approvals,
+and rationale.
 
 ## Architecture decision records
 
-1. Name the choice in the title. Start with the recorded status and scope.
-   If no decision exists, describe the proposal and leave approval open.
-2. Explain the constraint that makes a choice necessary. Include enough
-   context to understand the tradeoff without reading the entire project
-   history.
-3. Compare viable options against the same criteria. State why each
-   alternative does or does not meet a requirement. Mark unknown costs.
-   Avoid unsupported scores or invented alternatives.
-4. Record the choice and the decisive evidence. Explain the downside
-   accepted with the choice and who bears it when known.
-5. Describe how to verify the outcome and what would justify revisiting
-   the choice. Preserve original dates, status, and rationale when editing.
-   Follow the project process for amendments and superseding decisions.
+### Name the choice and status
+
+Put the scope and actual decision status in the opening. Assume the team has
+approval to investigate only.
+
+- **Incorrect.** Adopt a shared database for all services.
+- **Correct.** Proposed ADR — Evaluate a shared database for the two reporting
+  services.
+- **Why.** The title bounds both the proposal and its authority.
+
+### Show the deciding constraint
+
+Explain why the choice matters and compare viable options against the same
+requirement.
+
+- **Incorrect.** We chose a queue because it is better.
+- **Correct.** The API must accept jobs while workers are offline. A durable
+  queue can retain jobs during outages. Direct dispatch requires a worker to
+  be available.
+- **Why.** The reader can reconstruct the decision without a score or an
+  invented ranking.
+
+### Record consequences
+
+Identify the downside, who bears it when known, and how to verify the outcome.
+
+- **Incorrect.** The queue solves outages.
+- **Correct.** The queue absorbs a worker outage until capacity runs out.
+  Operations must monitor queue depth and verify that workers drain the
+  backlog after recovery.
+- **Why.** The decision has a limit and a way to check it.
+
+### Preserve history
+
+Record what would trigger reconsideration. Follow the project process to amend
+or supersede an accepted decision.
+
+- **Incorrect.** Rewrite the accepted ADR to describe the new storage proposal
+  as current.
+- **Correct.** Keep the accepted storage decision. Link the proposed
+  replacement and explain the new retention constraint.
+- **Why.** Reviewers can distinguish the original rationale from the proposed
+  change.
 
 ### Example of a proposed decision
 
@@ -35,13 +70,27 @@ remains. It makes no claim of exactly-once delivery.
 
 ## Requests for discussion
 
-Lead with a question that a reviewer can answer. Separate fixed constraints
-from assumptions the discussion may challenge. Explain the current behavior
-before describing alternatives. Include the cost of retaining it when known.
+### Ask an answerable question
 
-Use parallel language for alternatives. Give each option the same space
-for relevant evidence, limitations, and unanswered questions. A supported
-recommendation can appear as a proposal. Preserve unresolved objections.
+Separate fixed constraints from assumptions. State the current behavior and
+invite evidence that could change the choice.
+
+- **Incorrect.** How should exports work?
+- **Correct.** The gateway closes requests after 30 seconds. Should exports
+  that exceed this deadline run in the background?
+- **Why.** The question identifies the decision and the constraint.
+
+### Compare alternatives fairly
+
+Use parallel criteria. Include the cost of keeping the current design,
+unresolved objections, and missing evidence.
+
+- **Incorrect.** Background exports are the obvious winner.
+- **Correct.** Direct downloads require a timely response. Background exports
+  require clients to retrieve results later. Can existing clients do that?
+- **Why.** The open compatibility question could change the recommendation.
+- **Exception.** A supported preference may appear as a proposal. Preserve
+  dissent and unresolved costs.
 
 ### Example of an open question
 

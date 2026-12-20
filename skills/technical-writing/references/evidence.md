@@ -1,5 +1,13 @@
 # Evidence, decisions, and review
 
+## Contents
+
+- [Establish what the source supports](#establish-what-the-source-supports)
+- [Qualify claims](#qualify-claims)
+- [Preserve meaning](#preserve-meaning)
+- [Review the document](#review-the-document)
+- [Final checks](#final-checks)
+
 ## Establish what the source supports
 
 Read the relevant specification, decision, implementation, measurements,
@@ -20,24 +28,71 @@ Use present tense for established behavior and past tense for completed
 events. Mark proposed behavior explicitly. Do not let “will” imply approval
 or delivery when a change remains under discussion.
 
-## Remove opinion without creating certainty
+## Qualify claims
 
-- Do not turn “I believe the queue caused the delay” into “The queue caused
-  the delay.” If the cause is unknown, label it as a hypothesis. If timing
-  data exists, report what the timings show.
-- Replace value judgments such as “better,” “robust,” or “scalable” with
-  the relevant criterion and evidence. If evidence is absent, identify the
-  open question. Do not invent a number to make the sentence concrete.
-- Attribute a documented stakeholder concern when it explains a constraint.
-  Distinguish a preference from a binding requirement.
-- Support a recommendation with the requirement, the mechanism that meets
-  it, and the cost. If the evidence does not distinguish options, leave
-  the choice open.
-- Place a source link beside the claim it supports. Preserve limitations,
-  dates, sample sizes, versions, and scope where they affect interpretation.
-  Label hypothetical numbers and distinguish them from measured results.
+### Keep opinions separate from observations
 
-## Protect technical meaning
+Remove personal judgments without asserting an unverified cause. Use “because”
+only for supported causes.
+
+- **Incorrect.** I think the queue caused the delay.
+- **Correct.** Queueing might explain the delay. Compare enqueue and start
+  times to measure the wait.
+- **Why.** The revision gives a way to test the hypothesis.
+
+### Keep the scope of measurements
+
+Cite the supporting record near the claim. Preserve relevant dates, versions,
+sample sizes, environments, and limitations.
+
+- **Incorrect.** The new version is always faster.
+- **Correct.** In the staging test, version 2 had lower median latency across
+  500 requests.
+- **Why.** The evidence covers one test and one metric.
+- **Exception.** Without measurements, identify the open question. Label
+  illustrative numbers as hypothetical.
+
+### Expose assumptions
+
+State a dependency and how to verify it before relying on it.
+
+- **Incorrect.** The migration fits in the maintenance window.
+- **Correct.** The estimate assumes the copy finishes within one hour. Time a
+  representative copy before scheduling the migration.
+- **Why.** A reader can test the assumption.
+
+### Distinguish intent from current behavior
+
+Use present tense for current behavior, past tense for events, and explicit
+status for proposed changes.
+
+- **Incorrect.** The service will retry failed writes.
+- **Correct.** The proposal adds retries for failed writes. The deployed
+  version makes one attempt.
+- **Why.** The reader can tell what happens today.
+- **Exception.** Describe deployed behavior only when verified for the
+  relevant version.
+
+### Attribute preferences
+
+Identify the stakeholder and whether the preference is binding.
+
+- **Incorrect.** We must retain logs for a year.
+- **Correct.** Support requested one year of retention. The retention period
+  remains open.
+- **Why.** A request carries different authority from an approved requirement.
+
+### Justify recommendations
+
+Connect the criterion, mechanism, and cost. If evidence cannot distinguish the
+options, keep the question open.
+
+- **Incorrect.** Replication is obviously better.
+- **Correct.** A second copy preserves access after one disk fails if the
+  copies use separate disks. It also requires more storage.
+- **Why.** The tradeoff and failure boundary are explicit.
+
+## Preserve meaning
 
 Preserve the source's level of obligation. Follow any defined project terms.
 Do not silently substitute one of these meanings for another.
@@ -55,9 +110,46 @@ is known. Do not infer permission from capability. Preserve strict and
 inclusive bounds, negation, exceptions, and quantifiers such as “each”
 and “at least one.”
 
-For example, a timeout records the end of the client's wait. The server
-might still have completed the operation. “The request failed” would
-assert an outcome the client has not established.
+### Preserve obligations and permissions
+
+If the policy recommends retries, keep the recommendation distinct from a
+requirement.
+
+- **Incorrect.** Clients must retry transient failures.
+- **Correct.** Clients should retry transient failures.
+- **Why.** “Must” would prohibit exceptions the policy allows.
+
+### Retain quantifiers and exceptions
+
+Check each condition and how many items it covers. Assume one acknowledgment
+suffices.
+
+- **Incorrect.** Every replica must acknowledge the write.
+- **Correct.** At least one replica must acknowledge the write.
+- **Why.** The first rule would block completion when any replica is
+  unavailable.
+
+### Limit conclusions to observable facts
+
+Report what the observer knows when a response is missing.
+
+- **Incorrect.** The operation failed when the client timed out.
+- **Correct.** The client stopped waiting. The server might still have
+  completed the operation.
+- **Why.** A local deadline does not establish the remote outcome.
+
+## Review the document
+
+### Give actionable findings
+
+For each finding, identify the passage, its effect, and the smallest useful
+fix.
+
+- **Incorrect.** This section is confusing.
+- **Correct.** “The request failed” asserts a remote outcome. Use “The client
+  timed out” unless the server confirmed failure.
+- **Why.** The author can verify the issue and correct it without rewriting
+  the section.
 
 ## Final checks
 

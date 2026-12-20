@@ -1,12 +1,13 @@
 ---
 name: technical-writing
 description: >-
-  Use only when drafting, editing, or reviewing technical documentation such
-  as ADRs, RFDs, PRDs, architecture blueprints, design specifications, API
-  references, README instructions, and runbooks. Do not use for personalized
+  Drafts, edits, and reviews technical documentation using concrete examples
+  and evidence checks. Applies only to technical outputs such as ADRs, RFDs,
+  PRDs, architecture blueprints, design specifications, API references,
+  README instructions, and runbooks. Does not apply to personalized
   correspondence, emails, messages, media, social posts, blogs, articles,
   books, newsletters, talks, or marketing, even on technical subjects.
-  For mixed requests, apply only to the technical documentation.
+  For mixed requests, it applies only to the technical documentation.
 license: Apache-2.0
 ---
 
@@ -25,13 +26,17 @@ rules. Use the supplied project material for facts and local conventions.
 
 1. Identify the output, reader, task, and requested editing scope. Inspect the
    project template, terminology, document status, and supplied evidence.
-2. Always read [writing rules](references/style.md) and
-   [evidence and review](references/evidence.md). Apply both to every draft,
-   edit, and review.
+2. Use [writing rules](references/style.md) and
+   [evidence and review](references/evidence.md) for every task. For a narrow
+   edit, use their contents lists to select relevant sections.
 3. Read the matching guide below. Combine guides only for sections that
    serve different purposes. Keep the project structure where one exists.
-4. Use the final checks in the evidence guide. For review requests, report
-   findings without editing unless the user also requests changes.
+4. Apply the rules to the supplied facts. Each example assumes a hypothetical
+   source supports the details in the correction. Never infer missing facts
+   from the incorrect wording or copy example values into a document.
+5. Run the final checks in the evidence guide. Correct any discrepancies and
+   recheck the affected passages. For review requests, report findings
+   without editing unless the user also requests changes.
 
 | Requested output | Read |
 | --- | --- |

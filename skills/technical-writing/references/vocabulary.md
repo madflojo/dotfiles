@@ -1,7 +1,11 @@
 # Vocabulary and revision examples
 
-Use these examples to resolve wording problems. They illustrate possible
-systems. Check the actual behavior before adopting any example.
+## Contents
+
+- [Decide whether to simplify a term](#decide-whether-to-simplify-a-term)
+- [Choose concrete words](#choose-concrete-words)
+- [Resolve technical names](#resolve-technical-names)
+- [Check meaning after editing](#check-meaning-after-editing)
 
 ## Decide whether to simplify a term
 
@@ -15,57 +19,102 @@ systems. Check the actual behavior before adopting any example.
    infer a stronger guarantee, a different actor, or a different order?
    If so, restore the missing distinction.
 
-| Original wording | Possible revision | Boundary |
-| --- | --- | --- |
-| Initiate transmission | Send the request | Use when the action is sending. |
-| Utilize the cache | Use the cache | The longer verb adds no detail. |
-| Persist the record | Save the record to disk | If disk storage is known. |
-| The request succeeded | The queue accepted the job | Completion is unknown. |
+## Choose concrete words
 
-“Save” alone may hide a durability guarantee. If the contract requires
-the record to survive a restart, state that guarantee explicitly. Do not
-infer a particular storage device from the word “persist.”
+### Cut empty phrases
 
-## Explain behavior before adding terminology
+Replace a wordy phrase with an action verb. Remove redundant pairs and empty
+introductions.
 
-Instead of “Pool saturation increases acquisition latency,” describe what
-happens in the specific pool.
+- **Incorrect.** In order to perform an analysis of the logs, utilize the
+  filter.
+- **Correct.** Use the filter to analyze the logs.
+- **Why.** The shorter wording preserves both action and purpose.
 
-> When all connections are busy, the next request waits for a connection.
-> This waiting time contributes to the total time the caller observes.
+### Preserve guarantees
 
-If the pool rejects requests immediately, the example is wrong. Use
-“The pool rejects new requests while all connections are busy.” A plain
-sentence still needs to match the actual failure mode.
+Keep the required outcome when simplifying a technical term.
 
-## Use consistent names without merging concepts
+- **Incorrect.** Save the job.
+- **Correct.** Save the job so it survives a restart.
+- **Why.** A requirement for durability needs a failure boundary.
+- **Exception.** Do not specify disk storage unless the design requires it.
 
-- Repeat the noun when a pronoun could point to more than one component.
-  “The worker tells the scheduler when the worker finishes” identifies
-  which component completes the work.
-- Use a stable term for each object. A message may describe a job,
-  and a worker may make several attempts to complete that job. Counting
-  messages, jobs, and attempts can produce three different totals.
-- Preserve the spelling and case of official names and literal identifiers.
-  Define a local abbreviation once if it saves repeated long phrases.
-  Do not shorten two names to the same abbreviation.
-- Unpack a chain of modifiers by naming its relationships. “Service account
-  key rotation policy” becomes “the policy for rotating service account
-  keys.” If the phrase is an official title, keep the title and explain it.
+### Describe actual behavior
 
-## Remove ambiguity without stripping meaning
+Identify which action follows the condition. Assume a pool that rejects excess
+requests.
 
-- Prefer a verb when a noun hides responsibility. Replace “Execution of
-  the migration occurs at startup” with “The service runs the migration
-  at startup” only if the service owns that step.
-- Check the scope of negatives. “The client does not retry every error”
-  permits some retries. “The client never retries” rules them all out.
-- Separate time from cause. “After the rollout, latency increased” records
-  sequence. “The rollout increased latency” requires causal evidence.
-- Keep units attached to values. Distinguish a change from 2% to 3%
-  from an increase of 1%. The first change is one percentage point.
-- Remove unnecessary qualifiers such as “very” and “really.” Preserve
-  “typically,” “up to,” and “under load” when they limit the claim.
-- Replace idioms with the actual event. “The worker gives up” could mean
-  it retries later, discards the job, or reports a permanent failure.
-  Identify the documented outcome or flag the gap.
+- **Incorrect.** The request waits until a connection becomes available.
+- **Correct.** The pool rejects new requests while all connections are busy.
+- **Why.** A plausible description of another pool would give incorrect retry
+  guidance.
+
+## Resolve technical names
+
+### Repeat names consistently
+
+Keep the same terms across prose, examples, diagrams, and tables. Assume a
+single job changes state.
+
+- **Incorrect.** The scheduler queues a job. A worker completes the ticket.
+- **Correct.** The scheduler queues a job. A worker completes the job.
+- **Why.** A second name suggests another object.
+- **Exception.** Preserve distinctions between requests, messages, jobs, and
+  attempts when they represent different objects.
+
+### Unpack noun groups
+
+Make the relationships between modifiers explicit.
+
+- **Incorrect.** Review the client request retry interval setting.
+- **Correct.** Review the interval between client retries.
+- **Why.** Readers can see what the interval measures.
+- **Exception.** Keep official names in full on first use. Define a unique
+  short form if the name recurs.
+
+### Avoid regional expressions
+
+Replace slang, idioms, and culturally specific metaphors with the actual
+event.
+
+- **Incorrect.** The worker throws in the towel.
+- **Correct.** After the last attempt, the worker marks the job as failed.
+- **Why.** The revision identifies the final state.
+- **Exception.** If the state is unknown, report the gap instead of guessing.
+
+## Check meaning after editing
+
+### Preserve negation
+
+Check the difference between “none” and “some.” Assume only transient errors
+permit retries.
+
+- **Incorrect.** The client never retries.
+- **Correct.** The client retries only transient errors.
+- **Why.** Moving a negative can remove an entire recovery path.
+
+### Distinguish sequence from cause
+
+Use time words when the evidence establishes only order.
+
+- **Incorrect.** The rollout increased latency.
+- **Correct.** Latency increased after the rollout.
+- **Why.** Timing alone cannot rule out other causes.
+
+### Distinguish relative and absolute change
+
+State the starting value and label the unit of change.
+
+- **Incorrect.** The error rate rose by 1%, from 2% to 3%.
+- **Correct.** The error rate rose by one percentage point, from 2% to 3%.
+- **Why.** The relative increase is 50%.
+
+### Retain meaningful qualifiers
+
+Remove “very” and “really” when they add no information. Keep limits on scope,
+frequency, and quantity.
+
+- **Incorrect.** The client makes three retries.
+- **Correct.** Under load, the client makes up to three retries.
+- **Why.** A conditional maximum does not guarantee a fixed count.

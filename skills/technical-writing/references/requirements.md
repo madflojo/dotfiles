@@ -1,28 +1,81 @@
 # Requirements and acceptance criteria
 
+## Contents
+
+- [Define the outcome](#define-the-outcome)
+- [Make each criterion testable](#make-each-criterion-testable)
+- [Check the document](#check-the-document)
+
 ## Define the outcome
 
-- Identify the affected user, the task, and the current limitation.
-  Explain the impact using supplied evidence. Mark untested assumptions.
-- Define what the change covers and what remains outside scope. State
-  dependencies and constraints where they affect an outcome.
-- Separate the required outcome from a proposed implementation. Keep
-  implementation details when they are actual constraints, such as a
-  compatibility requirement.
-- Give independently testable requirements separate statements. Preserve
-  project identifiers so reviewers can trace requirements to acceptance
-  checks. Do not invent priorities, dates, or stakeholder commitments.
+### Identify the user and problem
+
+State the affected user, task, and observed limitation. Label untested
+assumptions.
+
+- **Incorrect.** Everyone needs better reports.
+- **Correct.** Finance analysts cannot reconcile invoices when the export
+  omits the invoice ID.
+- **Why.** The reader can identify the blocked task.
+
+### Bound the change
+
+State included and excluded cases. Place dependencies near the affected
+outcome.
+
+- **Incorrect.** Update all exports.
+- **Correct.** Include invoice IDs in CSV exports. PDF exports remain
+  unchanged.
+- **Why.** The boundary tells reviewers which outputs to verify.
+
+### Separate requirements from solutions
+
+Preserve project identifiers and state the outcome independently of optional
+implementation choices.
+
+- **Incorrect.** R7 requires Redis.
+- **Correct.** R7 requires session data to survive an application restart.
+  Redis is one proposed option.
+- **Why.** Teams can evaluate other ways to meet the requirement.
+- **Exception.** Keep a mandated technology or compatibility constraint when
+  the source requires it.
 
 ## Make each criterion testable
 
-Specify the initial state, triggering event, and externally observable
-result. Include applicable denial, retry, failure, and boundary cases.
-Describe any state that must remain unchanged after a failure.
+### Describe observable results
 
-For quantitative targets, identify the quantity, unit, population,
-aggregation, threshold, and observation window when relevant. State
-where measurement begins and ends. Distinguish a baseline from a target
-and a target from a verified result.
+Give each independently testable behavior its own statement. Specify the
+initial state, event, and result.
+
+- **Incorrect.** Handle unauthorized requests correctly.
+- **Correct.** When a viewer requests deletion, the service denies the request
+  and leaves the file unchanged.
+- **Why.** The example defines both the response and the protected state.
+- **Exception.** Do not infer status codes, retry behavior, or priorities from
+  the requirement.
+
+### Define the measurement
+
+For a quantified target, specify population, unit, aggregation, window, and
+timing boundaries when known.
+
+- **Incorrect.** The service must be fast.
+- **Correct.** Each hour, 95% or more of completed searches must take under
+  200 ms from submission to the final response byte.
+- **Why.** A reviewer can identify the requests, start and stop events, and
+  pass condition.
+- **Exception.** If the notes omit any of these details, flag the gap. Never
+  invent a window, baseline, or target.
+
+### Check the boundary
+
+Keep proposed, required, and measured values separate. Test equality at strict
+limits.
+
+- **Incorrect.** Search meets the target at 200 ms.
+- **Correct.** The proposed target is below 200 ms. Exactly 200 ms misses it.
+- **Why.** The original implies both an inclusive threshold and verified
+  performance.
 
 ### Example of a missing measurement definition
 
