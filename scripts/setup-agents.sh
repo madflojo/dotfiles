@@ -54,14 +54,14 @@ while read -r source name extra; do
     if [[ $source == local ]]; then
         source=$root
     else
-        [[ $source =~ ^[A-Za-z0-9][A-Za-z0-9_-]*/[A-Za-z0-9_-]+@[0-9a-f]{40}$ ]] || fail "Invalid source"
+        [[ $source =~ ^[A-Za-z0-9][A-Za-z0-9_-]*/[A-Za-z0-9_-]+$ ]] || fail "Invalid source"
     fi
     package=.agents/skills/$name
     [[ ! -e $package ]] || fail "Duplicate selection: $name"
     echo "Staging $name from $source"
     env -i PATH="$PATH" HOME="$tmp/home" CI=true DISABLE_TELEMETRY=1 \
         GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 "${network[@]}" \
-        npx --yes skills@1.11.0 add "$source" --skill "$name" --agent codex --copy --yes </dev/null
+        npx --yes skills add "$source" --skill "$name" --agent codex --copy --yes </dev/null
     unsafe=$(find "$package" ! -type f ! -type d -print)
     [[ -s $package/SKILL.md && -z $unsafe ]] ||
         fail "Missing or unsafe package: $name"

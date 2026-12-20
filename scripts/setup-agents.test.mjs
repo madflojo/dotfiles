@@ -22,7 +22,7 @@ function fixture(t) {
   writeFileSync(project, 'keep');
   writeFileSync(join(root, 'bin/npx'), `#!/bin/sh
 set -eu
-test "$1 $2 $3 $5 $7 $8 $9 \${10}" = "--yes skills@1.11.0 add --skill --agent codex --copy --yes"
+test "$1 $2 $3 $5 $7 $8 $9 \${10}" = "--yes skills add --skill --agent codex --copy --yes"
 test "$6" != unavailable
 if [ "$6" = network ]; then
   test "$NODE_USE_ENV_PROXY" = 1
@@ -55,12 +55,12 @@ echo "$4" > ".agents/skills/$6/references/source"
 
 test('cloud agent setup uses a staged installer and preserves existing instructions', t => {
   const { home, project, run, select, skills } = fixture(t);
-  for (const row of ['local unavailable', 'local ../escape', 'local example', 'org/repo@main example']) {
+  for (const row of ['local unavailable', 'local ../escape', 'local example', 'org/repo@main extra', 'org/repo@' + 'a'.repeat(40) + ' extra', 'org/../repo extra']) {
     select(['local example', row]);
     assert.notEqual(run().status, 0);
     assert.ok(!existsSync(skills) && !existsSync(join(home, 'AGENTS.md')));
   }
-  const source = 'org/repo@' + 'a'.repeat(40);
+  const source = 'org/repo';
   select(['local example', source + ' extra']);
   const guide = join(home, 'AGENTS-validation.md');
   writeFileSync(guide, 'custom');
@@ -76,6 +76,24 @@ test('cloud agent setup uses a staged installer and preserves existing instructi
   assert.equal(readFileSync(join(skills, 'extra/references/source'), 'utf8').trim(), source);
   symlinkSync(project, join(skills, 'example/link'));
   assert.match(run().stderr, /Unsafe entry/);
+});
+
+test('editable selection installs current local and upstream skills via the stub', t => {
+  const { select, run, skills } = fixture(t);
+  const doc = readFileSync(new URL('../docs/agent-skills.md', import.meta.url), 'utf8');
+  const rows = doc.split('```text\n')[1].split('\n```')[0].split('\n');
+  select(rows);
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  for (const row of rows) {
+    const [source, name] = row.split(/\s+/);
+    const actual = readFileSync(join(skills, name, 'references/source'), 'utf8').trim();
+    if (source === 'local') assert.equal(actual, join(skills, '../../..'));
+    else {
+      assert.match(source, /^[\w-]+\/[\w-]+$/);
+      assert.equal(actual, source);
+    }
+  }
 });
 
 test('forwards selected proxy and CA settings only to the stub', t => {

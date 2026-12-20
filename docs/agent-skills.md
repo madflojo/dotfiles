@@ -2,18 +2,20 @@
 
 In the cloud environment's Install step, run
 `bash /workspace/dotfiles/scripts/setup-agents.sh`.
-Adjust the path to the reviewed dotfiles checkout.
-Its revision selects both the local packages and the six shared AGENTS
-files. Use a clean Linux home, Bash, standard Unix tools, Git, Node 22+,
+Use a fresh, trusted dotfiles checkout and adjust the path as needed.
+The checkout supplies the local packages and the six shared AGENTS files.
+The script never updates your checkout.
+
+Use a clean Linux home, Bash, standard Unix tools, Git, Node 22+,
 npm with npx, and outbound HTTPS to npm and GitHub. Allow the npm registry,
 GitHub API, archive and raw content endpoints. Use a trusted PATH.
 
 ## Provisional selection
 
-The proposal covers ten skills. The installer reads only the nine active
-rows below. Edit this block to change the selection. Each row names a local
-skill or a public GitHub repository at a full commit ID and a skill name.
-Use lowercase skill names without wildcards.
+Edit the block below to select skills. Each row contains either `local`
+or a public GitHub `owner/repo`, followed by a lowercase skill name.
+Use plain repository names without tags, branches or commit IDs.
+The Skills CLI resolves remote sources from their default branches at setup.
 
 General development covers concise communication, repository discovery,
 independent review, commits, pull requests, hardening, Go and test-driven
@@ -28,34 +30,21 @@ local learn-this-project
 local review-this
 local fun-commit-msg
 local fun-pull-requests
-madflojo/go-style-agent-skill@bddbd362caaa2bc143dfb6ad39277552f014bbc2 go-style-guide
-JuliusBrussee/caveman@c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97 caveman
-pskoett/pskoett-ai-skills@8aaf6e460ab03152a8c4c1aaebe9506acedffb28 simplify-and-harden
+madflojo/go-style-agent-skill go-style-guide
+JuliusBrussee/caveman caveman
+pskoett/pskoett-ai-skills simplify-and-harden
+obra/superpowers test-driven-development
 ```
-
-### Source decisions
-
-- **Go guidance.** The December 17, 2026 pin above is preferred for the
-  worker lifecycle correction. Compared with the 1.0.3 release, it removes
-  a stale version field and updates `references/CONCURRENCY.md` to handle
-  repeated starts, concurrent shutdown and closing before startup.
-  The other nine files match. For exact 1.0.3 content, the release merge
-  `0d8eed0a8ff1acb586e9fa0a4b1c67b59ed449e8` is an alternative.
-- **Pending source verification.** The tenth proposed skill is
-  `test-driven-development` from `obra/superpowers`, under
-  `skills/test-driven-development/`. Its expected Git tree is
-  `847144cf0824095922c0d4875648b9fa74877e1a` and includes both
-  `SKILL.md` and `writing-good-tests.md`. Verify a repository commit
-  containing this tree before adding its row. The tree ID alone cannot
-  pin a repository checkout.
 
 ## Installation behavior
 
-The [Skills CLI](https://github.com/vercel-labs/skills) version matches
-the development dependency. Each selection runs in temporary project scope.
+Each selection runs in a temporary project using the documented
+[Skills CLI](https://github.com/vercel-labs/skills) command. The CLI and
+remote skills can change between builds. Rebuild the environment from
+a clean home and fresh checkout to pick up updates.
 
 ```sh
-npx --yes skills@1.11.0 add "$source" --skill "$name" --agent codex --copy --yes
+npx --yes skills add "$source" --skill "$name" --agent codex --copy --yes
 ```
 
 The CLI runs with an isolated home and cache. Both cases of HTTP_PROXY,
@@ -68,8 +57,8 @@ is preserved for Node versions supporting it. Configure the values each client
 needs. The script does not read certificate contents or forward general
 npm configuration, auth tokens, client keys or TLS verification overrides.
 
-Disabling telemetry also
-disables its remote audit requests. Review sources and pins before use.
+Disabling telemetry also disables remote audit requests.
+Review the selected sources before running setup.
 The script copies complete selected packages to `$HOME/.agents/skills`,
 shared instructions to `$HOME` and the entry point to
 `${CODEX_HOME:-$HOME/.codex}/AGENTS.md`. Use dedicated user directories
