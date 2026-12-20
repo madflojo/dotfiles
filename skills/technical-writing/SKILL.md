@@ -19,6 +19,10 @@ media, and editorial content to their own style guidance.
 
 ## Load the applicable guidance
 
+Use only the files bundled here for writing guidance. Resolve links from
+this directory. Do not fetch style guides or load another skill for these
+rules. Use the supplied project material for facts and local conventions.
+
 1. Identify the output, reader, task, and requested editing scope. Inspect the
    project template, terminology, document status, and supplied evidence.
 2. Always read [writing rules](references/style.md) and
@@ -38,5 +42,5 @@ media, and editorial content to their own style guidance.
 | Runbook, setup guide, troubleshooting, or README instructions | [Procedures](references/procedures.md) |
 
 For other technical documentation, apply the two shared guides and the
-closest relevant sections. Consult the [source map](references/sources.md)
-for rationale or conflicts. The package works offline.
+closest relevant sections. For terminology choices or dense prose, use
+[vocabulary and revision examples](references/vocabulary.md).

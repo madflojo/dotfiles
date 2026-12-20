@@ -1,9 +1,9 @@
-# Source map and editorial priorities
+# Sources for maintaining the technical-writing skill
 
-The following choices define the house style. Use the linked material for
-further examples. The document-specific guides apply these principles to
-engineering work. Their hypothetical scenarios illustrate the rules and
-do not establish product behavior.
+This bibliography records the origins of the
+[technical-writing skill](../skills/technical-writing/SKILL.md).
+Keep the applicable rules and examples in the skill package. Its users
+need no access to these sources or other skills.
 
 ## Microsoft Writing Style Guide
 

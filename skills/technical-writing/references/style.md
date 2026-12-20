@@ -7,6 +7,9 @@
 - Start with the answer, task, decision status, or unresolved question.
   Move background below the point it supports. Keep a limitation beside
   the claim it changes, even in the summary.
+- Introduce one new concept at a time. Explain the normal case before
+  describing variations. Repeat the key term when moving from an
+  explanation to its consequence so readers can follow the connection.
 - Front-load distinguishing words in headings. Prefer “Retry limits” to
   “Additional information about configuring retries.” Use sentence case
   and preserve product names and identifiers.
@@ -16,8 +19,7 @@
 
 ## Be helpful and objective
 
-Use Microsoft's warmth through useful explanations and Utah State's
-professional tone through factual statements. Anticipate a likely question
+Combine a helpful tone with factual statements. Anticipate a likely question
 and answer it near the relevant step. Do not add a greeting, anecdote,
 rhetorical question, sales pitch, joke, or personal endorsement.
 
@@ -59,14 +61,17 @@ rhetorical question, sales pitch, joke, or personal endorsement.
 
 ## Choose precise, familiar vocabulary
 
-1. Use the established project or industry term. Keep one name for each
+1. Prefer a familiar word when it preserves the same meaning. Otherwise,
+   keep the exact technical term and explain it. Use the established
+   project or industry term. Keep one name for each
    concept across diagrams, tables, examples, and prose. Do not rotate
    through “job,” “request,” and “message” unless they are different things.
 2. Explain specialized terms through behavior. For example, “The pool is
    saturated when every connection is in use. New requests wait for a
    connection.” Include the second sentence only if the pool queues requests.
 3. Break up long noun groups. Replace “client request retry interval setting”
-   with “the interval between client retries.” Preserve official names.
+   with “the interval between client retries.” Preserve official names
+   in full on first use. Define a short name only if it is unambiguous.
 4. Expand unfamiliar abbreviations on first use. Introduce a shortened form
    only if readers will encounter it again. Keep familiar terms such as
    HTTP when the intended audience knows them.
@@ -78,6 +83,8 @@ rhetorical question, sales pitch, joke, or personal endorsement.
 
 - Use bullets for unordered items, numbers for sequences, and tables for
   related values that readers need to compare. Keep list items parallel.
+  Turn a sentence with several alternatives into a list when readers
+  need to match each condition to a different action.
 - Label columns with the quantity and unit. Use explicit row and column
   headings. Explain missing values instead of leaving ambiguous blanks.
 - Write meaningful link text such as “Retry policy” instead of “here.”

@@ -43,6 +43,9 @@ Selective skill installers copy the chosen skill directory; they do not copy
 the root license into it. Refer to the repository license when using or
 redistributing the skills.
 
+The [technical writing bibliography](technical-writing-sources.md) records
+editorial sources for maintainers and stays outside the installed skill.
+
 After the migration merges, install a remote skill pinned to the verified
 merged commit. Replace `MERGED_SHA` with that full commit SHA:
 
