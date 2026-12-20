@@ -31,7 +31,17 @@ the development dependency. Each selection runs in temporary project scope.
 npx --yes skills@1.11.0 add "$source" --skill "$name" --agent codex --copy --yes
 ```
 
-The CLI runs with an isolated home and cache. Disabling telemetry also
+The CLI runs with an isolated home and cache. Both cases of HTTP_PROXY,
+HTTPS_PROXY, ALL_PROXY and NO_PROXY pass through. Use HTTP(S) proxy URLs
+with a host and optional port only. User information, query strings and
+paths are rejected. Supply trusted, absolute CA paths via NODE_EXTRA_CA_CERTS,
+SSL_CERT_FILE, SSL_CERT_DIR, GIT_SSL_CAINFO, GIT_SSL_CAPATH, CURL_CA_BUNDLE
+or npm_config_cafile (also uppercase). An explicit NODE_USE_ENV_PROXY=1
+is preserved for Node versions supporting it. Configure the values each client
+needs. The script does not read certificate contents or forward general
+npm configuration, auth tokens, client keys or TLS verification overrides.
+
+Disabling telemetry also
 disables its remote audit requests. Review sources and pins before use.
 The script copies complete selected packages to `$HOME/.agents/skills`,
 shared instructions to `$HOME` and the entry point to
