@@ -65,10 +65,3 @@ supply the professional, objective tone and flexible 10–20 word target.
   handling, and the exclusion of contractions from original prose.
 - Items 8–10 inform narrative perspective, tense, and illustrative examples.
   Preserve the project layout instead of imposing academic print settings.
-
-## Bengineering Voice
-
-Use only the vocabulary principles from its shared voice and vocabulary
-guides. Choose a precise technical noun, repeat it when necessary, and
-explain the mechanism with familiar verbs. Do not load the blogging skill
-or import its personal voice, opinions, cadence, or publishing conventions.
