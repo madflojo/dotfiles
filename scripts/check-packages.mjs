@@ -58,6 +58,6 @@ for (const file of repositoryFiles().filter(f => /\.(json|ya?ml)$/.test(f))) {
 const dependabot = load(readFileSync('.github/dependabot.yml', 'utf8'));
 assert.equal(dependabot.version, 2);
 assert.deepEqual(dependabot.updates.map(update => `${update['package-ecosystem']}:${update.directory}`).sort(),
-  ['github-actions:/', 'npm:/', 'npm:/.github/commitlint']);
+  ['github-actions:/', 'npm:/', 'npm:/.github/commitlint', 'npm:/skills/project-blueprint/scripts']);
 assert.equal(new Set(dependabot.updates.map(update => `${update['package-ecosystem']}:${update.directory}`)).size, dependabot.updates.length);
 console.log('Skill packaging, frontmatter, release schemas, JSON/YAML and dependency ecosystems passed.');

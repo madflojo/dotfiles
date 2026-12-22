@@ -31,3 +31,9 @@ jobs:
           output: ${{ runner.temp }}/lychee.md
           fail: true
       - run: make lint-links
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: skills/project-blueprint/scripts/.node-version
+          cache: npm
+          cache-dependency-path: skills/project-blueprint/scripts/package-lock.json
+      - run: make test-blueprint

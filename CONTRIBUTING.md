@@ -30,6 +30,13 @@ and are excluded from Markdown/link checks, matching the source repositories.
 All other Markdown receives offline link and fragment checks, including the
 baseline files. No network link availability is asserted by this check.
 
+### Project Blueprint handbook
+
+Run `make test-blueprint` with the Node.js version pinned in
+`skills/project-blueprint/scripts/.node-version`. The target stages the
+skill and tests in a temporary directory and installs the locked handbook
+dependencies there. CI runs this after the standard Node 22 checks.
+
 ## Review and merge
 
 Use a Conventional Commit squash title: `fix(fun-commit-msg): clarify staging`
