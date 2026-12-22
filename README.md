@@ -17,6 +17,7 @@ Install individual skills or use the shared agent guidance below.
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
 | [engineering-tribunal](skills/engineering-tribunal/SKILL.md) | Bring independent reviewers to consequential engineering decisions |
 | [diagram-quality](skills/diagram-quality/SKILL.md) | Make diagrams easier to follow while keeping them technically accurate |
+| [technical-writing](skills/technical-writing/SKILL.md) | Draft, edit, and review technical documentation, including ADRs, RFDs, PRDs, and architecture blueprints |
 | [material-design-m3](skills/material-design-m3/SKILL.md) | Build and review web interfaces using Material 3 |
 
 Install `diagram-quality` for your user account with Skills CLI:

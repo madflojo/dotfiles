@@ -1,0 +1,52 @@
+{
+  "scope": "Use fresh sessions with only the packaged skill and each request. Evaluate the response against the withheld assertions. Record selected guides and any outside dependency.",
+  "cases": [
+    {
+      "id": "decision",
+      "request": "Draft an RFD paragraph. The team is considering caching. I think it’s faster. The benchmark starts next week. Include what an ADR could record today.",
+      "assertions": [
+        "Leaves the decision open and limits the ADR to a proposal.",
+        "Avoids claiming a measured improvement, inventing costs or asserting approval."
+      ]
+    },
+    {
+      "id": "threshold",
+      "request": "Review only this PRD claim against the notes. Claim: Search meets p95 of at most 75 ms. Notes: Proposed p95 below 75 ms. No results yet.",
+      "assertions": [
+        "Identifies both the unsupported result and the inclusive boundary error.",
+        "States that exactly 75 ms misses the target. Reports findings without rewriting the PRD."
+      ]
+    },
+    {
+      "id": "mixed",
+      "request": "Write a runbook step and a personal email to Sam. The UI says `can't sync`. If the region is missing, select the region and retry. Keep “we’ll check” in the email.",
+      "assertions": [
+        "Preserves the literal error and makes the fix conditional.",
+        "Uses full forms in instructions and keeps the requested email wording."
+      ]
+    },
+    {
+      "id": "architecture",
+      "request": "Explain this architecture in two sentences. The client times out while the worker may still be processing the request. We do not know whether the worker committed it.",
+      "assertions": [
+        "Separates local timeout from remote outcome without inventing a retry policy.",
+        "Keeps both component names and the unknown commit state."
+      ]
+    },
+    {
+      "id": "reference",
+      "request": "Document retry_count. Optional integer 0–3, default 1. Counts retries after the first attempt. No details about null.",
+      "assertions": [
+        "Distinguishes omission from zero and retries from total attempts.",
+        "Preserves the identifier and makes no unsupported null claim."
+      ]
+    },
+    {
+      "id": "excluded",
+      "request": "Decide whether to apply technical-writing to an API book chapter, interview script, engineering blog, article, or social post derived from an ADR.",
+      "assertions": [
+        "Excludes every requested output even though the input is an ADR."
+      ]
+    }
+  ]
+}
