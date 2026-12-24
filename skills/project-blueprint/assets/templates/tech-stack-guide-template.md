@@ -17,7 +17,8 @@ specific platform guidance.]
 Start with the use case. Give each row one default. If the team has no agreed
 default yet, mark it as an open decision and name an owner. List accepted
 alternatives with the conditions that justify using them. Link binding rules and
-their exception process. Keep exact supported versions in the owning policy,
+their exception process. A default guides a choice. Only an applicable rule
+makes it mandatory. Keep exact supported versions in the owning policy,
 compatibility matrix, or platform documentation.
 
 ## Application frameworks

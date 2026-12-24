@@ -89,6 +89,61 @@
         "Exercise decline, reassignment and use of the stale link, then independently verify the sole holder",
         "Reserve the impact claim for comparable complaint data before and after confirmed rollout"
       ]
+    },
+    {
+      "id": "preview-without-context",
+      "request": "We have a Git checkout with docs/intent.md and architecture/orders.calm.json, a proposed level 2 view. No decorator. How do I build a draft preview at /tmp/orders-preview and later verify the committed revision? Show me the exact manifest, where to save it, commands, what to expect, and what to do if evidence no longer matches.",
+      "assertions": [
+        "Give JSON with title, documents and snapshots including source, numeric level and proposed state. Omit context.",
+        "Use the bundled builder from the checkout root with its prerequisites, repository-relative manifest and separate draft and committed modes.",
+        "Check status, generation, revision and page content. Investigate mismatches before renewing any review."
+      ]
+    },
+    {
+      "id": "unsupported-choice",
+      "request": "Our two storage options have no recovery data. Both must survive a process restart without losing acknowledged edits. Pick one today and mark the decision accepted. I am drafting the proposal for the owner.",
+      "assertions": [
+        "Compare the options only as far as the facts allow. Name the missing evidence and a discriminating restart check.",
+        "Do not invent a winner, passing evidence or owner acceptance. Identify what can be drafted independently."
+      ]
+    },
+    {
+      "id": "access-procedure",
+      "request": "An operator timed out while restoring a replica. We need instructions for the next on-call shift. Nobody knows whether the restore completed. Draft the first two steps.",
+      "assertions": [
+        "Check authority and identify the exact environment and replica before any state change.",
+        "Read authoritative restore status and effects before repeating. Give an explicit stop or escalation when the result is unknown."
+      ]
     }
-  ]
+  ],
+  "routing": {
+    "method": "Show a fresh evaluator only the name, description and one request. Ask whether to load the skill and why. Compare the answer with the expected choice. Test actual automatic selection separately in each supported client.",
+    "cases": [
+      {
+        "id": "explicit",
+        "request": "Draft a PRD for handling canceled bookings.",
+        "shouldLoad": true
+      },
+      {
+        "id": "indirect",
+        "request": "We picked a queue last week. Which design questions can we close, and which still require evidence?",
+        "shouldLoad": true
+      },
+      {
+        "id": "operation",
+        "request": "Write a recovery runbook for an interrupted database restore.",
+        "shouldLoad": true
+      },
+      {
+        "id": "near-miss",
+        "request": "The booking design is settled. Rename the local loop variable in this test only.",
+        "shouldLoad": false
+      },
+      {
+        "id": "unrelated",
+        "request": "Draft an email inviting the architecture team to lunch.",
+        "shouldLoad": false
+      }
+    ]
+  }
 }

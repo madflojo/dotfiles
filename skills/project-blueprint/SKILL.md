@@ -1,49 +1,71 @@
 ---
 name: project-blueprint
 description: >-
-  Define or change a software project's durable intent, requirements,
-  architecture and operating documentation. Use when starting a project,
-  comparing architectural options, recording engineering principles, reconciling
-  accepted decisions, assessing readiness for a specific increment, documenting
-  existing architecture, tracing a change across PRDs, decisions, specs and
-  CALM, or building a local project handbook. Skip routine edits and coding
-  tasks that leave requirements, contracts and architecture unchanged.
+  Guides software architecture decisions and maintains linked requirements,
+  proposals, decision records, specifications, runbooks and CALM models. Use
+  for project discovery, PRDs, engineering principles, architecture tradeoffs,
+  contract changes, decision follow-up, delivery readiness or building a local
+  HTML handbook. Skip routine coding, copy edits and correspondence that leave
+  requirements, contracts, architecture and operating procedures unchanged.
 ---
 
 # Project Blueprint
 
-1. For design and readiness work, follow the
-   [architecture process](references/process.md). Start at the first uncertain
-   step. Establish the user outcome, inspect existing evidence and identify
-   the decision that changes behavior. Ask only for unresolved choices that
-   need owner judgment. Carry out requested independent work when authorized.
-   If that work also lacks a prerequisite, name exactly what is missing.
-2. Select artifacts using [authoring guidance](references/authoring.md). Open
-   the full template for every artifact you create or materially change.
-   Complete applicable sections with concrete behavior, references, and checks.
-   Record material gaps with their consequence, responsible role, and next
-   check.
-3. For a choice, give numbered options and a recommendation with its tradeoff,
-   even in an opening sketch. Label advice separately from owner acceptance.
-   Use the authoring guidance for optional trials and engineering principles.
-   Reconcile only the decided scope. Answer readiness questions without edits,
-   naming the next decision and missing proof for the requested increment.
-4. For architecture work, read [the CALM workflow](references/calm.md).
-   Distinguish candidate, accepted, source-inspected, and observed states.
-   Compare material alternatives in a proposal, retain the accountable person's
-   disposition in a decision record, and bind approval and observation to the
-   exact artifacts they cover.
-5. For a handbook, use [the build contract](references/handbook.md). Validate
-   CALM and the project-context decorator, then build local HTML with pinned
-   Docify and Eleventy using the project's own inputs. If tooling is
-   unavailable, preserve source drafts and name the checks that remain unrun.
-6. For interface, failure or delivery work, use
-   [contracts and verification](references/verification.md). Trace a user
-   action through its contract and CALM elements to observable effects.
-   Review content against the template, check links and revision claims, and
-   state what the checks establish.
+Start with the result the user needs. Inspect the repository's conventions,
+existing decisions, code, contracts and evidence. Respect the requested scope.
+For discussion or review only, leave files unchanged.
 
-Markdown requirements, exact interface contracts, CALM state, and verification
-have distinct authorities. Project owners approve decisions. Establish deployed
-state from observations covering the modeled scope. Leave unsupported claims
-pending. A narrow request may need only one change to an existing document.
+## Choose the task
+
+- **Start or change a design.** Follow the [architecture process](references/process.md).
+  Walk through one user action and one failure. Identify the first unresolved
+  choice and continue independent work within the user's authorization.
+- **Write or revise a document.** Use the [authoring guide](references/authoring.md)
+  for artifact selection, engineering principles and optional experiments.
+  Open the matching template below for each new or materially changed
+  document. Read it in full.
+- **Model the architecture.** Use the
+  [Common Architecture Language Model (CALM) workflow](references/calm.md).
+  Link architecture elements to the requirements and contracts they implement.
+- **Define an interface or plan delivery.** Follow
+  [contracts and verification](references/verification.md) from the caller's
+  request through durable effects, failure, recovery and acceptance checks.
+- **Assess readiness.** Give a [read-only assessment](references/authoring.md#report-incremental-readiness)
+  of the requested increment. Lead with the next blocking choice or check.
+- **Build the handbook.** Follow the [local build instructions](references/handbook.md).
+  Use the bundled CALM and Eleventy tools. Validate the project-context
+  decorator when supplied. If tools are unavailable, preserve the source
+  drafts and name the checks that remain unrun.
+
+## Choose a template
+
+- [Product requirements document (PRD)](assets/templates/prd-template.md)
+  for enduring intent, scope, outcomes and requirements. Start a new project
+  with PRD 001. For existing work, update only affected sections.
+- [Architecture proposal](assets/templates/architecture-proposal-template.md)
+  to compare viable designs and their consequences.
+- [Decision record](assets/templates/decision-record-template.md) for the
+  choice, authority, rationale and conditions across product or engineering.
+- [Implementation specification](assets/templates/implementation-spec-template.md)
+  for behavior, interfaces, data and verification.
+- [Runbook](assets/templates/runbook-template.md) for an operator task.
+- [Tech stack guide](assets/templates/tech-stack-guide-template.md) for
+  supported defaults by use case.
+- [Design pattern](assets/templates/design-pattern-template.md) for a
+  reusable design, its limits and evidence of adoption.
+
+## Check the result
+
+1. For a choice, number the options and recommend one with its tradeoff,
+   even in a sketch. If evidence cannot support a preference, explain what
+   would distinguish the options. Ask the owner only for judgments that
+   remain unresolved.
+2. Keep recommendations separate from owner approval. On acceptance,
+   [reconcile the decided scope](references/authoring.md#reconcile-an-accepted-decision).
+   Preserve conditions, exceptions and the exact approved revision. Source
+   inspection alone cannot establish deployment.
+3. Trace each affected requirement to its owning contract or decision,
+   relevant CALM elements and available evidence. Check the applicable
+   template sections, links and revision claims. Correct discrepancies
+   within scope and repeat affected checks. For each material gap, state
+   the consequence, responsible role if known and next check.

@@ -1,7 +1,7 @@
 # Lead an architecture discussion
 
 Start where the evidence runs out. Use these steps to drive a conversation.
-A clarification may end in a single spec edit. A new system can take several
+A clarification may need only one spec edit. A new system can take several
 rounds. Respect requests for discussion, a draft or a read-only assessment.
 
 ## Discover the behavior
@@ -57,7 +57,9 @@ new commitments, exceptions to accepted rules and residual risk beyond your
 authority. Identify the accountable role if the person is unknown.
 
 - Open with the task, expected result, choice and what stays fixed. Number
-  viable options, recommend one and explain its cost and reversal trigger.
+  viable options. Recommend one and explain its cost and reversal trigger
+  when the evidence supports a preference. Otherwise, state which result
+  would change the choice.
   Ask one question that distinguishes the options. A reader should be able to
   predict an effect before reading the implementation details.
 - Split independent choices. “Local tests or shared fixtures?” mixes where the
@@ -67,7 +69,7 @@ authority. Identify the accountable role if the person is unknown.
   rejected mechanism's underlying requirements unless explicitly withdrawn.
   Record broader principles only when adopted for that scope.
 
-Example question for a shared queue. “If one dispatcher takes responsibility,
+For example, ask “If one dispatcher takes responsibility,
 should the alert disappear for the whole shift (1) or stay pending for each
 person (2)? I recommend 1 if there is one accountable handler. It requires a
 visible assignment and a way to return work to the queue.” The carrier's
@@ -75,7 +77,7 @@ reported delay remains visible under either option.
 
 ## Close only the decided scope
 
-Write the owner, source, scope, condition, fallback and remaining proof in the
+Write the owner, source, scope, conditions, fallback and remaining checks in the
 decision record. Keep the proposal's comparisons. Use
 [decision reconciliation](authoring.md#reconcile-an-accepted-decision) to find
 stale questions. Preserve frozen review inputs and approved history. Prepare

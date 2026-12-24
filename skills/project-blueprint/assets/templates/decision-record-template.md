@@ -9,6 +9,10 @@ decision_date:
 
 # DEC-001 — [Decision title]
 
+Keep `status: proposed` while the owner is considering the choice. Record
+the decision date and outcome when the authorized person decides. Approval
+of one option or interface applies only to the recorded scope.
+
 ## Context
 
 [Explain why the choice is needed and what it affects. Link the relevant PRD
@@ -59,6 +63,11 @@ record what evidence or input is still needed.]
 Keep this section when the decision changes a CALM model. Link the exact
 reviewed candidate revision approved by the decision. Evidence that the state is
 in effect determines when CALM can mark it current.
+
+For a handbook, set `status: accepted` only after approval. Link each approved
+snapshot in the body. In the front matter, map each checkout-relative snapshot
+path to its reviewed SHA-256 digest under `approved-snapshots`. For one
+snapshot, you can use `approved-snapshot-sha256` instead.
 
 | Level | Current CALM state | Approved target or transition | Evidence needed before marking current |
 | --- | --- | --- | --- |

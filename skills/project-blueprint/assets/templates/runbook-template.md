@@ -58,6 +58,9 @@ when retry is safe, and where to resume after interruption.
 
 #### Before this step
 
+- [What can change, when to stop, and which actions require approval]
+- [For a repeat attempt, how to check whether the previous action took effect]
+
 - [Where to run it, which role to use, and what access is required]
 - [Service interface or flow, and link to the specific endpoint contract or
   console reference, if applicable]
@@ -82,8 +85,9 @@ when retry is safe, and where to resume after interruption.
 
 #### For steps that change state
 
-[Explain how to tell whether the action already happened, whether it is safe to
-retry, and where to resume after interruption.]
+[Describe when a retry is safe and where to resume. A timeout can leave the
+outcome unknown. Name the authoritative check and who to contact if the
+operator cannot establish what happened.]
 
 ## Stop, roll back, or escalate
 

@@ -52,8 +52,9 @@ effect on performance, reliability, or security.]
 
 ## Worked example
 
-[Show a concrete use in a real or reference system. Link the relevant CALM
-elements, contracts, code, checks, or runbook.]
+[Follow one request through the pattern and show what happens if a handoff
+fails. Link the relevant CALM elements, contracts, code, checks or runbook.
+Label illustrative examples so readers can distinguish them from adoption.]
 
 ## Where it’s adopted
 

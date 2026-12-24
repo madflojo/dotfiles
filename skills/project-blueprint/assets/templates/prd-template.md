@@ -28,8 +28,10 @@ would change for them if this initiative succeeds.&gt;
 | --- | --- | --- | --- | --- |
 | &lt;Desired user or business outcome&gt; | [&lt;Metric, dashboard, report, or measurement method&gt;](https://example.invalid/replace-me) | &lt;Value and period, or unknown&gt; | &lt;Target and period&gt; | &lt;Date or milestone&gt; |
 
-If a measure does not yet exist, record the gap and add an open question with an
-owner and a resolution method.
+Use consistent units, the same population and comparable observation periods
+for the baseline and target. For each missing measure, record the gap and add
+an open question with an owner and a resolution method. A passing acceptance
+test can confirm behavior before outcome data is available.
 
 ## Scope
 
@@ -74,7 +76,8 @@ Keep the ID stable so the CALM decorator can link to it.
 
 ## Non-functional requirements
 
-List requirements in P.R.O.M.S. order. Under Reliability, distinguish
+Group requirements by performance, reliability, observability, maintainability
+and security (P.R.O.M.S.). Under reliability, distinguish
 availability from resiliency where both apply. Record why a concern is
 inapplicable, or log an open question if it has yet to be assessed. Keep one
 detailed entry per requirement. Use the NFR-001 fields for each entry. Remove

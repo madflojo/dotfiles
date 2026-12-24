@@ -1,5 +1,9 @@
 # Model architecture and change in CALM
 
+A snapshot describes one architecture state. A timeline orders snapshots
+as the design changes. A project-context decorator links a snapshot to the
+intent, principles and requirements that explain it.
+
 | Level | What belongs in CALM | What to link |
 | --- | --- | --- |
 | 1 · Platform | Platforms, systems, responsibilities, boundaries, dependencies, and applicable rules and guidelines | PRD principles and detailed workload models |
@@ -17,7 +21,7 @@ where a boundary needs independently maintained depth.
 - Compare candidates and diffs in the proposal. Show affected levels and
   material P.R.O.M.S. tradeoffs. Keep exact behavior and tests in the spec. Use
   a standalone snapshot for greenfield design without an observed baseline.
-- Use the adopting project's accountable human disposition. An accepted decision
+- Record the accountable person’s decision. An accepted decision
   links the approved CALM snapshot bytes and captures conditions and fallback.
   Preserve the original digest and disposition. Treat changed snapshot bytes as
   unapproved until a fresh disposition covers them. Check projected facts
@@ -37,7 +41,7 @@ where a boundary needs independently maintained depth.
 
 Use [the project-context schema](../assets/schemas/project-context.schema.json)
 with one explicit architecture target. Author enduring intent, principles, and
-requirements in the numbered PRD or established canonical Markdown. Project
+requirements in the numbered PRD or established canonical Markdown. Copy
 those facts into the decorator with stable IDs and canonical path-and-fragment
 links. Associate applicable CALM element IDs from the target. Distinguish rules
 from guidelines, and record NFR conditions, measurable targets or measurement
@@ -51,4 +55,4 @@ projection whenever it changes.
 | `unique-id`, `type`, `target-type` | Stable decorator identifier, the literal `project-context`, and the optional one-element array `["architecture"]`. |
 | `target`, `applies-to` | One-element array with a CALM path relative to the decorator, and a nonempty array of unique IDs belonging to that target. |
 | `data` | Contains the arrays `intent`, `principles`, `functionalRequirements`, and `nonFunctionalRequirements`. Include at least one intent entry. Other arrays may be empty while project requirements are being defined. |
-| Each entry | Unique `id`, concrete `statement`, relative Markdown `source` with a fragment, and optional `elements` from the same CALM target. Principles require `strength`. NFRs require a P.R.O.M.S. `concern`. Requirements can use `verification` to link selected Markdown evidence or a check by path and fragment. |
+| Each entry | Unique `id`, concrete `statement`, relative Markdown `source` with a fragment, and optional `elements` from the same CALM target. Principles require `strength` set to `rule` or `guideline`. Non-functional requirements need a `concern` value from the schema. Requirements can use `verification` to link selected Markdown evidence or a check by path and fragment. |

@@ -15,9 +15,9 @@ what changes for the reader, and what stays the same?]
 **Recommendation** — [Option number and name, decisive reason and condition that
 could reverse it. If undecided, name the missing evidence.]
 
-On resolution lead with **Outcome**, the selected scope, unchanged behavior and
-a link to the decision and rationale. Keep the original recommendation in the
-comparison history.
+Once the owner decides, lead with **Outcome**. Link the decision record.
+State what changed, what stayed the same and which conditions remain open.
+Keep the original recommendation in the comparison history.
 
 ## Options at a glance
 
@@ -28,7 +28,8 @@ comparison history.
 | [Option 3](#option-3) | [Name if viable] | [Effect] | [Benefit] | [Tradeoff] | [Snapshot](https://example.invalid/replace-me) |
 
 Mark the recommended row or combination when there is one. Remove unused rows
-and sections. Keep numbers and anchors consistent with the detail below.
+and sections. Keep option numbers and heading links consistent. If options can
+coexist, explain which parts can be combined.
 
 ## Requirements and constraints
 

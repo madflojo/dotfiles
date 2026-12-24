@@ -11,16 +11,25 @@
 
 ## Artifact selection
 
-Follow the adopting repository's paths and vocabulary. The paths below are
-defaults.
-Replace every `https://example.invalid/replace-me` destination with a real
-source or omit the unused link before publishing.
+Follow the project's paths, vocabulary and approval process. Use the defaults
+below where the project has no convention. A small clarification can stay in
+one document.
+
+Fill in the front matter and replace sample IDs, bracketed prompts and example
+links such as `https://example.invalid/replace-me`. Preserve existing IDs.
+Remove unused examples and author instructions from the finished document.
+Describe the key handoff or failure in text beside each diagram so readers
+can follow the design without rendering it.
+
+A functional requirement (FR) describes behavior. A non-functional requirement
+(NFR) defines a quality the system must meet. Group NFRs by performance,
+reliability, observability, maintainability and security (P.R.O.M.S.).
 
 | Template | Default path | What it needs to establish |
 | --- | --- | --- |
 | [PRD](../assets/templates/prd-template.md) | `docs/prds/001-<subject>.md` | Enduring intent, measurable outcomes with metric or report links, scope, rules and guidelines, stable FR and NFR anchors, and evidence owners. Summarize P.R.O.M.S. NFRs in the table and detail targets, conditions, acceptance criteria, or measurement gaps. |
 | [Architecture proposal](../assets/templates/architecture-proposal-template.md) | `docs/proposals/architecture/<subject>.md` | Baseline evidence and scope, comparable alternatives, comparable diagrams of relevant options and any known baseline, requirement fit, failure behavior, tradeoffs, rollout, and rollback. |
-| [Decision record](../assets/templates/decision-record-template.md) | `docs/decisions/<number>-<subject>.md` | Options and their dispositions, accountable authority, chosen direction and rationale, scope, effects, and conditions or fallback. Supports product, engineering, and architecture decisions. Link proposals where relevant. |
+| [Decision record](../assets/templates/decision-record-template.md) | `docs/decisions/<number>-<subject>.md` | Who decided, what happened to each option, why, where the decision applies, and any conditions or fallback. Supports product, engineering, and architecture decisions. Link proposals where relevant. |
 | [Implementation spec](../assets/templates/implementation-spec-template.md) | `docs/specs/implementation/<subject>.md` | Concrete responsibilities, behavior, exact service contracts, package/class/method interfaces, a separate datastore inventory, invariants, compatibility, failure cases, diagrams as needed, executable verification, and relevant rollout or recovery. |
 | [Runbook](../assets/templates/runbook-template.md) | `docs/runbooks/<procedure>.md` | Trigger, prerequisites, exact operation links and actionable instructions, expected outputs, choices for each result, safe retry or resume, escalation, and observable recovery criteria. |
 | [Tech stack guide](../assets/templates/tech-stack-guide-template.md) | `docs/guides/tech-stack.md` | Defaults by use case for languages and frameworks, datastores, integrations, and hosting. Explain fit, when to avoid choices, alternatives, ownership, and any unresolved defaults. |
@@ -84,7 +93,7 @@ directory per run and one subdirectory per option. Keep it separate from
 production packages, build inputs and release artifacts. Before writing, from
 the root run `git check-ignore -q -- .scratch/blueprint/DEC-001/run-01/` and
 `git ls-files -- .scratch/blueprint/DEC-001/run-01/` with the actual paths.
-Require exit status zero from both checks and empty output from ls-files. Verify
+Both checks must exit zero. The second must print no tracked files. Verify
 the actual files are ignored before staging any project changes. If needed, add
 a narrow anchored rule such as `/.scratch/blueprint/` to the local Git exclude
 file located by `git rev-parse --git-path info/exclude` when authorized, then

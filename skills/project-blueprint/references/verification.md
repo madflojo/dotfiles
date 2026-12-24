@@ -18,7 +18,7 @@ through a change before calling it compatible.
   Cover migration, coexistence and recovery. Point to exact schemas or code.
   Keep rationale in the decision record and behavior in the owning spec.
 
-For parallel work, name one owning spec and maintainer for each shared boundary.
+For each shared boundary, name one authoritative spec and its maintainer.
 Give both teams the same revision, example exchanges and unresolved assumptions.
 Link that source from dependent specs. Identify what can proceed independently
 and what waits. A reader can prepare malformed input fixtures while the write
@@ -48,7 +48,8 @@ differs from a retry.
 
 ## Use a trial to narrow a choice
 
-Follow the [scratch safeguards](authoring.md#test-consequential-decisions-with-scratch-prototypes).
+Run a trial only if its result could change the choice. Follow the
+[scratch safeguards](authoring.md#test-consequential-decisions-with-scratch-prototypes).
 Here is an illustrative comparison for a catalog that must process the original
 selection while inventory changes.
 
@@ -81,7 +82,8 @@ selection while inventory changes.
    Check that operators can reach the procedure during the failure. Keep
    release authorization and deployment observation explicit.
 5. Distinguish acceptance from impact. A canceled import leaving zero writes
-   can pass today. Tracking correction rates needs a baseline,
-   reporting source, owner and observation window. Flag measurement gaps.
+   can pass today. To tell whether users make fewer corrections,
+   compare rates over a defined period against a baseline. Name the report,
+   owner and missing measurements.
    [Report readiness](authoring.md#report-incremental-readiness) for this
    increment and update current CALM state only with matching evidence.

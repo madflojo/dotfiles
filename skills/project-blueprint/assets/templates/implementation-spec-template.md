@@ -69,7 +69,13 @@ sequenceDiagram
     end
 ```
 
+[This example covers confirmed outcomes. If a response can be lost after
+commit, show how the caller checks the outcome before retrying.]
+
 ## Service interfaces
+
+Name the maintainer and revision of each shared contract. Give both sides
+one successful exchange and one failure, including the caller’s next action.
 
 List contracts consumed across a service or process boundary. Link the owning
 definition and identify which operations, messages, or events change and the
