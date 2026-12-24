@@ -1,0 +1,80 @@
+# How much should we build?
+
+## Follow the consumer
+
+Suppose a registration form needs an email address. A general validator for
+email, phone numbers and postal addresses gives you three policies to own.
+Start with the project’s email check. Share it with login if both must
+accept the same addresses. Two similar lines alone rarely justify a package.
+
+A valid format tells you little about whether a message arrives. If account
+activation requires proof of access, use the existing verification flow.
+Keep delivery and retries with the sender. A validator should not send mail.
+A shared validation library becomes useful when several consumers need the
+same evolving rules and a team can maintain compatibility.
+
+## Put a boundary where it helps
+
+A discount calculation looks up a customer tier in a key-value store.
+A test that needs a live cluster to check an expired tier is expensive
+and hard to reproduce. Give the calculation a small lookup interface that
+returns the tier, a missing result or an error. Test all three without a
+cluster. Keep an integration test for the real adapter. One production
+implementation is enough.
+
+A generic repository, factory and plugin system would make it harder to
+see which failures affect the price. If the caller already has the tier,
+pass the value directly. For an evolving platform with an approved storage
+migration, keep the boundary stable while the adapter changes.
+
+## Choose the batch tool from the work
+
+A team already runs Python jobs. Someone proposes rewriting a reconciliation
+job in Go because the nightly run is slow. First find out when the results
+are needed, how large a normal batch is and where the time goes.
+
+If the job waits on remote reads, try the supported bulk operation. Compare
+elapsed time, errors and memory on typical and peak inputs. A new language
+adds build, patching and support work. If processing dominates and the
+current stack cannot meet the deadline, benchmark the expensive step in Go.
+Show the owner the measured gain and who would support both stacks before
+asking for a decision. Without a representative run, label the gain unknown.
+
+For a one-day proof, use a small input to check the calculation and flag
+what remains unmeasured. A missing production target need not stop that
+experiment. Keep disposable code away from the production path.
+
+## Ask what the cache is for
+
+A read-through cache might speed up product browsing. It can still leave a
+cold instance useless during an outage. If the goal is lower latency, check
+hit rates and the load on the source when entries expire. Skip the cache
+if the original path already has enough headroom.
+
+If browsing must survive an outage, ask how stale a price may be. Consider
+a local snapshot with an age limit, a refresh owner and a recovery test.
+Checkout may still require an authoritative price. Account for the work
+to rebuild the snapshot and alert on stale data. Reject a fallback that
+violates the price guarantee even if it is faster.
+
+## Decide whether to add a control
+
+An optional metrics exporter can exhaust memory. If a restart safely
+resumes a batch, a runtime switch may cost more to support than it saves.
+If a restart drops active sessions, disabling just the exporter could
+keep customers connected. Compare the time to recover with each option.
+Ask the user to approve the switch and its ongoing testing and support
+costs before adding it. Keep essential audit records intact either way.
+
+## Make the migration easier to follow
+
+Imagine a new client library that handles pagination. If the quick start
+still copies the old loop, every new integration may inherit that loop.
+Update the default example and provide a small working migration path.
+Test a second page and a failed request. Preserve supported callers.
+
+A compatibility adapter can earn its keep when customers move at different
+times. Treat it as permanent when estimating support and testing costs.
+If everyone can switch together, weigh a single cutover instead. When new
+writes change the data format, check that the old reader can still recover
+those records before promising rollback.

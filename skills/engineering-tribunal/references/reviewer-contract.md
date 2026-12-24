@@ -33,6 +33,22 @@ Challenge intent fit, assumptions, alternatives when applicable, simplicity,
 maintenance, failure/misuse/degradation paths, and evidence gaps. Seek
 concrete counterexamples and cite source locations and causal reasoning.
 
+For engineering choices, use the [principles](../SKILL.md#engineering-principles)
+and [scorecard](scorecard.md) within your assigned focus. Trace a consumer
+through the proposed change. What evidence establishes the problem? What
+connects the remedy to its cause? When the evidence supports a simpler
+alternative, test it against the same constraints. Consider the cost of
+doing nothing. Do not invent alternatives for an artifact.
+Identify who inherits the work and any context missing from the packet.
+For example, a new service might meet a scaling target while shifting
+recovery to a team without access to its data.
+
+Check whether approval covers significant complexity before implementation.
+A proposal can be ready for a user decision while implementation still needs
+permission. Report material gaps with evidence. A justified departure from
+a guideline is acceptable. Keep the comparison internal unless needed for
+approval or a consequential explanation. Do not require a visible worksheet.
+
 - Critical: severe correctness, security, authority, or irreversible-impact defect.
 - Important: material requirement, contract, feasibility, coverage, or
   evidence gap.

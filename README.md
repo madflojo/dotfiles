@@ -15,6 +15,7 @@ Install individual skills or use the shared agent guidance below.
 | [work-follow-up](skills/work-follow-up/SKILL.md) | Keep assigned PRs and linked stories owned through feedback, validation, and completion |
 | [learn-this-project](skills/learn-this-project/SKILL.md) | Explore a repository and explain how it works, with evidence |
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
+| [dont-overcomplicate-things](skills/dont-overcomplicate-things/SKILL.md) | Choose the simplest design that meets the consumer’s needs and explain when extra complexity is worthwhile |
 | [engineering-tribunal](skills/engineering-tribunal/SKILL.md) | Bring independent reviewers to consequential engineering decisions |
 | [diagram-quality](skills/diagram-quality/SKILL.md) | Make diagrams easier to follow while keeping them technically accurate |
 | [technical-writing](skills/technical-writing/SKILL.md) | Draft, edit, and review technical documentation, including ADRs, RFDs, PRDs, and architecture blueprints |

@@ -20,6 +20,7 @@ const fixtureVersions = {
   'skills/work-follow-up': '0.1.0',
   'skills/session-analyzer': '0.1.0',
   'skills/technical-writing': '0.1.0',
+  'skills/dont-overcomplicate-things': '0.1.0',
 };
 const boundary = 'a'.repeat(40);
 const names = Object.keys(config.packages);
@@ -140,7 +141,7 @@ test('a released package does not erase pending changes in unreleased packages',
   assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
 });
 
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing']) {
+for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
     for (const [message, expectedVersion] of [
