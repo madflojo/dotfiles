@@ -49,6 +49,15 @@ If a check moves to manual review, identify who performs it and what they
 inspect. For example, ask reviewers to follow imports through helpers to
 the final dependency when a boundary applies transitively.
 
+For code, follow a relevant caller through the decision and its observable
+result. If a simplification changes a safeguard or combines responsibilities,
+check what can now fail or become harder to change. For a material coverage
+claim, consider a plausible mistake the test should catch. Trace whether
+the setup reaches the decision and the assertion would expose the mistake.
+If it would, accept that coverage for this case. Check existing coverage
+before requesting another test. Tie findings to a concrete consequence.
+Treat missing evidence as uncertainty and stylistic preferences as preferences.
+
 If an experiment could change the recommendation, tell the author which
 comparison would settle it. Stay read-only. Check that any reported trial
 uses equivalent inputs and that its conclusions fit the evidence.

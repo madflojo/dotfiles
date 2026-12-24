@@ -5,6 +5,8 @@ description: >-
   tooling and operations. Use when asked “Do we need this?”, “Can we simplify
   this workflow?” or “Is this overengineered?”, or when choosing a design,
   investigating a proposed fix or weighing dependencies and performance.
+  Use it when simplifying code, deciding what to extract or reuse, or
+  choosing how a test will catch a defect.
   Skip factual lookups, translation and mechanical edits with no engineering
   choice. This skill does not conduct independent reviews.
 license: Apache-2.0
@@ -55,9 +57,11 @@ the circumstances warrant it. Explain exceptions that affect the decision.
    can answer a question before production targets exist.
 7. **Guideline.** Balance delivery speed, clarity, performance, safety,
    flexibility and maintenance for this situation.
-8. **Guideline.** Respect responsibilities. Reuse what fits. Weigh extending an
-   existing responsibility against a new design. Prefer explicit behavior when
-   layers hide important decisions.
+8. **Guideline.** Respect responsibilities. Reuse what fits. Decide whether an
+   existing component should take on new work or whether it belongs elsewhere.
+   Share a rule when its consumers need to change together. Keep behavior easy
+   to separate when it has a different owner or a known retirement date.
+   Prefer explicit code when a layer hides who makes a decision.
 9. **Guideline.** Inspect the project first. Prefer suitable existing tools,
    platform features, standard libraries and dependencies. Justify new
    dependencies and their upkeep. Form an independent proposal before
@@ -77,8 +81,9 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     features. A disposable proof, a single-purpose library and an evolving
     platform need different kinds of flexibility.
 14. **Guideline.** Find the bottleneck. Measure representative workloads when
-    practical. Explain meaningful performance gains, uncertainty and the cost
-    in simplicity to the owner or reviewers.
+    practical. Include the paths that benefit and those that pay for the
+    change. Explain meaningful gains, uncertainty and the cost in simplicity
+    to the owner or reviewers.
 15. **Guideline.** Make the right path the easiest. Under delivery pressure,
     someone who has forgotten the design should find it easier to follow than
     to copy a legacy shortcut.
@@ -92,6 +97,13 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     it. Skip the trial when it cannot change the decision.
 
 ## Decide and verify
+
+When [writing and testing code](references/writing-code.md), trace the
+behavior a caller relies on. Keep the facts that make an operation safe
+close enough to check together. Before simplifying, ask which assumptions
+changed and which guarantees still matter. For a meaningful behavior change,
+identify a plausible mistake and check whether existing or proposed tests
+would expose it at the right boundary.
 
 1. Identify what success looks like. Separate observed behavior from
    assumptions. Check who depends on unusual behavior before removing it.

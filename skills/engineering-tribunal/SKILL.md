@@ -65,9 +65,11 @@ the circumstances warrant it. Explain exceptions that affect the decision.
    can answer a question before production targets exist.
 7. **Guideline.** Balance delivery speed, clarity, performance, safety,
    flexibility and maintenance for this situation.
-8. **Guideline.** Respect responsibilities. Reuse what fits. Weigh extending an
-   existing responsibility against a new design. Prefer explicit behavior when
-   layers hide important decisions.
+8. **Guideline.** Respect responsibilities. Reuse what fits. Decide whether an
+   existing component should take on new work or whether it belongs elsewhere.
+   Share a rule when its consumers need to change together. Keep behavior easy
+   to separate when it has a different owner or a known retirement date.
+   Prefer explicit code when a layer hides who makes a decision.
 9. **Guideline.** Inspect the project first. Prefer suitable existing tools,
    platform features, standard libraries and dependencies. Justify new
    dependencies and their upkeep. Form an independent proposal before
@@ -87,8 +89,9 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     features. A disposable proof, a single-purpose library and an evolving
     platform need different kinds of flexibility.
 14. **Guideline.** Find the bottleneck. Measure representative workloads when
-    practical. Explain meaningful performance gains, uncertainty and the cost
-    in simplicity to the owner or reviewers.
+    practical. Include the paths that benefit and those that pay for the
+    change. Explain meaningful gains, uncertainty and the cost in simplicity
+    to the owner or reviewers.
 15. **Guideline.** Make the right path the easiest. Under delivery pressure,
     someone who has forgotten the design should find it easier to follow than
     to copy a legacy shortcut.

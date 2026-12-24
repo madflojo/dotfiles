@@ -9,7 +9,8 @@ trivial variations. For each option, use the same workload and constraints.
    something fails?
 3. **Nonfunctional requirements.** Does it meet each required quality target
    under the expected conditions?
-4. **Complexity.** What gets easier or harder, and for whom?
+4. **Complexity.** What gets easier or harder for whom, and what must they
+   understand at once?
 5. **Responsibility.** Does the owner have the information and authority to
    make this decision?
 6. **Size of solution.** Could a smaller change meet the same needs?
@@ -20,9 +21,9 @@ trivial variations. For each option, use the same workload and constraints.
 10. **Operational overhead.** Who will operate, monitor, upgrade, support and
     recover it?
 11. **Testability.** Can we reliably exercise the behavior and its failure
-    cases?
-12. **Maintainability.** How hard will it be to understand, diagnose and
-    change?
+    paths, and what plausible mistake would the checks catch?
+12. **Maintainability.** How easy is it to locate, understand, diagnose,
+    change or remove this behavior without disturbing unrelated work?
 13. **Performance.** How much headroom remains at the expected load?
 14. **Resource utilization.** What capacity, memory, storage or bandwidth does
     it consume?
