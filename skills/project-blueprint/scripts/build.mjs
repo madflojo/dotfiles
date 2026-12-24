@@ -17,7 +17,7 @@ import { checkFragments, escape, inspect, markdown, relative } from './pages.mjs
 const require = createRequire(import.meta.url);
 const handbook = new URL('../assets/handbook/', import.meta.url);
 const assetTypes = { '.png': 'png', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.gif': 'gif', '.webp': 'webp', '.avif': 'avif' };
-const routePath = source => source.toLowerCase().replaceAll(' ', '-');
+const routePath = source => source.toLowerCase().normalize('NFC').replaceAll(' ', '-');
 const routeFor = (namespace, source) => `${namespace}/${routePath(source).replace(/\.(?:md|calm\.json)$/, '')}/index.html`;
 
 function newSite(config, revision, draft, read, staging) {
@@ -26,6 +26,7 @@ function newSite(config, revision, draft, read, staging) {
   const output = new Map();
   const pending = [];
   const register = (source, route, info = {}) => {
+    filePath(route);
     requireThat(!pages.has(source), `Duplicate source: ${source}`);
     requireThat(![...output.keys()].some(existing => existing === route ||
       existing.startsWith(route + '/') || route.startsWith(existing + '/')), `Route collision: ${route}`);
@@ -248,27 +249,48 @@ async function main() {
   let revision;
   let digest;
   let started = false;
-  let retainedPreview;
+  let previous;
+  const managed = name => typeof name === 'string' && name.startsWith(prefix) &&
+    /^[a-zA-Z0-9]{6}$/.test(name.slice(prefix.length));
+  const restore = (candidate, prior) => {
+    requireThat(readlinkSync(output) === candidate, 'Preview changed during publication');
+    if (prior === null) {
+      unlinkSync(output);
+    } else {
+      requireThat(managed(prior) && lstatSync(join(parent, prior)).isDirectory(),
+        'Previous preview unavailable');
+      symlinkSync(prior, join(lock, 'restore'));
+      renameSync(join(lock, 'restore'), output);
+    }
+  };
   try {
+    previous = null;
     try {
       requireThat(lstatSync(output).isSymbolicLink(), `Output must be new or Blueprint-managed: ${output}`);
-      const previous = readlinkSync(output);
-      requireThat(posix.dirname(previous) === '.' && previous.startsWith(prefix),
-        `Output must be new or Blueprint-managed: ${output}`);
-      retainedPreview = join(output, 'index.html');
+      previous = readlinkSync(output);
+      requireThat(managed(previous), `Output must be new or Blueprint-managed: ${output}`);
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
-    const building = { status: 'building', requestedRevision: values.revision ?? 'HEAD', retainedPreview };
-    writeFileSync(tempStatus, encodeStatus(building));
+    const building = () => ({ status: 'building', requestedRevision: values.revision ?? 'HEAD',
+      retainedPreview: previous ? join(output, 'index.html') : undefined });
+    writeFileSync(tempStatus, encodeStatus(building()));
     try {
       linkSync(tempStatus, statusPath);
       unlinkSync(tempStatus);
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      requireThat(lstatSync(statusPath).isFile() && JSON.parse(readFileSync(statusPath)).format === statusOwner,
-        `Status path must be new or Blueprint-managed: ${statusPath}`);
-      renameSync(tempStatus, statusPath);
+      const last = lstatSync(statusPath).isFile() && JSON.parse(readFileSync(statusPath));
+      requireThat(last.format === statusOwner, `Status path must be new or Blueprint-managed: ${statusPath}`);
+      // A process can exit on either side of the atomic preview switch.
+      if (last.status === 'publishing') {
+        requireThat(managed(last.generation) && (last.previous === null || managed(last.previous)) &&
+          (previous === last.generation || previous === last.previous),
+        `Interrupted publication: inspect ${output} and ${statusPath} before retrying`);
+        if (previous === last.generation) restore(last.generation, last.previous);
+        previous = last.previous;
+      }
+      status(building());
     }
     started = true;
     working = mkdtempSync(join(realpathSync(tmpdir()), 'blueprint-input-'));
@@ -285,17 +307,28 @@ async function main() {
     siteArgs.digest = digest;
     site = mkdtempSync(join(parent, prefix));
     await render(pages, siteArgs, working, site);
-    symlinkSync(basename(site), join(lock, 'preview'));
+    const generation = basename(site);
+    symlinkSync(generation, join(lock, 'preview'));
+    status({ status: 'publishing', generation, previous, revision, digest });
     renameSync(join(lock, 'preview'), output);
     exposed = true;
-    status({ status: 'ready', revision, digest, draft: Boolean(values.draft), generation: basename(site) });
+    status({ status: 'ready', revision, digest, draft: Boolean(values.draft), generation });
+    started = false;
     console.log(`Handbook: ${join(output, 'index.html')}`);
   } catch (error) {
     if (started) {
-      status({ status: exposed ? 'status update failed' : retainedPreview ? 'stale' : 'failed',
-        requestedRevision: revision ?? values.revision ?? 'HEAD', digest,
-        retainedPreview: exposed ? undefined : retainedPreview, error: error.message });
-      if (retainedPreview && !exposed) console.error(`Previous preview retained and stale: ${output}`);
+      try {
+        if (exposed) {
+          restore(basename(site), previous);
+          exposed = false;
+        }
+        status({ status: previous ? 'stale' : 'failed',
+          requestedRevision: revision ?? values.revision ?? 'HEAD', digest,
+          retainedPreview: previous ? join(output, 'index.html') : undefined, error: error.message });
+      } catch (recovery) {
+        throw new Error(`${error.message}. Recovery failed: ${recovery.message}. Inspect ${output} and ${statusPath}`);
+      }
+      if (previous) console.error(`Previous preview retained and stale: ${output}`);
     }
     throw error;
   } finally {

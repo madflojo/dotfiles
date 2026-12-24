@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from "node:crypto";
 
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -100,6 +100,13 @@ test('builds source-backed pages, rejects invalid data, preserves previous previ
   write('prd.md', prd.replace('Preserve bookings.', 'Loses bookings.'));
   assert.match(run().stderr, /Stale or missing decorator source review/);
   write('prd.md', prd);
+  assert.match(run().stderr, /Stale or missing decorator source review: decision.md/);
+  config.reviewedContextSources['decision.md'] = digest('decision.md');
+  write('blueprint.json', config);
+  const approved = run();
+  assert.equal(approved.status, 0, approved.stderr);
+  write('decision.md', '# Decision\n\n## Verification\n\nChanged evidence.\n');
+  assert.match(run().stderr, /Stale or missing decorator source review: decision.md/);
   context.data.functionalRequirements[0].verification = 'decision.md#missing';
   write('project-context.json', context);
   assert.match(run().stderr, /Stale decorator review/);
@@ -286,4 +293,162 @@ test('validates a nested CALM graph and one decision covering multiple snapshots
   const workload = readFileSync(join(output, 'architecture/calm/workloads/service/index.html'), 'utf8');
   assert.match(workload, /\.\.\/\.\.\/internals\/service\/index.html">Internal design/);
   assert.match(workload, /Level 2 · Approved/);
+});
+
+test('diagram failures restore readable source after the renderer clears it', async () => {
+  const source = 'graph TD; A --> B';
+  const notices = [];
+  const nodes = [true, false].map(fail => ({ fail, textContent: source, before: notice => notices.push(notice) }));
+  const document = { querySelectorAll: () => nodes, createElement: () => ({ setAttribute() {} }) };
+  const mermaid = {
+    initialize() {},
+    async run({ nodes: [node] }) {
+      node.textContent = '';
+      if (node.fail) throw new Error('Parse error');
+      node.textContent = 'Rendered';
+    },
+  };
+  const script = readFileSync(new URL('../skills/project-blueprint/assets/handbook/diagrams.js', import.meta.url), 'utf8');
+  const { runInNewContext } = await import('node:vm');
+  runInNewContext(script, { window: { mermaid }, document });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(nodes[0].textContent, source);
+  assert.equal(nodes[1].textContent, 'Rendered');
+  assert.equal(notices.length, 1);
+  assert.match(notices[0].textContent, /source is shown/);
+});
+
+test('selected paths support repository conventions without traversal or Git metadata', async () => {
+  const { filePath } = await import('../skills/project-blueprint/scripts/inputs.mjs');
+  for (const path of ['.github/workflows/validate.yml', 'docs/架構.md', 'docs/Cafe\u0301.md']) {
+    assert.equal(filePath(path), path);
+  }
+  for (const path of ['../file', '/abs', 'x//y', 'a/./b', '.Git/config', 'x/.git/HEAD', 'a\\b', 'x\n', '*.md']) {
+    assert.throws(() => filePath(path), /Invalid project path/);
+  }
+});
+
+function sampleProject(t) {
+  const root = mkdtempSync(join(tmpdir(), 'blueprint-sample-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const project = join(root, 'project');
+  const output = join(root, 'handbook');
+  mkdirSync(project);
+  const git = (...args) => {
+    const result = spawnSync('git', args, { cwd: project, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  };
+  const commit = () => {
+    git('add', '.');
+    git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture');
+  };
+  git('init', '-q');
+  const write = (path, data) => writeFileSync(join(project, path), data);
+  write('model.calm.json', JSON.stringify({ $schema: calm + 'calm.json', nodes: [
+    { 'unique-id': 'user', 'node-type': 'actor', name: 'User', description: 'Customer' },
+    { 'unique-id': 'app', 'node-type': 'system', name: 'App', description: 'Application' },
+  ], relationships: [{ 'unique-id': 'uses', description: 'Uses the app',
+    'relationship-type': { connects: { source: { node: 'user' }, destination: { node: 'app' } } } }] }));
+  const config = { title: 'Test', documents: [], snapshots: [{ source: 'model.calm.json', level: 1, state: 'proposed' }] };
+  const run = (...args) => spawnSync(process.execPath, [builder, project, 'manifest.json', output, ...args], { encoding: 'utf8' });
+  return { root, project, output, commit, write, config, run };
+}
+
+test('restores the last confirmed preview through failed and interrupted publication', t => {
+  const { root, project, output, write, config, run } = sampleProject(t);
+  write('manifest.json', JSON.stringify(config));
+  const status = () => JSON.parse(readFileSync(output + '.status.json'));
+  // Fail the ready rename after the new symlink has been exposed.
+  const hook = join(root, 'fault.mjs');
+  writeFileSync(hook, `
+    import fs from 'node:fs';
+    import { syncBuiltinESMExports } from 'node:module';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (process.env.FAULT === 'before' && from.endsWith('/preview')) process.exit(74);
+      if (process.env.FAULT === 'persistent' && to.endsWith('.status.json') &&
+          ['ready', 'stale'].includes(JSON.parse(fs.readFileSync(from)).status)) throw new Error('status failed');
+      if (to.endsWith('.status.json') && JSON.parse(fs.readFileSync(from)).status === 'ready') {
+        if (process.env.FAULT === 'interrupt') process.exit(75);
+        throw new Error('ready write failed');
+      }
+      return rename(from, to);
+    };
+    syncBuiltinESMExports();
+  `);
+  const fault = mode => spawnSync(process.execPath, ['--import', hook, builder, project, 'manifest.json', output, '--draft'],
+    { encoding: 'utf8', env: { ...process.env, FAULT: mode } });
+  assert.match(fault('fail').stderr, /ready write failed/);
+  assert.equal(existsSync(output), false);
+  assert.equal(status().status, 'failed');
+  const first = run('--draft');
+  assert.equal(first.status, 0, first.stderr);
+  const previous = readlinkSync(output);
+  assert.match(fault('fail').stderr, /ready write failed/);
+  assert.equal(readlinkSync(output), previous);
+  assert.equal(status().status, 'stale');
+  assert.match(fault('persistent').stderr, /status failed.*Recovery failed.*status failed/);
+  assert.equal(readlinkSync(output), previous);
+  for (const [mode, code] of [['before', 74], ['interrupt', 75]]) {
+    assert.equal(fault(mode).status, code);
+    const journal = status();
+    assert.equal(journal.status, 'publishing');
+    assert.equal(journal.previous, previous);
+    assert.equal(readlinkSync(output), mode === 'before' ? previous : journal.generation);
+    rmSync(output + '.lock', { recursive: true });
+    write('manifest.json', '{}');
+    assert.match(run('--draft').stderr, /Manifest requires/);
+    assert.equal(readlinkSync(output), previous);
+    write('manifest.json', JSON.stringify(config));
+  }
+  assert.equal(run('--draft').status, 0);
+  assert.equal(status().generation, readlinkSync(output));
+});
+
+test('explicitly selected Unicode documents, workflow sources and Main headings build together', t => {
+  const { project, output, commit, write, config, run } = sampleProject(t);
+  mkdirSync(join(project, '.github/workflows'), { recursive: true });
+  const file = '.github/workflows/validate.yml';
+  write(file, 'name: <validate>');
+  write('架構.md', '# Main\n\n[Check](.github/workflows/validate.yml#L1)\n');
+  config.documents.push('架構.md');
+  config.sourceFiles = [file];
+  write('manifest.json', JSON.stringify(config));
+  commit();
+  for (const args of [[], ['--draft']]) {
+    const result = run(...args);
+    assert.equal(result.status, 0, result.stderr);
+    const html = readFileSync(join(output, 'docs/架構/index.html'), 'utf8');
+    assert.match(html, /<h1 id="main">Main/);
+    assert.equal(html.match(/id="main"/g).length, 1);
+    assert.match(readFileSync(join(output, 'sources', file, 'index.html'), 'utf8'), /&lt;validate&gt;/);
+  }
+});
+
+test('committed evidence must match its reviewed digest even when the anchor survives', t => {
+  const { project, commit, write, config, run } = sampleProject(t);
+  const digest = name => createHash('sha256').update(readFileSync(join(project, name))).digest('hex');
+  config.documents = ['intent.md', 'results.md'];
+  config.context = 'context.json';
+  write('intent.md', '# Intent\n\nKeep records.\n');
+  write('results.md', '# Result\n\nPassed.\n');
+  write(config.context, JSON.stringify({
+    $schema: schema, 'unique-id': 'context', type: 'project-context', 'target-type': ['architecture'],
+    target: ['model.calm.json'], 'applies-to': ['app'],
+    data: {
+      intent: [{ id: 'I-1', statement: 'Keep records.', source: 'intent.md#intent' }],
+      principles: [], nonFunctionalRequirements: [],
+      functionalRequirements: [{ id: 'FR-1', statement: 'Retain edits.', source: 'intent.md#intent',
+        verification: 'results.md#result' }],
+    },
+  }));
+  config.reviewedContextDigest = digest(config.context);
+  config.reviewedContextSources = Object.fromEntries(config.documents.map(name => [name, digest(name)]));
+  write('manifest.json', JSON.stringify(config));
+  commit();
+  const first = run();
+  assert.equal(first.status, 0, first.stderr);
+  write('results.md', '# Result\n\nFailed.\n');
+  commit();
+  assert.match(run().stderr, /Stale or missing decorator source review: results.md/);
 });

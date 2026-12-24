@@ -10,8 +10,11 @@ export function requireThat(condition, message) {
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function filePath(path) {
-  requireThat(typeof path === 'string' && path.split('/').every(part =>
-    /^[\w.-][\w. -]*$/.test(part) && !part.startsWith('.')), `Invalid project path: ${path}`);
+  const parts = typeof path === 'string' && path.split('/');
+  requireThat(parts && parts.every(part =>
+    /^[\p{L}\p{N}_.-][\p{L}\p{M}\p{N}_. -]*$/u.test(part) &&
+    part !== '.' && part !== '..' && part.toLowerCase() !== '.git') &&
+    !parts.at(-1).startsWith('.'), `Invalid project path: ${path}`);
   return path;
 }
 
@@ -50,7 +53,7 @@ export function projectInputs(root, manifest, draft, revision) {
       requireThat(info.size <= 20 * 1024 * 1024, `Input exceeds 20 MiB: ${path}`);
       bytes = readFileSync(local);
     } else {
-      const entry = git('ls-tree', commit, '--', path).toString();
+      const entry = git('--literal-pathspecs', 'ls-tree', commit, '--', path).toString();
       requireThat(/^100(?:644|755) blob /.test(entry), `Expected a regular file at ${commit}: ${path}`);
       bytes = git('show', `${commit}:${path}`);
     }

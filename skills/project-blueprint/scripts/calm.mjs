@@ -154,6 +154,10 @@ export function readContext(source, read, snapshots, docs, pending, review) {
   const ids = new Set([...nodes, ...relationships, ...flows].map(element => element['unique-id']));
   const check = id => requireThat(ids.has(id), `Unknown CALM element in decorator: ${id}`);
   context['applies-to'].forEach(check);
+  const checkReview = target => {
+    if (reviewed) requireThat(review.sources?.[target] === sha256(read(target)),
+      `Stale or missing decorator source review: ${target}`);
+  };
   const entries = new Set();
   for (const entry of Object.values(context.data).flat()) {
     requireThat(!entries.has(entry.id), `Duplicate decorator entry: ${entry.id}`);
@@ -162,9 +166,7 @@ export function readContext(source, read, snapshots, docs, pending, review) {
     const { target, fragment } = reference(source, entry.source);
     const destination = docs.get(target);
     requireThat(destination && fragment, `Decorator source must be a selected Markdown section: ${entry.source}`);
-    if (reviewed) {
-      requireThat(review.sources?.[target] === sha256(read(target)), `Stale or missing decorator source review: ${target}`);
-    }
+    checkReview(target);
     pending.push({ from: source, destination, fragment });
     entry.link = { destination, fragment };
     if (entry.verification) {
@@ -172,6 +174,7 @@ export function readContext(source, read, snapshots, docs, pending, review) {
       const destination = docs.get(target);
       requireThat(destination && fragment, `Decorator verification must cite selected Markdown evidence or a check: ${entry.verification}`);
       pending.push({ from: source, destination, fragment });
+      checkReview(target);
       entry.evidence = { destination, fragment };
     }
   }

@@ -16,11 +16,11 @@ export function layout({ page, title, revision, draft, digest, escape, relative,
 <script defer src="${relative(page.route, 'static/diagrams.js')}"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#blueprint:main">Skip to content</a>
 <header><div>${link('index.html', title)}<p>${draft ? 'Draft working tree · base revision' : 'Git revision'} <code title="${revision}">${revision.slice(0, 12)}</code>${draft ? ` · inputs <code title="${digest}">${digest.slice(0, 12)}</code>` : ''}</p></div></header>
 <div class="frame">
 <nav aria-label="Handbook"><ul>${navigation.map(item => `<li>${item === page ? `<span aria-current="page">${escape(item.title)}</span>` : link(item.route, item.title)}</li>`).join('')}</ul></nav>
-<main id="main">${page.html}</main>
+<main id="blueprint:main">${page.html}</main>
 </div>
 </body></html>\n`;
 }

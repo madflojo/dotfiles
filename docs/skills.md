@@ -88,11 +88,12 @@ Skill frontmatter versions, where present, are informational and unchanged;
 the manifest, package version file, and component release tag are authoritative.
 
 `engineering-tribunal`, `material-design-m3`, `diagram-quality`,
-`work-follow-up`, `session-analyzer`, `technical-writing`, and `project-blueprint`
-start from an
-unreleased development baseline of `0.1.0`, not an invented published release.
-Their
-changelogs identify this as unreleased. While they are being refined, fixes
+`work-follow-up`, `session-analyzer` and `technical-writing` start from an
+unreleased development baseline of `0.1.0`. Project Blueprint uses the Release
+Please marker `0.0.0` until its first release. Its configured initial version
+is `0.2.0` so the first changelog skips the unpublished `0.1.0` tag.
+
+After the first release of each development skill, fixes
 bump the patch version and features or breaking changes bump the minor
 version within `0.x`. Promoting any of these skills to `1.0.0` requires a
 deliberate

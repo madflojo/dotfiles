@@ -20,7 +20,7 @@ Draft output records the base revision and input digest.
 | `documents` | Markdown paths relative to the checkout. Include the PRD and relevant proposals, decisions, guides, specs and runbooks. |
 | `snapshots` | Objects with `source` (a `.calm.json` path), `level` (1, 2 or 3), and `state` (`source-inspected`, `proposed` or `approved`). An optional `detail` points from the CALM file to an authored page or section. An approved snapshot needs `decision`, the checkout-relative accepted decision path. |
 | `context` | Project-context decorator JSON relative to the checkout. Its target and source links are relative to the decorator. |
-| `reviewedContextDigest`, `reviewedContextSources` | SHA-256 of the reviewed decorator and a map of every cited canonical Markdown path to its SHA-256. Required for committed builds with project context. A draft can omit both and displays that the context is unreviewed. A recorded review must still match. |
+| `reviewedContextDigest`, `reviewedContextSources` | SHA-256 of the reviewed decorator and a map of every cited Markdown source and verification path to its SHA-256. Required for committed builds with project context. A draft can omit both and displays that the context is unreviewed. A recorded review must still match. |
 | `timeline` | Optional CALM timeline JSON path. Add `environment`, `scope`, and an `observations` map. Each dated moment needs `observations[unique-id]` with `evidence` (Markdown path and fragment relative to the timeline), `snapshotDigest`, `evidenceDigest` (SHA-256 of the selected Markdown file), `environment`, `scope`, and `effectiveDate`. Bind these fields only after checking the record against the timeline and actual scope. |
 | `assets` | Optional allowlist of PNG, JPG, JPEG, GIF, WebP and AVIF images. |
 | `sourceFiles` | Optional allowlist of text files rendered as escaped source with line anchors. |
@@ -38,16 +38,35 @@ bind the bytes that reviewers assessed.
 The renderer assigns routes under `docs/`, `architecture/` and `sources/`. It
 treats Markdown as data and escapes raw HTML. Links resolve through allowlisted
 source paths and rendered anchors. HTTP(S) and email links remain hyperlinks.
-Use forward slashes in local paths. This renderer supports CALM 1.3 local
+Use checkout-relative paths with forward slashes. Names may include Unicode
+letters, digits, combining marks, underscores, hyphens, spaces and periods.
+Start each component with a letter, digit, underscore, hyphen or period.
+Hidden directories such as `.github` are allowed. Hidden filenames, Git
+metadata and traversal components are excluded. Select only shareable files.
+This renderer supports CALM 1.3 local
 detailed architecture links between selected snapshots. External model
 resolvers, required patterns, and external control references are outside the v1
 build contract.
 
-A failed build keeps the previous preview available and marks it stale in the
-command output and sibling `<output>.status.json`. Fix the reported issue and
-rerun. An output lock prevents overlapping builds. An interrupted attempt can
-leave a `building` status and its sibling `<output>.lock` directory. Confirm the
-process has exited before removing the lock and retrying. A `ready` sidecar
-names the generation the preview symlink should expose. Previous generated
-directories remain available alongside that symlink. Keep its current
-destination when cleaning these up.
+## Recover a preview
+
+The preview symlink selects the active generation. Its sibling
+`<output>.status.json` records the attempt. A `ready` record names the
+generation the symlink should expose. On failure the builder restores the
+previous preview and marks it `stale`, or reports `failed` for a first build.
+
+If interrupted or recovery fails, keep remaining generations. Check the link
+with `readlink <output>` and inspect the status file. A `building` record
+precedes publication. A `publishing` record names the candidate (`generation`)
+and last preview (`previous`, null on first publication). Neither record
+confirms success.
+
+1. Confirm the builder exited before removing its `<output>.lock` directory.
+2. If the link matches either recorded generation, retry the same build. A
+   retry rolls back an unconfirmed switch before building again. A null
+   previous generation means the original output was absent. When the previous
+   preview is active, a failed candidate may already have been removed during
+   rollback. It is safe to retry in that case.
+3. If the link disagrees or its destination is missing, stop. Preserve the
+   files for inspection and build at a fresh output path.
+4. Verify the ready generation matches the link before cleaning up old outputs.

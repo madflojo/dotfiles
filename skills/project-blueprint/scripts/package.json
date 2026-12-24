@@ -13,7 +13,7 @@
     "@finos/calm-cli": "1.74.4",
     "ajv": "8.20.0",
     "js-yaml": "4.3.3",
-    "markdown-it": "14.1.1",
+    "markdown-it": "14.3.3",
     "mermaid": "11.12.3",
     "parse5": "8.0.0"
   }

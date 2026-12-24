@@ -91,6 +91,7 @@
       "bump-minor-pre-major": true
     },
     "skills/project-blueprint": {
+      "initial-version": "0.2.0",
       "release-type": "simple",
       "component": "project-blueprint",
       "include-component-in-tag": true,
