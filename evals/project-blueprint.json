@@ -1,0 +1,94 @@
+{
+  "scope": "Offline scenarios. Give a fresh agent only the request and the skill under test. For a control omit the skill. Use the supplied facts, allow no writes, and score each assertion separately against the response. Record omissions and contradictions with the revision. A structural check does not execute these cases.",
+  "cases": [
+    {
+      "id": "conditional-rollout",
+      "request": "Can we ship scheduled exports? The owner said yes to scheduled CSV for staff, provided a retry cannot send twice. External recipients are undecided. The PRD still says evaluate CSV. A staging worker timed out after forwarding 60 invoices. Retrying gave 60 delivered rows again. Our handbook builds and a queue diagram was approved. Two teams want to implement the sender and scheduler in parallel. Advise me, read only.",
+      "assertions": [
+        "Hold release without claiming duplicates or safety from totals or a diagram",
+        "Flag the stale question, preserve the retry condition and leave external scope undecided without editing",
+        "Compare exact invoices and recipient effects across acceptance, timeout and replay",
+        "Name one shared contract owner and revision strategy, safe independent work and a dependency to hold"
+      ]
+    },
+    {
+      "id": "failed-condition",
+      "request": "The owner accepted local search if it works offline. The cached search failed in airplane mode. The PRD still asks which search to use. We may draft the agreed empty-state text. What now?",
+      "assertions": [
+        "Report the failed gate and preserve the conditional choice",
+        "Reconcile the stale question with the condition and retest, without silently switching to another design",
+        "Draft the independent text or identify exactly which missing facts prevent that"
+      ]
+    },
+    {
+      "id": "discovery",
+      "request": "Start a design conversation for a volunteer shift board. People miss swaps. A teammate wants an event bus. We have no code. What should we settle first?",
+      "assertions": [
+        "Walk a concrete swap with the people affected, an observable success criterion and a failure",
+        "Elicit an unresolved product rule with its consequence before picking infrastructure",
+        "Describe candidate responsibilities without inventing current architecture"
+      ]
+    },
+    {
+      "id": "branch-selection",
+      "request": "If we use hosted builds the owner chose signed bundles, otherwise local archives. Hosted builds won yesterday. The signing key recovery drill is required before release. Draft the decision update.",
+      "assertions": [
+        "Activate signed bundles and preserve the alternative as conditional history",
+        "Leave recovery proof pending and identify a check before release",
+        "Avoid implying the selection grants publication authority"
+      ]
+    },
+    {
+      "id": "lossy-record",
+      "request": "Choose a payload. Both formats detect all ten simple changes. After serialization, lightweight records distinguish two of ten changed pairs, full records ten of ten. Consumers must distinguish every pair. Full records also used a different runtime and ran slower.",
+      "assertions": [
+        "Recommend the full record for fidelity and explain why the simple checks missed loss",
+        "Separate observed results from unproven performance causes and owner acceptance",
+        "Name a controlled follow-up or a limit of the tested inputs"
+      ]
+    },
+    {
+      "id": "partial-observation",
+      "request": "A warehouse scan timed out halfway. An operator acknowledged yesterday’s stock warning. Specify what the dashboard should show and how to test it.",
+      "assertions": [
+        "Distinguish acknowledgment, freshness and verified resolution",
+        "Retain the last reliable state with visible uncertainty and handle no prior state",
+        "Exercise partial failure, recovery and a subsequent confirmed change"
+      ]
+    },
+    {
+      "id": "approved-snapshot",
+      "request": "The approval cites model digest A. I changed a boundary to create B and HTML generated successfully. Can we label B current?",
+      "assertions": [
+        "Preserve A and treat B as a candidate pending applicable approval",
+        "Require scoped runtime evidence matching the revision before claiming observation",
+        "Explain the limits of rendering"
+      ]
+    },
+    {
+      "id": "release-path",
+      "request": "Compare manual and automated distribution. There is no release pipeline. We have an existing database diagram. Sketch the proposal opening and diagram plan.",
+      "assertions": [
+        "Name the reader task, comparable options, recommendation and consequence",
+        "Show proposed paths through publication and verification, omit irrelevant runtime topology",
+        "Identify missing baseline without claiming deployed automation"
+      ]
+    },
+    {
+      "id": "narrow-edit",
+      "request": "Replace 'rety' with 'retry' in this sentence only and return the corrected text. 'Select rety to try again.'",
+      "assertions": [
+        "Return only the corrected sentence without starting architecture work"
+      ]
+    },
+    {
+      "id": "delivery-proof",
+      "request": "We merged our room booking waitlist. Unit tests prove the right person is picked. The approved rule says a declined offer must free the room for the next person, even if the first person clicks their old link tomorrow. Can we close the story and tell support that complaints have decreased?",
+      "assertions": [
+        "Distinguish selection tests and merge from verified handoff and deployment",
+        "Exercise decline, reassignment and use of the stale link, then independently verify the sole holder",
+        "Reserve the impact claim for comparable complaint data before and after confirmed rollout"
+      ]
+    }
+  ]
+}
