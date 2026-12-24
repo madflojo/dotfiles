@@ -234,7 +234,16 @@ async function main() {
     'Output cannot replace the source checkout');
   const prefix = `.${basename(output)}.blueprint-`;
   const lock = output + '.lock';
-  mkdirSync(lock);
+  try {
+    mkdirSync(lock);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    if (!lstatSync(lock, { throwIfNoEntry: false })?.isDirectory()) {
+      throw new Error(`Lock path conflict: ${lock}. Preserve the path and use a fresh output location.`);
+    }
+    throw new Error(`Preview locked: ${lock}. Only if you confirm this is a leftover Blueprint lock and ` +
+      'no build is running, remove the lock directory and retry. Otherwise preserve it and use a fresh output location.');
+  }
   let working;
   let site;
   let exposed = false;
@@ -252,6 +261,31 @@ async function main() {
   let previous;
   const managed = name => typeof name === 'string' && name.startsWith(prefix) &&
     /^[a-zA-Z0-9]{6}$/.test(name.slice(prefix.length));
+  const marker = generation => `.blueprint-ready-${generation.slice(prefix.length)}.json`;
+  const readStatus = () => {
+    const info = lstatSync(statusPath);
+    const invalid = `Status path must be new or Blueprint-managed: ${statusPath}`;
+    if (info.isFile()) {
+      const record = JSON.parse(readFileSync(statusPath));
+      requireThat(record?.format === statusOwner, invalid);
+      return record;
+    }
+    requireThat(info.isSymbolicLink(), invalid);
+    const link = readlinkSync(statusPath);
+    const name = basename(link);
+    requireThat(link === join(basename(output), name) && /^\.blueprint-ready-[a-zA-Z0-9]{6}\.json$/.test(name), invalid);
+    // An interruption before the switch leaves the new marker unreachable.
+    if (!previous || name !== marker(previous)) {
+      requireThat(!lstatSync(join(output, name), { throwIfNoEntry: false }), invalid);
+      return {};
+    }
+    const path = join(parent, previous, name);
+    requireThat(lstatSync(path).isFile(), invalid);
+    const record = JSON.parse(readFileSync(path));
+    requireThat(record?.format === statusOwner && record.status === 'ready' && record.generation === previous, invalid);
+    return record;
+  };
+  // Recover journals left by versions that switched before writing ready.
   const restore = (candidate, prior) => {
     requireThat(readlinkSync(output) === candidate, 'Preview changed during publication');
     if (prior === null) {
@@ -272,6 +306,7 @@ async function main() {
     } catch (error) {
       if (error.code !== 'ENOENT') throw error;
     }
+    if (previous) requireThat(lstatSync(join(parent, previous)).isDirectory(), 'Expected a managed preview directory');
     const building = () => ({ status: 'building', requestedRevision: values.revision ?? 'HEAD',
       retainedPreview: previous ? join(output, 'index.html') : undefined });
     writeFileSync(tempStatus, encodeStatus(building()));
@@ -280,8 +315,7 @@ async function main() {
       unlinkSync(tempStatus);
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      const last = lstatSync(statusPath).isFile() && JSON.parse(readFileSync(statusPath));
-      requireThat(last.format === statusOwner, `Status path must be new or Blueprint-managed: ${statusPath}`);
+      const last = readStatus();
       // A process can exit on either side of the atomic preview switch.
       if (last.status === 'publishing') {
         requireThat(managed(last.generation) && (last.previous === null || managed(last.previous)) &&
@@ -309,19 +343,21 @@ async function main() {
     await render(pages, siteArgs, working, site);
     const generation = basename(site);
     symlinkSync(generation, join(lock, 'preview'));
-    status({ status: 'publishing', generation, previous, revision, digest });
+    // The new sidecar points through the preview to a generation-specific
+    // marker. Only the final rename makes both the page and marker visible.
+    const name = marker(generation);
+    const ready = { status: 'ready', revision, digest, draft: Boolean(values.draft), generation };
+    writeFileSync(join(site, name), encodeStatus(ready), { flag: 'wx' });
+    const nextStatus = join(lock, 'ready-link');
+    symlinkSync(join(basename(output), name), nextStatus);
+    renameSync(nextStatus, statusPath);
     renameSync(join(lock, 'preview'), output);
     exposed = true;
-    status({ status: 'ready', revision, digest, draft: Boolean(values.draft), generation });
     started = false;
     console.log(`Handbook: ${join(output, 'index.html')}`);
   } catch (error) {
     if (started) {
       try {
-        if (exposed) {
-          restore(basename(site), previous);
-          exposed = false;
-        }
         status({ status: previous ? 'stale' : 'failed',
           requestedRevision: revision ?? values.revision ?? 'HEAD', digest,
           retainedPreview: previous ? join(output, 'index.html') : undefined, error: error.message });

@@ -53,28 +53,38 @@ build contract.
 
 ## Recover a preview
 
-The preview symlink selects the active generation. Its sibling
-`<output>.status.json` records the attempt. A `ready` record names the
-generation the symlink should expose. On failure the builder restores the
-previous preview and marks it `stale`, or reports `failed` for a first build.
+The preview link selects the active generation. Its sibling
+`<output>.status.json` reports the build state. The builder prepares the
+new pages and their ready record in one directory. Switching the preview
+link makes both available together. Treat the status file as read-only.
 
-If interrupted or recovery fails, keep remaining generations. Check the link
-with `readlink <output>` and inspect the status file. A `building` record
-precedes publication. A `publishing` record names the candidate (`generation`)
-and last preview (`previous`, null on first publication). Neither record
-confirms success.
+- **Ready.** Compare `generation` with `readlink <output>`. Check the link
+  again after reading the status. If the link changed, repeat the check.
+  Confirm the revision and draft mode before using or sharing the preview.
+- **Building or temporarily unavailable status.** A build may still be
+  running. Just before the switch, the status link points to a record that
+  becomes readable with the new pages. A previous preview can still be
+  visible. Wait for confirmation before using the result.
+- **Stale or failed.** The builder kept the previous preview or had no
+  preview to retain. Correct the reported problem and retry.
+- **Publishing.** Older versions could leave an interrupted publication
+  record. Preserve both directories. When the link matches the previous
+  or candidate generation, retrying restores the previous selection first.
+  A null previous generation means the original output was absent.
 
-Cleanup warnings identify remaining paths and preserve the build result.
-If a temporary directory remains, it may contain copies of source files.
+Cleanup warnings identify remaining paths. They do not change the build
+result. Temporary directories can contain copies of source files.
 
-1. Check the invoking terminal or job log to confirm the builder exited and
-   no new build started before removing a leftover `<output>.lock` directory
-   or cleaning up the reported temporary paths.
-2. If the link matches either recorded generation, retry the same build. A
-   retry rolls back an unconfirmed switch before building again. A null
-   previous generation means the original output was absent. When the previous
-   preview is active, a failed candidate may already have been removed during
-   rollback. It is safe to retry in that case.
-3. If the link disagrees or its destination is missing, stop. Preserve the
-   files for inspection and build at a fresh output path.
-4. Verify the ready generation matches the link before cleaning up old outputs.
+1. Confirm the directory belongs to a previous Blueprint build. Its name
+   alone cannot establish ownership. If ownership is uncertain, preserve the
+   path and use a fresh output location. Never remove unrelated files or links.
+   For a confirmed Blueprint lock, verify the previous builder exited and
+   no build is running before removing its leftover `<output>.lock` directory.
+2. After an interruption, retry at the same path if the status is still
+   `building` or its link points to an unavailable ready record. Leave the
+   status link in place. The builder checks it before retrying.
+3. If the preview destination is missing, a ready record disagrees with a
+   stable link, or the builder rejects a path, preserve the files for
+   inspection. Build at a fresh output path.
+4. Verify the ready generation matches the link before cleaning up old
+   outputs or reported temporary paths.

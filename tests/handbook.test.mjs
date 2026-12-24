@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from "node:crypto";
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -358,19 +358,23 @@ test('restores the last confirmed preview through failed and interrupted publica
   const { root, project, output, write, config, run } = sampleProject(t);
   write('manifest.json', JSON.stringify(config));
   const status = () => JSON.parse(readFileSync(output + '.status.json'));
-  // Fail the ready rename after the new symlink has been exposed.
   const hook = join(root, 'fault.mjs');
   writeFileSync(hook, `
     import fs from 'node:fs';
     import { syncBuiltinESMExports } from 'node:module';
     const rename = fs.renameSync;
+    const write = fs.writeFileSync;
+    const mode = process.env.FAULT;
+    fs.writeFileSync = (path, ...args) => {
+      if (mode === 'fail' && String(path).includes('/.blueprint-ready-')) throw new Error('ready write failed');
+      return write(path, ...args);
+    };
     fs.renameSync = (from, to) => {
-      if (process.env.FAULT === 'before' && from.endsWith('/preview')) process.exit(74);
-      if (process.env.FAULT === 'persistent' && to.endsWith('.status.json') &&
-          ['ready', 'stale'].includes(JSON.parse(fs.readFileSync(from)).status)) throw new Error('status failed');
-      if (to.endsWith('.status.json') && JSON.parse(fs.readFileSync(from)).status === 'ready') {
-        if (process.env.FAULT === 'interrupt') process.exit(75);
-        throw new Error('ready write failed');
+      if (mode === 'before' && from.endsWith('/preview')) process.exit(74);
+      if (mode === 'link' && from.endsWith('/ready-link')) throw new Error('link failed');
+      if (mode === 'persistent' && (from.endsWith('/preview') ||
+          (from.endsWith('/status.json') && JSON.parse(fs.readFileSync(from)).status === 'stale'))) {
+        throw new Error('status failed');
       }
       return rename(from, to);
     };
@@ -381,28 +385,34 @@ test('restores the last confirmed preview through failed and interrupted publica
   assert.match(fault('fail').stderr, /ready write failed/);
   assert.equal(existsSync(output), false);
   assert.equal(status().status, 'failed');
+  assert.equal(fault('before').status, 74);
+  assert.equal(existsSync(output), false);
+  assert.equal(existsSync(output + '.status.json'), false);
+  rmSync(output + '.lock', { recursive: true });
   const first = run('--draft');
   assert.equal(first.status, 0, first.stderr);
   const previous = readlinkSync(output);
-  assert.match(fault('fail').stderr, /ready write failed/);
-  assert.equal(readlinkSync(output), previous);
-  assert.equal(status().status, 'stale');
+  for (const [mode, message] of [['fail', /ready write failed/], ['link', /link failed/]]) {
+    assert.match(fault(mode).stderr, message);
+    assert.equal(readlinkSync(output), previous);
+    assert.equal(status().status, 'stale');
+  }
   assert.match(fault('persistent').stderr, /status failed.*Recovery failed.*status failed/);
   assert.equal(readlinkSync(output), previous);
-  for (const [mode, code] of [['before', 74], ['interrupt', 75]]) {
-    assert.equal(fault(mode).status, code);
-    const journal = status();
-    assert.equal(journal.status, 'publishing');
-    assert.equal(journal.previous, previous);
-    assert.equal(readlinkSync(output), mode === 'before' ? previous : journal.generation);
-    rmSync(output + '.lock', { recursive: true });
-    write('manifest.json', '{}');
-    assert.match(run('--draft').stderr, /Manifest requires/);
-    assert.equal(readlinkSync(output), previous);
-    write('manifest.json', JSON.stringify(config));
-  }
+  assert.equal(fault('before').status, 74);
+  assert.equal(readlinkSync(output), previous);
+  assert.equal(existsSync(output + '.status.json'), false);
+  rmSync(output + '.lock', { recursive: true });
+  write('manifest.json', '{}');
+  assert.match(run('--draft').stderr, /Manifest requires/);
+  assert.equal(readlinkSync(output), previous);
+  write('manifest.json', JSON.stringify(config));
   assert.equal(run('--draft').status, 0);
   assert.equal(status().generation, readlinkSync(output));
+  unlinkSync(output + '.status.json');
+  symlinkSync('manifest.json', output + '.status.json');
+  assert.match(run('--draft').stderr, /Status path must be new or Blueprint-managed/);
+  assert.equal(readlinkSync(output + '.status.json'), 'manifest.json');
 });
 
 test('explicitly selected Unicode documents, workflow sources and Main headings build together', t => {
@@ -509,6 +519,80 @@ test('cleanup warnings preserve the publication result and attempt lock removal'
   assert.match(locked.stderr, /handbook\.lock.*cleanup denied/);
   assert.equal(status().generation, readlinkSync(output));
   assert.equal(existsSync(output + '.lock'), true);
+  const blocked = run('--draft');
+  assert.notEqual(blocked.status, 0);
+  assert.match(blocked.stderr, /handbook\.lock.*no build is running.*remove.*retry/i);
+  assert.equal(existsSync(output + '.lock'), true);
   rmSync(output + '.lock', { recursive: true });
   assert.equal(run('--draft').status, 0);
+});
+
+test('the preview switch exposes content and its ready record together', t => {
+  const { root, project, output, write, config } = sampleProject(t);
+  const hook = join(root, 'exit-at-switch.mjs');
+  writeFileSync(hook, `
+    import fs from 'node:fs';
+    import { syncBuiltinESMExports } from 'node:module';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      rename(from, to);
+      if (from.endsWith('/preview')) process.exit(75);
+    };
+    syncBuiltinESMExports();
+  `);
+  for (const title of ['Original', 'Replacement']) {
+    write('manifest.json', JSON.stringify({ ...config, title }));
+    const attempt = spawnSync(process.execPath, ['--import', hook, builder, project, 'manifest.json', output, '--draft']);
+    assert.equal(attempt.status, 75);
+    const ready = JSON.parse(readFileSync(output + '.status.json'));
+    assert.equal(ready.status, 'ready');
+    assert.equal(ready.generation, readlinkSync(output));
+    assert.match(readFileSync(join(output, 'index.html'), 'utf8'), new RegExp(title));
+    rmSync(output + '.lock', { recursive: true });
+  }
+});
+
+test('recovers the previous journal format before and after a legacy switch', t => {
+  const { output, write, config, run } = sampleProject(t);
+  write('manifest.json', JSON.stringify(config));
+  assert.equal(run('--draft').status, 0);
+  const previous = readlinkSync(output);
+  const record = JSON.parse(readFileSync(output + '.status.json'));
+  assert.equal(run('--draft').status, 0);
+  const generation = readlinkSync(output);
+  unlinkSync(output + '.status.json');
+  write('manifest.json', '{}');
+  for (const active of [generation, previous]) {
+    assert.equal(readlinkSync(output), active);
+    writeFileSync(output + '.status.json', JSON.stringify({ format: record.format, status: 'publishing', generation, previous }));
+    assert.match(run('--draft').stderr, /Manifest requires/);
+    assert.equal(readlinkSync(output), previous);
+  }
+  writeFileSync(output + '.status.json', JSON.stringify({
+    format: record.format, status: 'publishing', generation: previous, previous: null,
+  }));
+  assert.match(run('--draft').stderr, /Manifest requires/);
+  assert.equal(existsSync(output), false);
+});
+
+test('lock collisions preserve unrelated files, symlinks and directories', t => {
+  const { root, output, run } = sampleProject(t);
+  const lock = output + '.lock';
+  const file = join(root, 'unrelated');
+  writeFileSync(file, 'keep');
+  for (const create of [() => writeFileSync(lock, 'keep'), () => symlinkSync(file, lock)]) {
+    create();
+    const result = run('--draft');
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /handbook\.lock.*fresh output/);
+    assert.doesNotMatch(result.stderr, /remove/i);
+    assert.equal(readFileSync(lock, 'utf8'), 'keep');
+    unlinkSync(lock);
+  }
+  mkdirSync(lock);
+  writeFileSync(join(lock, 'notes'), 'keep');
+  const blocked = run('--draft');
+  assert.notEqual(blocked.status, 0);
+  assert.match(blocked.stderr, /confirm.*Blueprint.*no build is running.*fresh output/i);
+  assert.equal(readFileSync(join(lock, 'notes'), 'utf8'), 'keep');
 });
