@@ -10,7 +10,7 @@ test('each entrypoint carries the same classified engineering principles', () =>
     const section = read(name, 'SKILL.md').match(/^## Engineering principles\n[\s\S]*?(?=^## )/m)?.[0];
     assert.ok(section, name);
     const rows = [...section.matchAll(/^(\d+)\. \*\*(Rule|Guideline)\.\*\* .+/gm)];
-    assert.deepEqual(rows.map(row => Number(row[1])), Array.from({length: 16}, (_, i) => i + 1));
+    assert.deepEqual(rows.map(row => Number(row[1])), Array.from({length: 17}, (_, i) => i + 1));
     assert.deepEqual(rows.filter(row => row[2] === 'Rule').map(row => Number(row[1])), [2, 4, 5, 10, 11, 12]);
     return section;
   });

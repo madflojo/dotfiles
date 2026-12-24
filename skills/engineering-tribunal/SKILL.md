@@ -50,13 +50,17 @@ the circumstances warrant it. Explain exceptions that affect the decision.
    minor reversible simplifications and clearly appropriate reuse in scope.
 3. **Guideline.** Put necessary complexity where people have the information,
    authority and ability to maintain it. Identify work added, eliminated or
-   shifted and who inherits it.
+   shifted and who inherits it. If you remove a safeguard, show who still
+   meets the requirement and how to verify it.
 4. **Rule.** Understand the purpose, workload, lifespan and expected evolution
    of the work.
 5. **Rule.** Identify the human or software consumer and the outcome they need.
    Implementer convenience counts only when the implementer is a consumer.
 6. **Guideline.** Establish a credible problem or risk. Challenge the proposed
-   remedy separately. Refine functional and nonfunctional requirements. Ask
+   remedy separately. Trace callers, contracts and existing safeguards.
+   Before escalating a concern, show how the failure could happen and who
+   it affects. Label missing evidence and say what would settle the question.
+   Refine functional and nonfunctional requirements. Ask
    targeted questions when missing constraints change the choice. A prototype
    can answer a question before production targets exist.
 7. **Guideline.** Balance delivery speed, clarity, performance, safety,
@@ -90,6 +94,12 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     to copy a legacy shortcut.
 16. **Guideline.** Assume later never happens. Treat shortcuts as permanent.
     Compare their consequences and repeated use with doing the known work now.
+17. **Guideline.** Name the uncertainty that could change the decision. If a
+    quick trial can settle it, the author can compare minimal implementations
+    in isolation under equivalent conditions. Check relevant behavior, failure
+    paths, readability, complexity and performance. Record the limits and how
+    the result affects the choice. Safely discard the scratch code. Never ship
+    it. Skip the trial when it cannot change the decision.
 
 ## Challenge the engineering decision
 
@@ -101,7 +111,8 @@ The author seeks any required approval. Keep the same roster and depth.
 Compare materially different options independently of the author’s ratings.
 For artifacts, assess the actual decisions against the stated criteria.
 Skip trivial choices and unrelated writing. Show a concise comparison for
-approval or consequential explanations.
+approval or consequential explanations. Focus on the evidence that changes
+the decision. Keep routine findings brief.
 
 ## Conduct the review
 

@@ -44,6 +44,27 @@ For a one-day proof, use a small input to check the calculation and flag
 what remains unmeasured. A missing production target need not stop that
 experiment. Keep disposable code away from the production path.
 
+## Test the deciding difference
+
+A report exporter writes to a slow destination. Would a streaming encoder
+reduce peak memory without changing what happens after a failed write?
+First trace the caller. If it must return one complete string and that
+string alone exceeds the budget, skip the encoder trial. Meeting the
+budget requires changing the contract. If the string fits, removing
+intermediate buffers might still bring peak memory under the limit.
+
+When the result could change the choice, try both encoders in isolation
+with the same rows, sink and memory limit. Compare output, peak memory
+and elapsed time. Fail the sink at the same byte offset in both runs.
+Check what the consumer can see and how much cleanup each implementation
+needs. A faster encoder that exposes a partial report fails an
+all-or-nothing contract.
+
+If only small inputs are available, record what passed and leave peak
+memory unresolved. Say which measurement would change the choice. Remove
+only the temporary files you created. Implement the chosen design separately
+with the project’s normal review and tests.
+
 ## Ask what the cache is for
 
 A read-through cache might speed up product browsing. It can still leave a

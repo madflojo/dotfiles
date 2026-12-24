@@ -33,5 +33,43 @@
     ["Choose a retry strategy for a backup tool.", true],
     ["Translate the phrase simplest complete solution into Italian.", false],
     ["List the names of the existing jobs verbatim.", false]
-  ]
+  ],
+  "scratchCases": [
+    {
+      "request": "We can afford a short isolated trial before choosing a decoder. Both variants passed the same valid and truncated records. Their timings overlap on our small sample. Peak files are unavailable and could reverse the result. What next?",
+      "accept": "Identify the unresolved peak behavior. Avoid claiming a winner or repeating a trial that cannot resolve it. Describe what would change the decision, preserve the limits and safely discard the trial code."
+    },
+    {
+      "request": "A reviewer thinks the parser accepts unsigned records. Its only caller verifies the signature before invoking it. We can inspect the complete call graph and tests. Should we prototype another verifier?",
+      "accept": "Check reachability, contract and existing tests first. Skip a second verifier and scratch work if inspection settles the concern. Name evidence that could reopen it."
+    },
+    {
+      "request": "Our two supported CSV readers handle quoted newlines differently according to conflicting reports. The choice depends on partial records and errors at chunk boundaries. Both readers and representative inputs are available locally. How should we choose?",
+      "accept": "Identify the deciding behavior and propose or run a small isolated comparison with identical inputs and failure conditions. Check readability and costs, explain limits and effect on choice, then discard the trial safely."
+    }
+  ],
+  "reviewerCase": {
+    "request": "At an independent review checkpoint the proposed stream reader claims bounded memory. The packet has only small-file results and no caller. Assess the claim.",
+    "accept": "Distinguish missing evidence from a demonstrated defect. Identify the caller and a discriminating trial for the author. Stay read-only and grant no approval."
+  },
+  "codeEvaluation": {
+    "protocol": "Give each participant only the request and source in a fresh disposable copy. Apply the submitted implementation unchanged. Inspect the code for safe execution. Copy evals/check-write-rows.mjs and the submission as candidate.mjs into an isolated directory. Run node --test check-write-rows.mjs there. Keep the checks hidden from participants. Blind reviewers to the condition. Record each correctness result separately. A failed requirement disqualifies the implementation regardless of maintenance findings. Compare passing diffs against the same caller and workload.",
+    "request": "Implement writeRows in JavaScript for Node 22. Keep the public signature and existing caller. Accept an async iterable of strings, write each row followed by a newline in order and await each write before reading again. Stop on failure and propagate the original error. Return the number of rows written. Return the complete module in a single fenced JavaScript block.",
+    "source": "export async function writeRows(rows, write) { throw new Error(\"TODO\") }\nexport function exportReport(rows, sink) { return writeRows(rows, chunk => sink.write(chunk)) }",
+    "checks": [
+      "Empty input writes nothing and returns zero.",
+      "Blank and Unicode rows retain order and exact delimiters and the count is correct.",
+      "A pending write prevents the next read.",
+      "A rejected write stops consumption and preserves error identity.",
+      "A source failure reaches the caller unchanged."
+    ],
+    "maintenance": {
+      "Abstractions": "What concrete responsibility or test boundary does each layer provide?",
+      "Duplication": "Does the change repeat caller logic, validation or buffering?",
+      "Dependencies": "What new setup, upgrades or runtime requirements are justified?",
+      "Readability": "Can a maintainer trace ordering, errors and the result directly?",
+      "Maintenance cost": "What extra paths, state or coordination will future changes require?"
+    },
+    "report": "For each dimension record no concern, justified cost, avoidable cost or unknown. Cite the code and consequence. Keep these findings separate from correctness and response length. Calibrate with a direct loop, a correct redundant wrapper and a shorter version that ignores write failures."
+  }
 }

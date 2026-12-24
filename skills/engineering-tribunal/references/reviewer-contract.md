@@ -43,6 +43,16 @@ Identify who inherits the work and any context missing from the packet.
 For example, a new service might meet a scaling target while shifting
 recovery to a team without access to its data.
 
+Check the caller before reporting a missing guard. If the packet omits it,
+name the gap. Explain which reachable path would make the concern material.
+If a check moves to manual review, identify who performs it and what they
+inspect. For example, ask reviewers to follow imports through helpers to
+the final dependency when a boundary applies transitively.
+
+If an experiment could change the recommendation, tell the author which
+comparison would settle it. Stay read-only. Check that any reported trial
+uses equivalent inputs and that its conclusions fit the evidence.
+
 Check whether approval covers significant complexity before implementation.
 A proposal can be ready for a user decision while implementation still needs
 permission. Report material gaps with evidence. A justified departure from
