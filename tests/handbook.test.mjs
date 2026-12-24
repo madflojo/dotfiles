@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from "node:crypto";
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -320,7 +320,7 @@ test('diagram failures restore readable source after the renderer clears it', as
 
 test('selected paths support repository conventions without traversal or Git metadata', async () => {
   const { filePath } = await import('../skills/project-blueprint/scripts/inputs.mjs');
-  for (const path of ['.github/workflows/validate.yml', 'docs/架構.md', 'docs/Cafe\u0301.md']) {
+  for (const path of ['.editorconfig', '.github/workflows/validate.yml', 'docs/架構.md', 'docs/Cafe\u0301.md']) {
     assert.equal(filePath(path), path);
   }
   for (const path of ['../file', '/abs', 'x//y', 'a/./b', '.Git/config', 'x/.git/HEAD', 'a\\b', 'x\n', '*.md']) {
@@ -410,9 +410,12 @@ test('explicitly selected Unicode documents, workflow sources and Main headings 
   mkdirSync(join(project, '.github/workflows'), { recursive: true });
   const file = '.github/workflows/validate.yml';
   write(file, 'name: <validate>');
+  write('.editorconfig', 'root = true');
+  write('.env', 'private fixture');
+  symlinkSync('.env', join(project, '.alias'));
   write('架構.md', '# Main\n\n[Check](.github/workflows/validate.yml#L1)\n');
   config.documents.push('架構.md');
-  config.sourceFiles = [file];
+  config.sourceFiles = [file, '.editorconfig'];
   write('manifest.json', JSON.stringify(config));
   commit();
   for (const args of [[], ['--draft']]) {
@@ -421,8 +424,18 @@ test('explicitly selected Unicode documents, workflow sources and Main headings 
     const html = readFileSync(join(output, 'docs/架構/index.html'), 'utf8');
     assert.match(html, /<h1 id="main">Main/);
     assert.equal(html.match(/id="main"/g).length, 1);
+    assert.equal(existsSync(join(output, 'sources/.env')), false);
+    assert.match(readFileSync(join(output, 'sources/.editorconfig/index.html'), 'utf8'), /root = true/);
     assert.match(readFileSync(join(output, 'sources', file, 'index.html'), 'utf8'), /&lt;validate&gt;/);
   }
+  config.sourceFiles.push('.alias');
+  write('manifest.json', JSON.stringify(config));
+  commit();
+  for (const args of [[], ['--draft']]) assert.match(run(...args).stderr, /Expected a regular file/);
+  config.documents = ['...md'];
+  write('...md', '# Invalid route');
+  write('manifest.json', JSON.stringify(config));
+  assert.match(run('--draft').stderr, /Invalid project path: docs\/\.\.\/index/);
 });
 
 test('committed evidence must match its reviewed digest even when the anchor survives', t => {
@@ -451,4 +464,51 @@ test('committed evidence must match its reviewed digest even when the anchor sur
   write('results.md', '# Result\n\nFailed.\n');
   commit();
   assert.match(run().stderr, /Stale or missing decorator source review: results.md/);
+});
+
+test('cleanup warnings preserve the publication result and attempt lock removal', t => {
+  const { root, project, output, write, config, run } = sampleProject(t);
+  write('manifest.json', JSON.stringify(config));
+  const hook = join(root, 'cleanup.mjs');
+  writeFileSync(hook, `
+    import fs from 'node:fs';
+    import { basename } from 'node:path';
+    import { syncBuiltinESMExports } from 'node:module';
+    const remove = fs.rmSync;
+    fs.rmSync = (path, options) => {
+      const name = basename(path);
+      if (name.startsWith('blueprint-input-') || (process.env.KEEP_LOCK && name === 'handbook.lock')) {
+        throw new Error('cleanup denied');
+      }
+      return remove(path, options);
+    };
+    syncBuiltinESMExports();
+  `);
+  const fault = (keepLock = '') => spawnSync(process.execPath,
+    ['--import', hook, builder, project, 'manifest.json', output, '--draft'],
+    { encoding: 'utf8', env: { ...process.env, TMPDIR: root, KEEP_LOCK: keepLock } });
+  const ready = fault();
+  assert.equal(ready.status, 0, ready.stderr);
+  assert.match(ready.stderr, /blueprint-input-.*cleanup denied/);
+  assert.equal(existsSync(output + '.lock'), false);
+  const status = () => JSON.parse(readFileSync(output + '.status.json'));
+  assert.equal(status().status, 'ready');
+  assert.equal(status().generation, readlinkSync(output));
+
+  write('manifest.json', '{}');
+  const invalid = fault();
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr, /cleanup denied/);
+  assert.match(invalid.stderr, /Manifest requires/);
+  assert.equal(status().status, 'stale');
+  assert.equal(existsSync(output + '.lock'), false);
+
+  write('manifest.json', JSON.stringify(config));
+  const locked = fault('yes');
+  assert.equal(locked.status, 0, locked.stderr);
+  assert.match(locked.stderr, /handbook\.lock.*cleanup denied/);
+  assert.equal(status().generation, readlinkSync(output));
+  assert.equal(existsSync(output + '.lock'), true);
+  rmSync(output + '.lock', { recursive: true });
+  assert.equal(run('--draft').status, 0);
 });

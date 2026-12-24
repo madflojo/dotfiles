@@ -41,8 +41,11 @@ source paths and rendered anchors. HTTP(S) and email links remain hyperlinks.
 Use checkout-relative paths with forward slashes. Names may include Unicode
 letters, digits, combining marks, underscores, hyphens, spaces and periods.
 Start each component with a letter, digit, underscore, hyphen or period.
-Hidden directories such as `.github` are allowed. Hidden filenames, Git
-metadata and traversal components are excluded. Select only shareable files.
+Hidden paths such as `.github/workflows/check.yml` and `.editorconfig` are
+allowed. Git metadata and traversal components are excluded. Review the
+manifest before building. Drafts can include explicitly selected ignored files.
+Keep credentials and private inputs out of the manifest. Inspect the generated
+site before sharing it.
 This renderer supports CALM 1.3 local
 detailed architecture links between selected snapshots. External model
 resolvers, required patterns, and external control references are outside the v1
@@ -61,7 +64,12 @@ precedes publication. A `publishing` record names the candidate (`generation`)
 and last preview (`previous`, null on first publication). Neither record
 confirms success.
 
-1. Confirm the builder exited before removing its `<output>.lock` directory.
+Cleanup warnings identify remaining paths and preserve the build result.
+If a temporary directory remains, it may contain copies of source files.
+
+1. Check the invoking terminal or job log to confirm the builder exited and
+   no new build started before removing a leftover `<output>.lock` directory
+   or cleaning up the reported temporary paths.
 2. If the link matches either recorded generation, retry the same build. A
    retry rolls back an unconfirmed switch before building again. A null
    previous generation means the original output was absent. When the previous

@@ -332,9 +332,15 @@ async function main() {
     }
     throw error;
   } finally {
-    if (working) rmSync(working, { recursive: true, force: true });
-    if (site && !exposed) rmSync(site, { recursive: true, force: true });
-    rmSync(lock, { recursive: true, force: true });
+    // Cleanup must neither change the publication result nor skip the lock.
+    for (const path of [working, exposed ? undefined : site, lock]) {
+      if (!path) continue;
+      try {
+        rmSync(path, { recursive: true, force: true });
+      } catch (error) {
+        console.error(`Warning: could not remove ${path}: ${error.message}`);
+      }
+    }
   }
 }
 

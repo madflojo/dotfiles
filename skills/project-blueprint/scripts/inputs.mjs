@@ -13,8 +13,7 @@ export function filePath(path) {
   const parts = typeof path === 'string' && path.split('/');
   requireThat(parts && parts.every(part =>
     /^[\p{L}\p{N}_.-][\p{L}\p{M}\p{N}_. -]*$/u.test(part) &&
-    part !== '.' && part !== '..' && part.toLowerCase() !== '.git') &&
-    !parts.at(-1).startsWith('.'), `Invalid project path: ${path}`);
+    part !== '.' && part !== '..' && part.toLowerCase() !== '.git'), `Invalid project path: ${path}`);
   return path;
 }
 
