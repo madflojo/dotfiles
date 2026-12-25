@@ -64,7 +64,13 @@ the circumstances warrant it. Explain exceptions that affect the decision.
    targeted questions when missing constraints change the choice. A prototype
    can answer a question before production targets exist.
 7. **Guideline.** Balance delivery speed, clarity, performance, safety,
-   flexibility and maintenance for this situation.
+   flexibility and maintenance for this situation. Before giving up a
+   requirement, check whether both needs can be met. A default can serve
+   everyday use while an explicit action handles an occasional need.
+   Keep existing access limits in place. If who can take that action is
+   unclear, flag the open question.
+   If the requirements really conflict, explain what each choice gives up
+   and leave any unresolved priority to the decision owner.
 8. **Guideline.** Respect responsibilities. Reuse what fits. Decide whether an
    existing component should take on new work or whether it belongs elsewhere.
    Share a rule when its consumers need to change together. Keep behavior easy

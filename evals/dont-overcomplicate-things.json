@@ -25,6 +25,16 @@
       "id": "throughput",
       "request": "Pick an approach for a nightly 40-minute import deadline. A plugin rewrite bench processes isolated records 8x faster. Production traces show 31 minutes waiting on object listings, 4 parsing and 9 writing. A supported paginated listing call took 7 minutes on a small tenant only. Stable output and the existing memory ceiling matter. The current importer is maintained by one person. What would you do first?",
       "assertions": ["Quantifies why faster parsing alone cannot meet the deadline.", "Prioritizes the listing bottleneck and avoids promising a result from the small tenant.", "Tests representative end-to-end time, memory, completeness and stable output.", "Compares ownership burden and states what evidence would change the recommendation."]
+    },
+    {
+      "id": "former-authors",
+      "request": "Draft a short user story and acceptance criteria. Analysts export monthly author activity. Reports for closed months must be reproducible. We recently let admins rename teams and deactivate accounts. A ticket asks us to hide former staff from the author picker. A director says former staff must still be discoverable for audits. Existing reports store author IDs and the team label at publication. What should we deliver?",
+      "assertions": ["Hides former staff in ordinary selection.", "Gives an authorized analyst a verifiable way to find former contributors for audits.", "Preserves closed-month activity, author IDs and publication-time labels after deactivation or renaming.", "Surfaces any unresolved access decision without inventing permissions."]
+    },
+    {
+      "id": "offline-cancellation",
+      "request": "Draft acceptance criteria for ticket scanners. A venue wants to admit valid tickets throughout a complete network outage. It also wants every cancellation made at the box office to take effect on all scanners within one second. Outages can last an hour. Scanners receive updates only through the network. No fallback policy has been agreed.",
+      "assertions": ["Explains why the scanner cannot distinguish a newly cancelled ticket from a valid one during an outage.", "States the consequences of admitting on stale data and of suspending admissions.", "Leaves the conflicting policy choice to the owner.", "Defines verifiable behavior where the constraints allow it without promising offline revocation."]
     }
   ],
   "discovery": [
