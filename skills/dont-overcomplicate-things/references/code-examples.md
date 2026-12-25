@@ -33,7 +33,7 @@ func checkLabel(label string) error {
 }
 ```
 
-**Do** return the message directly.
+**Do** use `errors.New` for a display-only message.
 
 ```go
 func checkLabel(label string) error {
@@ -48,9 +48,12 @@ func checkLabel(label string) error {
 needs to distinguish failures. Go's JSON package uses a plain error for a
 nil raw message receiver and a typed syntax error with a byte offset.
 
-- **Identity.** Define a sentinel once, such as
-  `var ErrIDInUse = errors.New("ID already used")`. Callers can use
-  `errors.Is(err, ErrIDInUse)` even when the error is wrapped with `%w`.
+- **Identity.** If a caller needs to recognize an empty label, declare a
+  sentinel once at package scope with
+  `var ErrEmptyLabel = errors.New("label is empty")`. Return `ErrEmptyLabel`
+  from the empty branch. Callers can use `errors.Is(err, ErrEmptyLabel)`
+  through `%w` wrapping. Calling `errors.New` each time creates distinct
+  values even when the messages match.
 - **Data.** An editor can use `errors.As(err, &syntaxErr)` with
   `var syntaxErr *json.SyntaxError` to find the offset without parsing text.
 
@@ -65,7 +68,8 @@ counts as success and what it can safely do next. That may be the caller
 or the component performing the work.
 
 A remote write may have succeeded before the response timed out. The caller
-owns the request ID, reconciliation policy and deadline.
+owns the request ID, reconciliation policy and deadline. The shared client
+wrapper already counts timeouts.
 
 **Don’t** quietly repeat a write with an unknown outcome.
 
@@ -74,20 +78,28 @@ def submit(client, job):
     try:
         return client.submit(job)
     except TimeoutError:
+        metrics.count_timeout()
         return client.submit(job)
 ```
 
-**Do** propagate the timeout. The caller can then check the job by ID.
+**Do** count the timeout and propagate it. Let the caller check the job by ID.
 
 ```python
 def submit(client, job):
-    return client.submit(job)
+    try:
+        return client.submit(job)
+    except TimeoutError:
+        metrics.count_timeout()
+        raise
 ```
 
-**Why.** A second submission could create a duplicate. If the wrapper has
-no other responsibility, call the client directly. Retry locally when the
-operation is safe to repeat, the failure could clear and the retry fits the
-caller’s budget. Check for retries in other layers.
+**Why.** Recording a timeout is routine. Repeating the write could create a
+duplicate. A timeout alone cannot tell you whether the server committed
+the write. If no shared handling is needed, call the client directly.
+
+Retry locally only when the operation is safe to repeat, the failure could
+clear and the retry fits the caller’s deadline. Check for retries in other
+layers first.
 
 A scheduler can generate another ID after a confirmed collision before
 insertion. With a caller-supplied ID, return the conflict. Silently choosing
