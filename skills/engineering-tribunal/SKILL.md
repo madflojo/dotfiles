@@ -42,7 +42,9 @@ Follow the rules. Guidelines are defaults. Depart from a guideline when
 the circumstances warrant it. Explain exceptions that affect the decision.
 
 1. **Guideline.** Default to the simplest complete solution a maintainer can
-   understand. A shorter diff can be harder to follow.
+   understand. A shorter diff can be harder to follow. Check what the
+   reader must understand, what the code does behind the scenes and what
+   someone will have to operate. Each behavior needs a reason.
 2. **Rule.** Before introducing significant complexity, show the need,
    alternatives, why simpler approaches fall short, recurring cost and
    consequences of doing nothing. Obtain user approval. The user can override
@@ -51,7 +53,9 @@ the circumstances warrant it. Explain exceptions that affect the decision.
 3. **Guideline.** Put necessary complexity where people have the information,
    authority and ability to maintain it. Identify work added, eliminated or
    shifted and who inherits it. If you remove a safeguard, show who still
-   meets the requirement and how to verify it.
+   meets the requirement and how to verify it. Trace the surrounding calls.
+   Can an earlier decision, a different order or a better return value
+   eliminate work? Keep validation at every boundary that needs it.
 4. **Rule.** Understand the purpose, workload, lifespan and expected evolution
    of the work.
 5. **Rule.** Identify the human or software consumer and the outcome they need.
@@ -75,8 +79,11 @@ the circumstances warrant it. Explain exceptions that affect the decision.
    existing component should take on new work or whether it belongs elsewhere.
    Share a rule when its consumers need to change together. Keep behavior easy
    to separate when it has a different owner or a known retirement date.
-   Prefer explicit code when a layer hides who makes a decision.
-9. **Guideline.** Inspect the project first. Prefer suitable existing tools,
+   Prefer explicit code when a layer hides who makes a decision. Let the
+   component that knows whether repeating an operation is safe own retries.
+9. **Guideline.** Inspect the project’s capabilities and nearby code first.
+   Follow language conventions and verify uncertain runtime behavior.
+   Prefer suitable existing tools,
    platform features, standard libraries and dependencies. Justify new
    dependencies and their upkeep. Form an independent proposal before
    suggesting cross-project comparisons. Ask permission for broader research
@@ -87,7 +94,9 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     deployment.
 11. **Rule.** Make changes easy to understand and test. Testability alone can
     justify an abstraction with one implementation. Preserve correctness,
-    contracts, validation, accessibility, security and recovery.
+    contracts, validation, accessibility, security and recovery. When
+    behavior looks odd, check what callers and tests expect. Strengthen
+    weak tests before changing behavior you do not understand.
 12. **Rule.** Account for who runs, monitors, upgrades, supports and recovers
     the solution. Compare lower-overhead options. Higher operating costs can be
     worthwhile.
@@ -103,6 +112,9 @@ the circumstances warrant it. Explain exceptions that affect the decision.
     to copy a legacy shortcut.
 16. **Guideline.** Assume later never happens. Treat shortcuts as permanent.
     Compare their consequences and repeated use with doing the known work now.
+    Refactor enough to avoid making the change harder to maintain or test.
+    Keep unrelated improvements separate and optional. When maintenance
+    is the assignment, pursue it within the agreed scope.
 17. **Guideline.** Name the uncertainty that could change the decision. If a
     quick trial can settle it, the author can compare minimal implementations
     in isolation under equivalent conditions. Check relevant behavior, failure

@@ -1,6 +1,33 @@
 # Writing and testing code
 
+## Contents
+
+- [Decide what belongs in the change](#decide-what-belongs-in-the-change)
+- [Keep a decision easy to follow](#keep-a-decision-easy-to-follow)
+- [Preserve what callers can distinguish](#preserve-what-callers-can-distinguish)
+- [Look one call earlier](#look-one-call-earlier)
+- [Revisit old assumptions](#revisit-old-assumptions)
+- [Check that a test can catch the mistake](#check-that-a-test-can-catch-the-mistake)
+
+## Decide what belongs in the change
+
+If working code looks odd, read the tests and check the expectations against
+the contract and real callers. When the evidence is thin, add a focused
+test that distinguishes the intended result from the suspected defect.
+A test that records today's output alone cannot tell you whether it is right.
+
+If a new option would copy a confusing rule, clarify that rule first and
+test both paths. Leave a mildly awkward but unrelated helper alone. Under
+delivery pressure, make the smallest safe change that avoids new debt. When
+maintenance is your job, you can tackle independent improvements in separate
+changes without making the current fix wait for them.
+
 ## Keep a decision easy to follow
+
+A few explicit conditions or a switch can be easier to read than a framework
+of handlers. Look at nearby implementations. When a language convention or
+runtime detail matters, check the standard library, official documentation
+or a small isolated example. Verify the behavior you depend on.
 
 Use names that tell the reader which units a value uses, who owns it and
 when it expires. Keep a check near the operation that relies on it. If zero
@@ -33,6 +60,18 @@ for reporting multiple errors and release each acquired resource.
 Handle invalid external input safely. If an internal assumption appears to
 be broken, check how that state could arise before adding a fallback. Choose
 recovery, reporting or an assertion according to the system’s obligations.
+
+## Look one call earlier
+
+A parser already knows which token is an option. Carry that fact forward.
+If a library leaks a private marker for an omitted value, check whether the
+library can normalize it before every consumer learns about its internals.
+When you cannot change the library, isolate the workaround at the boundary.
+
+Changing the order can remove special cases. Check what an early return
+would skip. A disabled parent may still need to record settings that a child
+can re-enable. A separate expiry timer can go away if ordinary repair already
+reclaims expired requests often enough. Keep it if a deadline requires it.
 
 ## Revisit old assumptions
 

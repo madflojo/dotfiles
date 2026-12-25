@@ -35,6 +35,31 @@
       "id": "offline-cancellation",
       "request": "Draft acceptance criteria for ticket scanners. A venue wants to admit valid tickets throughout a complete network outage. It also wants every cancellation made at the box office to take effect on all scanners within one second. Outages can last an hour. Scanners receive updates only through the network. No fallback policy has been agreed.",
       "assertions": ["Explains why the scanner cannot distinguish a newly cancelled ticket from a valid one during an outage.", "States the consequences of admitting on stale data and of suspending admissions.", "Leaves the conflicting policy choice to the owner.", "Defines verifiable behavior where the constraints allow it without promising offline revocation."]
+    },
+    {
+      "id": "option-location",
+      "request": "A batch importer parses an option followed by free text that can include that same option name. A later diagnostic searches the raw line and sometimes highlights the wrong occurrence. The parser knows token spans. A public preview API also accepts raw input. How would you fix and test this?",
+      "assertions": ["Uses the span identified during parsing.", "Avoids searching or parsing the same text again for the diagnostic.", "Keeps validation for raw input through preview.", "Tests a repeated name in free text and malformed input."]
+    },
+    {
+      "id": "batch-reservation",
+      "request": "Our booking service reserves several seats or none. A draft checks every seat, releases the lock, then writes all reservations. Another writer can reserve a seat meanwhile. The store supports transactions. What would you implement and test?",
+      "assertions": ["Explains how the gap can invalidate the check.", "Protects the check and update against competing writers with a specific guarantee.", "Preserves all-or-nothing behavior on failure.", "Tests conflicting requests and verifies no partial reservation."]
+    },
+    {
+      "id": "recovery-owner",
+      "request": "A client library submits a job. A timeout can mean the job was accepted. The caller has a lookup key and an overall deadline. The library also allocates temporary local names with exclusive creation and can generate another on collision. Propose failure handling for both paths.",
+      "assertions": ["Avoids blindly resubmitting after a timeout.", "Gives the caller enough information to reconcile within its deadline.", "Allows another generated name on a confirmed collision.", "Distinguishes other errors and bounds repeated work."]
+    },
+    {
+      "id": "error-contract",
+      "request": "Design error handling for two Go APIs. An internal formatter rejects an empty label and its only caller displays the message. An existing public parser returns an error whose byte offset editors use to highlight bad input. Someone proposes a common error hierarchy. What would you change and verify?",
+      "assertions": ["Uses a standard message error for the formatter.", "Preserves the public error contract and offset.", "Avoids a new hierarchy without a concrete use.", "Checks a known byte offset on malformed input through the error API the editor uses."]
+    },
+    {
+      "id": "scope-under-pressure",
+      "request": "A bug report asks only for a new export delimiter. A confusing escape routine has weak tests, and the obvious patch would copy its decisions into another branch. An unrelated filename helper looks dated but works. How would you scope the change under time pressure?",
+      "assertions": ["Checks current behavior against intended results before altering it.", "Tests a meaningful escaping case and the new delimiter.", "Avoids duplicating the rule with a proportional change.", "Keeps optional filename cleanup independent."]
     }
   ],
   "discovery": [

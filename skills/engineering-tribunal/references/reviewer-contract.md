@@ -51,9 +51,16 @@ the final dependency when a boundary applies transitively.
 
 For code, follow a relevant caller through the decision and its observable
 result. If a simplification changes a safeguard or combines responsibilities,
-check what can now fail or become harder to change. For a material coverage
-claim, consider a plausible mistake the test should catch. Trace whether
-the setup reaches the decision and the assertion would expose the mistake.
+check what can now fail or become harder to change. Look one call earlier.
+Could the parser supply a fact the caller reconstructs? Can a competing
+write invalidate an earlier check? For a retry, ask what proves the first
+attempt had no effect or makes repetition safe. For a custom error, name
+the caller that uses its identity, data or behavior. Keep unrelated cleanup
+advisory unless it blocks the requested work or falls within the brief.
+
+For a material coverage claim, consider a plausible mistake the test should
+catch. Trace whether the setup reaches the decision and the assertion
+would expose the mistake.
 If it would, accept that coverage for this case. Check existing coverage
 before requesting another test. Tie findings to a concrete consequence.
 Treat missing evidence as uncertainty and stylistic preferences as preferences.

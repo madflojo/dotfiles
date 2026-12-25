@@ -21,9 +21,10 @@ trivial variations. For each option, use the same workload and constraints.
 10. **Operational overhead.** Who will operate, monitor, upgrade, support and
     recover it?
 11. **Testability.** Can we reliably exercise the behavior and its failure
-    paths, and what plausible mistake would the checks catch?
+    paths, preserve existing guarantees and catch a plausible mistake?
 12. **Maintainability.** How easy is it to locate, understand, diagnose,
-    change or remove this behavior without disturbing unrelated work?
+    change or remove this behavior, and where does the change add, remove
+    or shift technical debt?
 13. **Performance.** How much headroom remains at the expected load?
 14. **Resource utilization.** What capacity, memory, storage or bandwidth does
     it consume?
