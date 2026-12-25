@@ -53,6 +53,14 @@ For discussion or review only, leave files unchanged.
   choice, authority, rationale and conditions across product or engineering.
 - [Implementation specification](assets/templates/implementation-spec-template.md)
   for behavior, interfaces, data and verification.
+- [Delivery plan](assets/templates/delivery-plan-template.md) to
+  sequence work by verified prerequisites and identify blockers.
+- [Feature](assets/templates/feature-template.md) to
+  group related stories around a shared outcome.
+- [User story](assets/templates/user-story-template.md) to
+  define one useful action and its acceptance criteria.
+- [Task](assets/templates/task-template.md) to
+  define one change or check and the evidence it needs.
 - [Runbook](assets/templates/runbook-template.md) for an operator task.
 - [Tech stack guide](assets/templates/tech-stack-guide-template.md) for
   supported defaults by use case.

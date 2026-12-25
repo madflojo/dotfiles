@@ -33,8 +33,10 @@ of `.` when the target project differs from this repository. Repeat with
 `work-follow-up`, `session-analyzer`, `technical-writing`, or
 `project-blueprint` as needed.
 
-Project Blueprint includes seven templates for project documentation. Use
-them directly for authoring. To build the optional [local handbook](../skills/project-blueprint/references/handbook.md),
+Project Blueprint includes templates for architecture documents, delivery
+plans, features, user stories and tasks. Use only the ones you need.
+To build the optional
+[local handbook](../skills/project-blueprint/references/handbook.md),
 use Node.js 26.15 or later in the 26.x series. In the installed skill's
 `scripts/` directory, run `npm ci` to install the locked CALM and Eleventy
 dependencies. Keep those dependencies outside the dotfiles source checkout.

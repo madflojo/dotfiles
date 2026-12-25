@@ -6,6 +6,28 @@ item. Group stories under a feature only when it helps readers find related
 outcomes. Keep the plan in the requested medium. Planning alone grants no
 authority to assign work, publish issues, implement, merge or release.
 
+## Contents
+
+- [Choose the smallest useful format](#choose-the-smallest-useful-format)
+- [Find the next decision](#find-the-next-decision)
+- [Write a story someone can verify](#write-a-story-someone-can-verify)
+- [Sequence tasks by evidence](#sequence-tasks-by-evidence)
+- [Replan and close the story](#replan-and-close-the-story)
+
+## Choose the smallest useful format
+
+Use the [plan](../assets/templates/delivery-plan-template.md) to sequence work
+across items. A [feature](../assets/templates/feature-template.md) groups
+related outcomes. A [user story](../assets/templates/user-story-template.md)
+describes one outcome. A [task](../assets/templates/task-template.md) gives
+someone a change or check they can complete. Use only the requested levels.
+
+For a tracker, draft the body with the existing ID and native fields. Omit
+file front matter. For Markdown, follow the [project paths](authoring.md#artifact-selection).
+Use descriptive links to existing records. If a target does not exist, use
+a plain title and mark the reference pending. Never invent a URL or issue
+number. Keep evidence on the item it proves and link it from the parent.
+
 ## Find the next decision
 
 1. Name the goal of this planning pass and its stopping point. Link the
@@ -52,9 +74,11 @@ Keep three questions separate.
 
 ## Sequence tasks by evidence
 
-For each task give the parent story, responsible role, change, verified
-prerequisite and repeatable check. Link the governing sources or inherit them
-from the story. Mark unknown owners. Put dependencies in terms of the result
+Link each task to its parent story or enabling requirement. Name the responsible
+role, change, verified prerequisite and repeatable check. Link the governing
+sources or inherit them from the parent. Mark unknown owners.
+
+Put dependencies in terms of the result
 needed to proceed. A pull request (PR) stack describes review order. Check
 whether the work actually needs its predecessor. Resolve circular dependencies
 before calling tasks ready.

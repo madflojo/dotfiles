@@ -141,6 +141,24 @@
         "Keep this to one item and check an exact identifier in the exported data",
         "Keep format uncertainty separate from excluded uploads. Avoid invented requirements, tickets and publication"
       ]
+    },
+    {
+      "id": "delivery-templates",
+      "request": "In chat, use the bundled templates to draft a short delivery plan, feature, one story and its tasks. FR-5 lets librarians renew an eligible loan once to avoid overdue fees. Under DEC-2 and Loans v3, a reserved item must keep its original due date. Service and client teams can start from the accepted contract. No tracker access, estimates or results.",
+      "assertions": [
+        "Use the four delivery templates and preserve traceability from plan and feature through story criteria to tasks without fictitious URLs",
+        "Check that one renewal extends the due date, a second cannot extend it again and a reserved loan keeps its original date. Distinguish acceptance, shared checks and impact",
+        "Identify parallel service and client responsibilities and the integrated check that depends on both",
+        "Keep the drafts in chat, mark missing information and avoid invented evidence, assignments or approvals"
+      ]
+    },
+    {
+      "id": "task-only",
+      "request": "Draft only the body for existing task T9 under story S3. AC2 requires removing a saved filter to leave other filters untouched. The change already landed. We need proof. No new files.",
+      "assertions": [
+        "Provide just the task body with S3 and AC2, preserving T9 and omitting file metadata or extra artifacts",
+        "Inspect the exact remaining filters and record what evidence is still needed without claiming success or replanning the implementation"
+      ]
     }
   ],
   "routing": {
