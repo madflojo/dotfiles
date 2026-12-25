@@ -63,8 +63,13 @@ Install it separately from the skills.
 
 ## Start a Friday session
 
-Friday coordinates work across sessions. After setting up the shared guidance
-above, start a primary session from the checkout root using either command.
+Friday coordinates sessions and verifies results. Project sessions handle
+research, implementation and project changes. Status checks are read-only.
+Creating, resuming, messaging or archiving sessions requires authorization
+and tools that support the action.
+
+After setting up the shared guidance above, start a primary session from
+the checkout root using either command.
 For Codex desktop, open the `friday` folder and start a new chat.
 
 ```sh
