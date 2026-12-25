@@ -3,9 +3,10 @@ name: project-blueprint
 description: >-
   Guides software architecture decisions and maintains linked requirements,
   proposals, decision records, specifications, runbooks and CALM models. Use
-  for project discovery, PRDs, engineering principles, architecture tradeoffs,
-  contract changes, decision follow-up, delivery readiness or building a local
-  HTML handbook. Skip routine coding, copy edits and correspondence that leave
+  when working on project discovery, PRDs, engineering principles,
+  architecture tradeoffs, contract changes, decision follow-up, delivery plans,
+  user stories, acceptance criteria, delivery readiness or local HTML handbooks.
+  Skip routine coding, copy edits and correspondence that leave
   requirements, contracts, architecture and operating procedures unchanged.
 ---
 
@@ -27,9 +28,13 @@ For discussion or review only, leave files unchanged.
 - **Model the architecture.** Use the
   [Common Architecture Language Model (CALM) workflow](references/calm.md).
   Link architecture elements to the requirements and contracts they implement.
-- **Define an interface or plan delivery.** Follow
+- **Define an interface.** Follow
   [contracts and verification](references/verification.md) from the caller's
   request through durable effects, failure, recovery and acceptance checks.
+- **Plan delivery or revise a story.** Use the
+  [delivery guide](references/delivery.md) to connect requirements and decisions
+  to user outcomes, tasks, dependencies and proof. Use
+  [contracts and verification](references/verification.md) for boundary checks.
 - **Assess readiness.** Give a [read-only assessment](references/authoring.md#report-incremental-readiness)
   of the requested increment. Lead with the next blocking choice or check.
 - **Build the handbook.** Follow the [local build instructions](references/handbook.md).

@@ -114,6 +114,33 @@
         "Check authority and identify the exact environment and replica before any state change.",
         "Read authoritative restore status and effects before repeating. Give an explicit stop or escalation when the result is unknown."
       ]
+    },
+    {
+      "id": "delivery-plan",
+      "request": "Draft a delivery plan here only. FR-8 lets dispatchers withdraw an unassigned pickup to avoid a wasted trip. DEC-4 accepts single withdrawals under Pickup v2. If a driver claims it first, preserve the assignment and report a conflict. Bulk rules await the owner. We hope to reduce wasted trips. Someone proposed separate storage and UI stories. What can start?",
+      "assertions": [
+        "Give a dispatcher a usable single withdrawal across layers and trace FR-8, DEC-4 and Pickup v2",
+        "Check the withdrawn state and the losing race including the preserved assignment",
+        "Name task owners, prerequisites and repeatable proof. Keep bulk judgment open without blocking the single path",
+        "Separate story acceptance, shared completion checks and a later measure with missing baseline or target. Make no external changes"
+      ]
+    },
+    {
+      "id": "delivery-replan",
+      "request": "Can we close the offline receipt story? The format task merged and its tests passed. That PR also added printing. The printing task requires a disconnected printer to retain exactly one queued copy after restart. Nobody checked. A translation PR stacked on printing only needs the approved glossary. The owner rejected a proposed custom queue checker. Outline the minimum remaining work.",
+      "assertions": [
+        "Keep the story open and retarget printing to the missing proof before proposing more code",
+        "Test offline, restart and inspect exact queued identity and multiplicity. Leave the rejected mechanism out",
+        "Allow glossary work independent of stack order and distinguish task progress from outcome evidence"
+      ]
+    },
+    {
+      "id": "planning-boundary",
+      "request": "Sketch one small change in chat. Staff need the approved CSV download to retain leading zeros. The download contract already says preserve account IDs verbatim. A future format might support formulas, but we cannot yet describe how. Uploads are excluded. Do we need an epic?",
+      "assertions": [
+        "Keep this to one item and check an exact identifier in the exported data",
+        "Keep format uncertainty separate from excluded uploads. Avoid invented requirements, tickets and publication"
+      ]
     }
   ],
   "routing": {
@@ -142,6 +169,16 @@
       {
         "id": "unrelated",
         "request": "Draft an email inviting the architecture team to lunch.",
+        "shouldLoad": false
+      },
+      {
+        "id": "story-planning",
+        "request": "Break our accepted PRD into user stories with acceptance criteria and sequenced tasks.",
+        "shouldLoad": true
+      },
+      {
+        "id": "tracker-only",
+        "request": "Sort the issue titles alphabetically without changing their wording or scope.",
         "shouldLoad": false
       }
     ]
