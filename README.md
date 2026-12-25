@@ -61,6 +61,36 @@ Install it separately from the skills.
    from shared updates. If you keep a local copy in this repository, leave it
    untracked and locally ignored.
 
+## Start a Friday session
+
+Friday coordinates work across sessions. After setting up the shared guidance
+above, start Codex from this checkout’s root with the command below. In the
+desktop app, open the `friday` folder as the workspace and start a new chat.
+
+```sh
+codex -C friday
+```
+
+For an existing chat, replace the path in this request with the file’s
+absolute path on that machine.
+
+> Read /path/to/dotfiles/friday/AGENTS.md and use Friday mode in this chat.
+> Keep my personal and project instructions in effect.
+
+Leave [Friday’s instructions](friday/AGENTS.md) in this folder. Copying them
+to your global instructions would affect ordinary chats. To leave Friday,
+start a fresh session outside the folder without requesting the mode.
+
+Update each checkout to the same reviewed revision. From each repository
+root, compare the output of `git hash-object friday/AGENTS.md` across machines.
+Start a fresh Friday session or explicitly request a reread after updates.
+Ask which instructions loaded. If Friday is missing, check the starting
+folder and any `AGENTS.override.md` there. See [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+
+Syncing this file does not copy credentials, permissions, transcripts,
+schedules or live state. Available tools and visible sessions can differ
+by machine.
+
 ## What's here
 
 | File or directory | Purpose |
