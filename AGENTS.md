@@ -64,6 +64,9 @@ normal.
 - Use the `caveman` skill for concise interactions and `learn-this-project` for
   repository discovery. Keep persisted guidance in normal prose; compress
   repetition without weakening obligations, exceptions, or authority.
+- When installed, use `dont-overcomplicate-things` for engineering decisions
+  during discovery, design, implementation, testing and operations. Skip factual
+  questions and mechanical changes. Independent review still applies.
 - Keep authoring-process details out of audience-facing content; follow the
   [audience boundary](AGENTS-workflow.md#documentation).
 - Read relevant repository instructions, tool configuration, and installed

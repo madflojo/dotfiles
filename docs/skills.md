@@ -30,8 +30,8 @@ Run it in the intended target project with an absolute checkout path in place
 of `.` when the target project differs from this repository. Repeat with
 `fun-pull-requests`, `learn-this-project`, `review-this`,
 `engineering-tribunal`, `material-design-m3`, `diagram-quality`,
-`work-follow-up`, `session-analyzer`, `technical-writing`, or
-`project-blueprint` as needed.
+`work-follow-up`, `session-analyzer`, `technical-writing`,
+`dont-overcomplicate-things`, or `project-blueprint` as needed.
 
 Project Blueprint includes templates for architecture documents, delivery
 plans, features, user stories and tasks. Use only the ones you need.
@@ -91,9 +91,10 @@ the manifest, package version file, and component release tag are authoritative.
 
 `engineering-tribunal`, `material-design-m3`, `diagram-quality`,
 `work-follow-up`, `session-analyzer` and `technical-writing` start from an
-unreleased development baseline of `0.1.0`. Project Blueprint uses the Release
-Please marker `0.0.0` until its first release. Its configured initial version
-is `0.2.0` so the first changelog skips the unpublished `0.1.0` tag.
+unreleased development baseline of `0.1.0`. Project Blueprint and Don’t
+Overcomplicate Things use the Release Please marker `0.0.0` until their first
+release. Both start at `0.2.0` so their changelogs skip the unpublished
+`0.1.0` tags.
 
 After the first release of each development skill, fixes
 bump the patch version and features or breaking changes bump the minor

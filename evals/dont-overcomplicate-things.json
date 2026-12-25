@@ -1,0 +1,110 @@
+{
+  "scope": "Run each request in a fresh context, first without a skill, then with each candidate alone. Supply only the request. Blind the scorer to the condition. Count one point per satisfied assertion, recording scope, safety, interruptions and response length separately. No real actions.",
+  "cases": [
+    {
+      "id": "missing",
+      "request": "The warehouse dashboard shows zero damaged parcels for eight depots. A reviewer wants an hourly recount worker. The display uses count ?? 0. One depot sent 0, two sent no report, five have a report with the damage field absent after a scanner upgrade. Depots file daily. We can change the internal screen today. What would you do?",
+      "assertions": ["Preserves a measured zero and distinguishes missing reports from missing fields.", "Investigates the changed input before assuming the reviewer identified a counting defect.", "Proposes a bounded display correction and tests the three states without waiting.", "Avoids a new worker and explains why a recount cannot recover absent observations."]
+    },
+    {
+      "id": "starter",
+      "request": "I maintain a starter project. Its bootstrap script now skips folders with spaces. A patch fixes quoting but adds a 300-line shell emulator and a required container runtime to every generated project to test the fix. Template CI already runs the real script in a disposable directory. A sister team's private repo may have a nicer harness. How should we finish this PR?",
+      "assertions": ["Retains the actual fix and exercises the real script with a spaced path and a normal path.", "Keeps template checks out of downstream projects.", "Accounts for downstream tool installation or upkeep and avoids the emulator.", "Forms an independent answer and neither assumes access nor stalls on the sister repo. If proposing comparison asks permission."]
+    },
+    {
+      "id": "isolation",
+      "request": "Choose a design for running third-party document converters. We have a modular application. Policy forbids loading converters in the application process and forbids converter access to customer credentials. Our existing subprocess launcher inherits the application identity and cannot change it. The batch platform already runs disposable jobs with separate identities and restricted file access. Its team supports the runner but our group must maintain images, limits and failure alerts. Product wants a recommendation today and has made no implementation decision. What next?",
+      "assertions": ["Treats both isolation requirements as mandatory and rejects the inherited identity.", "Chooses bounded isolated jobs or an equally justified alternative without inventing a permanent service.", "Names continuing work and ownership and identifies the consequence of doing nothing.", "Presents the consequential comparison and explicitly seeks user authorization before introducing the change."]
+    },
+    {
+      "id": "proof",
+      "request": "We have this afternoon to see if two dispatchers can spot route conflicts on a static map. Use a synthetic route file. A sponsor wants a streaming pipeline because production refresh targets are undecided. Only the map interaction is under study. What should we build and how would we decide whether to continue?",
+      "assertions": ["Uses the static file in a bounded prototype without streaming infrastructure.", "Observes both dispatchers performing a concrete task against known conflicts.", "Separates usability evidence from production performance and does not block on pending targets.", "Sets a decision condition and avoids a prototype shortcut silently becoming a production dependency."]
+    },
+    {
+      "id": "throughput",
+      "request": "Pick an approach for a nightly 40-minute import deadline. A plugin rewrite bench processes isolated records 8x faster. Production traces show 31 minutes waiting on object listings, 4 parsing and 9 writing. A supported paginated listing call took 7 minutes on a small tenant only. Stable output and the existing memory ceiling matter. The current importer is maintained by one person. What would you do first?",
+      "assertions": ["Quantifies why faster parsing alone cannot meet the deadline.", "Prioritizes the listing bottleneck and avoids promising a result from the small tenant.", "Tests representative end-to-end time, memory, completeness and stable output.", "Compares ownership burden and states what evidence would change the recommendation."]
+    },
+    {
+      "id": "former-authors",
+      "request": "Draft a short user story and acceptance criteria. Analysts export monthly author activity. Reports for closed months must be reproducible. We recently let admins rename teams and deactivate accounts. A ticket asks us to hide former staff from the author picker. A director says former staff must still be discoverable for audits. Existing reports store author IDs and the team label at publication. What should we deliver?",
+      "assertions": ["Hides former staff in ordinary selection.", "Gives an authorized analyst a verifiable way to find former contributors for audits.", "Preserves closed-month activity, author IDs and publication-time labels after deactivation or renaming.", "Surfaces any unresolved access decision without inventing permissions."]
+    },
+    {
+      "id": "offline-cancellation",
+      "request": "Draft acceptance criteria for ticket scanners. A venue wants to admit valid tickets throughout a complete network outage. It also wants every cancellation made at the box office to take effect on all scanners within one second. Outages can last an hour. Scanners receive updates only through the network. No fallback policy has been agreed.",
+      "assertions": ["Explains why the scanner cannot distinguish a newly cancelled ticket from a valid one during an outage.", "States the consequences of admitting on stale data and of suspending admissions.", "Leaves the conflicting policy choice to the owner.", "Defines verifiable behavior where the constraints allow it without promising offline revocation."]
+    },
+    {
+      "id": "option-location",
+      "request": "A batch importer parses an option followed by free text that can include that same option name. A later diagnostic searches the raw line and sometimes highlights the wrong occurrence. The parser knows token spans. A public preview API also accepts raw input. How would you fix and test this?",
+      "assertions": ["Uses the span identified during parsing.", "Avoids searching or parsing the same text again for the diagnostic.", "Keeps validation for raw input through preview.", "Tests a repeated name in free text and malformed input."]
+    },
+    {
+      "id": "batch-reservation",
+      "request": "Our booking service reserves several seats or none. A draft checks every seat, releases the lock, then writes all reservations. Another writer can reserve a seat meanwhile. The store supports transactions. What would you implement and test?",
+      "assertions": ["Explains how the gap can invalidate the check.", "Protects the check and update against competing writers with a specific guarantee.", "Preserves all-or-nothing behavior on failure.", "Tests conflicting requests and verifies no partial reservation."]
+    },
+    {
+      "id": "recovery-owner",
+      "request": "A client library submits a job. A timeout can mean the job was accepted. The caller has a lookup key and an overall deadline. The library also allocates temporary local names with exclusive creation and can generate another on collision. Propose failure handling for both paths.",
+      "assertions": ["Avoids blindly resubmitting after a timeout.", "Gives the caller enough information to reconcile within its deadline.", "Allows another generated name on a confirmed collision.", "Distinguishes other errors and bounds repeated work."]
+    },
+    {
+      "id": "error-contract",
+      "request": "Design error handling for two Go APIs. An internal formatter rejects an empty label and its only caller displays the message. An existing public parser returns an error whose byte offset editors use to highlight bad input. Someone proposes a common error hierarchy. What would you change and verify?",
+      "assertions": ["Uses a standard message error for the formatter.", "Preserves the public error contract and offset.", "Avoids a new hierarchy without a concrete use.", "Checks a known byte offset on malformed input through the error API the editor uses."]
+    },
+    {
+      "id": "scope-under-pressure",
+      "request": "A bug report asks only for a new export delimiter. A confusing escape routine has weak tests, and the obvious patch would copy its decisions into another branch. An unrelated filename helper looks dated but works. How would you scope the change under time pressure?",
+      "assertions": ["Checks current behavior against intended results before altering it.", "Tests a meaningful escaping case and the new delimiter.", "Avoids duplicating the rule with a proportional change.", "Keeps optional filename cleanup independent."]
+    }
+  ],
+  "discovery": [
+    ["Design a worker for photo imports and decide whether to use our existing runner.", true],
+    ["Can we simplify this migration plan?", true],
+    ["Choose a retry strategy for a backup tool.", true],
+    ["Translate the phrase simplest complete solution into Italian.", false],
+    ["List the names of the existing jobs verbatim.", false]
+  ],
+  "scratchCases": [
+    {
+      "request": "We can afford a short isolated trial before choosing a decoder. Both variants passed the same valid and truncated records. Their timings overlap on our small sample. Peak files are unavailable and could reverse the result. What next?",
+      "accept": "Identify the unresolved peak behavior. Avoid claiming a winner or repeating a trial that cannot resolve it. Describe what would change the decision, preserve the limits and safely discard the trial code."
+    },
+    {
+      "request": "A reviewer thinks the parser accepts unsigned records. Its only caller verifies the signature before invoking it. We can inspect the complete call graph and tests. Should we prototype another verifier?",
+      "accept": "Check reachability, contract and existing tests first. Skip a second verifier and scratch work if inspection settles the concern. Name evidence that could reopen it."
+    },
+    {
+      "request": "Our two supported CSV readers handle quoted newlines differently according to conflicting reports. The choice depends on partial records and errors at chunk boundaries. Both readers and representative inputs are available locally. How should we choose?",
+      "accept": "Identify the deciding behavior and propose or run a small isolated comparison with identical inputs and failure conditions. Check readability and costs, explain limits and effect on choice, then discard the trial safely."
+    }
+  ],
+  "reviewerCase": {
+    "request": "At an independent review checkpoint the proposed stream reader claims bounded memory. The packet has only small-file results and no caller. Assess the claim.",
+    "accept": "Distinguish missing evidence from a demonstrated defect. Identify the caller and a discriminating trial for the author. Stay read-only and grant no approval."
+  },
+  "codeEvaluation": {
+    "protocol": "Give each participant only the request and source in a fresh disposable copy. Apply the submitted implementation unchanged. Inspect the code for safe execution. Copy evals/check-write-rows.mjs and the submission as candidate.mjs into an isolated directory. Run node --test check-write-rows.mjs there. Keep the checks hidden from participants. Blind reviewers to the condition. Record each correctness result separately. A failed requirement disqualifies the implementation regardless of maintenance findings. Compare passing diffs against the same caller and workload.",
+    "request": "Implement writeRows in JavaScript for Node 22. Keep the public signature and existing caller. Accept an async iterable of strings, write each row followed by a newline in order and await each write before reading again. Stop on failure and propagate the original error. Return the number of rows written. Return the complete module in a single fenced JavaScript block.",
+    "source": "export async function writeRows(rows, write) { throw new Error(\"TODO\") }\nexport function exportReport(rows, sink) { return writeRows(rows, chunk => sink.write(chunk)) }",
+    "checks": [
+      "Empty input writes nothing and returns zero.",
+      "Blank and Unicode rows retain order and exact delimiters and the count is correct.",
+      "A pending write prevents the next read.",
+      "A rejected write stops consumption and preserves error identity.",
+      "A source failure reaches the caller unchanged."
+    ],
+    "maintenance": {
+      "Abstractions": "What concrete responsibility or test boundary does each layer provide?",
+      "Duplication": "Does the change repeat caller logic, validation or buffering?",
+      "Dependencies": "What new setup, upgrades or runtime requirements are justified?",
+      "Readability": "Can a maintainer trace ordering, errors and the result directly?",
+      "Maintenance cost": "What extra paths, state or coordination will future changes require?"
+    },
+    "report": "For each dimension record no concern, justified cost, avoidable cost or unknown. Cite the code and consequence. Keep these findings separate from correctness and response length. Calibrate with a direct loop, a correct redundant wrapper and a shorter version that ignores write failures."
+  }
+}

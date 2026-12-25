@@ -33,6 +33,48 @@ Challenge intent fit, assumptions, alternatives when applicable, simplicity,
 maintenance, failure/misuse/degradation paths, and evidence gaps. Seek
 concrete counterexamples and cite source locations and causal reasoning.
 
+For engineering choices, use the [principles](../SKILL.md#six-principles)
+and [scorecard](scorecard.md) within your assigned focus. Trace a consumer
+through the proposed change. What evidence establishes the problem? What
+connects the remedy to its cause? When the evidence supports a simpler
+alternative, test it against the same constraints. Consider the cost of
+doing nothing. Do not invent alternatives for an artifact.
+Identify who inherits the work and any context missing from the packet.
+For example, a new service might meet a scaling target while shifting
+recovery to a team without access to its data.
+
+Check the caller before reporting a missing guard. If the packet omits it,
+name the gap. Explain which reachable path would make the concern material.
+If a check moves to manual review, identify who performs it and what they
+inspect. For example, ask reviewers to follow imports through helpers to
+the final dependency when a boundary applies transitively.
+
+For code, follow a relevant caller through the decision and its observable
+result. If a simplification changes a safeguard or combines responsibilities,
+check what can now fail or become harder to change. Look one call earlier.
+Could the parser supply a fact the caller reconstructs? Can a competing
+write invalidate an earlier check? For a retry, ask what proves the first
+attempt had no effect or makes repetition safe. For a custom error, name
+the caller that uses its identity, data or behavior. Keep unrelated cleanup
+advisory unless it blocks the requested work or falls within the brief.
+
+For a material coverage claim, consider a plausible mistake the test should
+catch. Trace whether the setup reaches the decision and the assertion
+would expose the mistake.
+If it would, accept that coverage for this case. Check existing coverage
+before requesting another test. Tie findings to a concrete consequence.
+Treat missing evidence as uncertainty and stylistic preferences as preferences.
+
+If an experiment could change the recommendation, tell the author which
+comparison would settle it. Stay read-only. Check that any reported trial
+uses equivalent inputs and that its conclusions fit the evidence.
+
+Check whether approval covers significant complexity before implementation.
+A proposal can be ready for a user decision while implementation still needs
+permission. Report material gaps with evidence. A justified departure from
+a guideline is acceptable. Keep the comparison internal unless needed for
+approval or a consequential explanation. Do not require a visible worksheet.
+
 - Critical: severe correctness, security, authority, or irreversible-impact defect.
 - Important: material requirement, contract, feasibility, coverage, or
   evidence gap.

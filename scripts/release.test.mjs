@@ -20,6 +20,7 @@ const fixtureVersions = {
   'skills/work-follow-up': '0.1.0',
   'skills/session-analyzer': '0.1.0',
   'skills/technical-writing': '0.1.0',
+  'skills/dont-overcomplicate-things': '0.0.0',
   'skills/project-blueprint': '0.0.0',
 };
 const boundary = 'a'.repeat(40);
@@ -141,10 +142,10 @@ test('a released package does not erase pending changes in unreleased packages',
   assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
 });
 
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'project-blueprint']) {
+for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
-    const minor = name === 'project-blueprint' ? 2 : 1;
+    const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;
     for (const [message, expectedVersion] of [
       ['fix: clarify guidance', `0.${minor}.1`],
       ['feat: expand guidance', `0.${minor + 1}.0`],
@@ -167,7 +168,7 @@ for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quali
   test(`${name} keeps pending history when an imported package releases`, async () => {
     const directory = `skills/${name}`;
     const releaseSha = '3'.repeat(40);
-    const minor = name === 'project-blueprint' ? 2 : 1;
+    const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;
     const prs = await candidates([
       commit(releaseSha, 'chore(main): release fun-commit-msg 1.1.1', [`${first}/version.txt`]),
       commit('2'.repeat(40), 'fix: pending development guidance', [`${directory}/SKILL.md`]),
@@ -181,14 +182,15 @@ for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quali
   });
 }
 
-test('Blueprint first feature release does not compare against an unpublished tag', async () => {
-  const directory = 'skills/project-blueprint';
-  const [pr] = await candidates([
-    commit('4'.repeat(40), 'feat: introduce blueprint', [directory + '/SKILL.md']),
-  ]);
-  assert.equal(pr.version.toString(), '0.2.0');
-  const update = pr.updates.find(update => update.path.endsWith('CHANGELOG.md'));
-  const notes = update.updater.updateContent('# Changelog\n');
-  assert.doesNotMatch(notes, /\/compare\//);
-  assert.match(notes, /0\.2\.0/);
-});
+for (const name of ['project-blueprint', 'dont-overcomplicate-things']) {
+  test(`${name} first feature release does not compare against an unpublished tag`, async () => {
+    const [pr] = await candidates([
+      commit('4'.repeat(40), `feat: introduce ${name}`, [`skills/${name}/SKILL.md`]),
+    ]);
+    assert.equal(pr.version.toString(), '0.2.0');
+    const update = pr.updates.find(update => update.path.endsWith('CHANGELOG.md'));
+    const notes = update.updater.updateContent('# Changelog\n');
+    assert.doesNotMatch(notes, /\/compare\//);
+    assert.match(notes, /0\.2\.0/);
+  });
+}
