@@ -1,0 +1,20 @@
+{
+  "name": "project-blueprint-handbook",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local CALM and Eleventy handbook builder",
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0 <27"
+  },
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@finos/calm-cli": "1.74.4",
+    "ajv": "8.20.0",
+    "js-yaml": "4.3.3",
+    "markdown-it": "14.3.3",
+    "mermaid": "11.12.3",
+    "parse5": "8.0.0"
+  }
+}

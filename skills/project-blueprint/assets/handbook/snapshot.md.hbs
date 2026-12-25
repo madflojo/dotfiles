@@ -1,0 +1,30 @@
+# {{metadata.name}}
+
+## Architecture
+
+{{block-architecture _architecture}}
+
+## Inventory
+
+{{#each nodes}}
+### {{name}}
+
+`{{unique-id}}` · {{node-type}}
+
+{{description}}
+{{/each}}
+
+## Relationships
+
+{{#each relationships}}
+- **{{unique-id}}** · {{description}}
+{{/each}}
+
+{{#each flows}}
+## {{name}}
+
+{{description}}
+
+{{flow-sequence ../_architecture flow-id=unique-id}}
+
+{{/each}}
