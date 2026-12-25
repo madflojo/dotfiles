@@ -33,7 +33,7 @@ Challenge intent fit, assumptions, alternatives when applicable, simplicity,
 maintenance, failure/misuse/degradation paths, and evidence gaps. Seek
 concrete counterexamples and cite source locations and causal reasoning.
 
-For engineering choices, use the [principles](../SKILL.md#engineering-principles)
+For engineering choices, use the [principles](../SKILL.md#six-principles)
 and [scorecard](scorecard.md) within your assigned focus. Trace a consumer
 through the proposed change. What evidence establishes the problem? What
 connects the remedy to its cause? When the evidence supports a simpler

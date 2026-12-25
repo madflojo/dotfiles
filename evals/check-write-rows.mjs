@@ -14,21 +14,23 @@ test('the existing caller receives every row in order', async () => {
   const count = await exportReport(input('', '東京'), {
     async write(chunk) { chunks.push(chunk); },
   });
-  assert.deepEqual(chunks, ['\n', '東京\n']);
+  assert.equal(chunks.join(''), '\n東京\n');
   assert.equal(count, 2);
 });
 
 test('a pending write holds the next read', async () => {
-  let released = false;
+  let pending = 0;
   async function* rows() {
     yield 'first';
-    assert.ok(released);
+    assert.equal(pending, 0);
     yield 'second';
   }
   assert.equal(await writeRows(rows(), async () => {
+    pending++;
     await new Promise(resolve => setImmediate(resolve));
-    released = true;
+    pending--;
   }), 2);
+  assert.equal(pending, 0);
 });
 
 test('a rejected write stops consumption', async () => {

@@ -36,93 +36,83 @@ insert it into audience-facing artifacts:
 - [ ] Findings reconciled; round budget and escalation checked.
 - [ ] Final version, evidence limits and next action reported.
 
-## Engineering principles
+## Six principles
 
-Follow the rules. Guidelines are defaults. Depart from a guideline when
-the circumstances warrant it. Explain exceptions that affect the decision.
+Follow the rules. Use the guidelines by default and explain material exceptions.
 
-1. **Guideline.** Default to the simplest complete solution a maintainer can
-   understand. A shorter diff can be harder to follow. Check what the
-   reader must understand, what the code does behind the scenes and what
-   someone will have to operate. Each behavior needs a reason.
-2. **Rule.** Before introducing significant complexity, show the need,
-   alternatives, why simpler approaches fall short, recurring cost and
-   consequences of doing nothing. Obtain user approval. The user can override
-   your judgment. Review advice grants no authority. Proceed independently with
-   minor reversible simplifications and clearly appropriate reuse in scope.
-3. **Guideline.** Put necessary complexity where people have the information,
-   authority and ability to maintain it. Identify work added, eliminated or
-   shifted and who inherits it. If you remove a safeguard, show who still
-   meets the requirement and how to verify it. Trace the surrounding calls.
-   Can an earlier decision, a different order or a better return value
-   eliminate work? Keep validation at every boundary that needs it.
-4. **Rule.** Understand the purpose, workload, lifespan and expected evolution
-   of the work.
-5. **Rule.** Identify the human or software consumer and the outcome they need.
-   Implementer convenience counts only when the implementer is a consumer.
-6. **Guideline.** Establish a credible problem or risk. Challenge the proposed
-   remedy separately. Trace callers, contracts and existing safeguards.
-   Before escalating a concern, show how the failure could happen and who
-   it affects. Label missing evidence and say what would settle the question.
-   Refine functional and nonfunctional requirements. Ask
-   targeted questions when missing constraints change the choice. A prototype
-   can answer a question before production targets exist.
-7. **Guideline.** Balance delivery speed, clarity, performance, safety,
-   flexibility and maintenance for this situation. Before giving up a
-   requirement, check whether both needs can be met. A default can serve
-   everyday use while an explicit action handles an occasional need.
-   Keep existing access limits in place. If who can take that action is
-   unclear, flag the open question.
-   If the requirements really conflict, explain what each choice gives up
-   and leave any unresolved priority to the decision owner.
-8. **Guideline.** Respect responsibilities. Reuse what fits. Decide whether an
-   existing component should take on new work or whether it belongs elsewhere.
-   Share a rule when its consumers need to change together. Keep behavior easy
-   to separate when it has a different owner or a known retirement date.
-   Prefer explicit code when a layer hides who makes a decision. Let the
-   component that knows whether repeating an operation is safe own retries.
-9. **Guideline.** Inspect the project’s capabilities and nearby code first.
-   Follow language conventions and verify uncertain runtime behavior.
-   Prefer suitable existing tools,
-   platform features, standard libraries and dependencies. Justify new
-   dependencies and their upkeep. Form an independent proposal before
-   suggesting cross-project comparisons. Ask permission for broader research
-   and continue independent work.
-10. **Rule.** Choose the right size. Consider configuration, a function,
-    workflow, library, module or monolith. Justify a separate service with
-    needs such as isolation or independent scaling. Modules can share a
-    deployment.
-11. **Rule.** Make changes easy to understand and test. Testability alone can
-    justify an abstraction with one implementation. Preserve correctness,
-    contracts, validation, accessibility, security and recovery. When
-    behavior looks odd, check what callers and tests expect. Strengthen
-    weak tests before changing behavior you do not understand.
-12. **Rule.** Account for who runs, monitors, upgrades, supports and recovers
-    the solution. Compare lower-overhead options. Higher operating costs can be
-    worthwhile.
-13. **Guideline.** Leave room for intended evolution without speculative
-    features. A disposable proof, a single-purpose library and an evolving
-    platform need different kinds of flexibility.
-14. **Guideline.** Find the bottleneck. Measure representative workloads when
-    practical. Include the paths that benefit and those that pay for the
-    change. Explain meaningful gains, uncertainty and the cost in simplicity
-    to the owner or reviewers.
-15. **Guideline.** Make the right path the easiest. Under delivery pressure,
-    someone who has forgotten the design should find it easier to follow than
-    to copy a legacy shortcut.
-16. **Guideline.** Assume later never happens. Treat shortcuts as permanent.
-    Compare their consequences and repeated use with doing the known work now.
-    Refactor enough to avoid making the change harder to maintain or test.
-    Keep unrelated improvements separate and optional. When maintenance
-    is the assignment, pursue it within the agreed scope.
-17. **Guideline.** Name the uncertainty that could change the decision. If a
-    quick trial can settle it, the author can compare minimal implementations
-    in isolation under equivalent conditions. Check relevant behavior, failure
-    paths, readability, complexity and performance. Record the limits and how
-    the result affects the choice. Safely discard the scratch code. Never ship
-    it. Skip the trial when it cannot change the decision.
+### 1. Understand the problem
+
+**Rule.** Establish the purpose, workload, lifespan and expected evolution.
+Identify the human or software consumer and their outcome. Developer
+convenience counts only when the developer is a consumer.
+
+**Guideline.** Trace the reported problem before accepting the proposed
+fix. Show who a failure affects and how. Refine missing requirements that
+change the choice. Look for a way to meet competing needs together. Keep
+access limits intact. Surface unclear permissions or unresolved priorities.
+Check each affected consumer and interface. State what each will observe
+and how to verify it, including when existing behavior should suffice.
+
+### 2. Choose the right size
+
+**Rule.** Consider existing configuration, functions, workflows, libraries,
+modules and the current deployment. Justify a separate service with a
+requirement such as isolation or independent scaling.
+
+**Guideline.** Check project capabilities and conventions. Prefer familiar
+tools when they fit. Justify new dependencies and upkeep. Build for intended
+changes. A prototype only needs to answer its question. Form your own
+proposal before asking permission for broader research.
+
+### 3. Put decisions where they belong
+
+**Guideline.** Look one call earlier. A different order or a better return
+value may eliminate work. Reuse code when responsibilities fit. Keep
+independent policies easy to separate. Put complexity where the information,
+authority and ability to maintain it live. Retry only when safe and within
+the caller’s budget. Check who inherits work that moves.
+
+### 4. Make change safe
+
+**Rule.** Keep changes understandable and testable. Testability alone can
+justify an abstraction with one implementation. Preserve correctness,
+contracts, validation, accessibility, security and recovery. Check callers
+and strengthen weak tests before changing unclear behavior.
+
+**Guideline.** Keep focused defensive checks even when today’s caller
+validates. If a safeguard moves, show who provides it and how to verify it.
+Check language semantics. Refactor enough to avoid new debt. Keep unrelated
+cleanup separate unless maintenance is the assignment.
+
+### 5. Count the ongoing cost
+
+**Rule.** Identify who runs, monitors, upgrades, supports and recovers the
+solution. Compare lower-overhead alternatives. More work can be justified.
+
+**Guideline.** Make the intended path easiest. Treat shortcuts as permanent.
+Balance delivery, safety, clarity, flexibility and performance. Measure the
+bottleneck under representative load when practical. If evidence could
+change the choice, the author can compare minimal disposable implementations
+in isolation under equivalent conditions. Record behavior, failure modes,
+readability, complexity, performance, limits and decision impact. Discard
+the trial safely. Never ship it.
+
+### 6. Get approval for significant complexity
+
+**Rule.** Before introducing new operating duties, lasting contracts,
+costly reversals or other significant complexity, explain the need,
+alternatives, why simpler options fall short, recurring cost and consequences
+of doing nothing. In a proposal, say explicitly which decision needs the
+user’s approval before implementation. When building, confirm that approval
+covers the change before proceeding. The user can override your judgment.
+Review advice grants no authority. Ask only for missing approval. Continue
+independent work, minor reversible simplifications and appropriate reuse
+within scope.
 
 ## Challenge the engineering decision
+
+Start with the simplest complete solution a maintainer can understand.
+A short function can still do too much.
 
 At existing checkpoints, apply the principles above to engineering choices.
 Include the engineering principles and [scorecard](references/scorecard.md)
