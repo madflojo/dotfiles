@@ -27,7 +27,11 @@ see which failures affect the price. If the caller already has the tier,
 pass the value directly. For an evolving platform with an approved storage
 migration, keep the boundary stable while the adapter changes.
 
-## Choose the batch tool from the work
+## Prefer a familiar tool when it fits
+
+Start with what the team already has and knows how to support. If it
+meets the requirement, compare the time a faster tool would save across
+expected runs with the work to switch and support it.
 
 A team already runs Python jobs. Someone proposes rewriting a reconciliation
 job in Go because the nightly run is slow. First find out when the results
@@ -65,7 +69,11 @@ memory unresolved. Say which measurement would change the choice. Remove
 only the temporary files you created. Implement the chosen design separately
 with the project’s normal review and tests.
 
-## Ask what the cache is for
+## Add a capability only when the outcome requires it
+
+Name the outcome the current design cannot deliver. If it already meets
+the requirement, leave it alone. When a credible failure would break a
+required guarantee, address it before it happens.
 
 A read-through cache might speed up product browsing. It can still leave a
 cold instance useless during an outage. If the goal is lower latency, check

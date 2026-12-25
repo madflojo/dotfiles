@@ -2,15 +2,19 @@
 
 ## Contents
 
-- [Choose an error the caller can use](#choose-an-error-the-caller-can-use)
-- [Decide who can retry](#decide-who-can-retry)
-- [Keep the position the parser found](#keep-the-position-the-parser-found)
-- [Check the batch before writing](#check-the-batch-before-writing)
-- [Preserve the runtime default](#preserve-the-runtime-default)
+- [Use the simplest idiom that meets the contract](#use-the-simplest-idiom-that-meets-the-contract)
+- [Let the code with context decide](#let-the-code-with-context-decide)
+- [Do the work once for both consumers](#do-the-work-once-for-both-consumers)
+- [Order work to prevent avoidable recovery](#order-work-to-prevent-avoidable-recovery)
+- [Check what shorter code actually does](#check-what-shorter-code-actually-does)
 
-These are excerpts. Each pair assumes the same caller and requirements.
+Each pair holds the caller and requirements constant. Use the decision
+behind the example in your language and codebase.
 
-## Choose an error the caller can use
+## Use the simplest idiom that meets the contract
+
+Start with the language’s ordinary way to do the job. Add a custom type
+when it gives a caller information or behavior the standard form lacks.
 
 An internal Go formatter has one caller. It only displays the error.
 
@@ -54,7 +58,11 @@ Preserve existing error identities, types and wrapping contracts. Check
 which error wins when two inputs are invalid. Selecting a response format
 should not silently change which error the caller receives.
 
-## Decide who can retry
+## Let the code with context decide
+
+Put a decision where the code knows why the operation was requested, what
+counts as success and what it can safely do next. That may be the caller
+or the component performing the work.
 
 A remote write may have succeeded before the response timed out. The caller
 owns the request ID, reconciliation policy and deadline.
@@ -85,7 +93,11 @@ A scheduler can generate another ID after a confirmed collision before
 insertion. With a caller-supplied ID, return the conflict. Silently choosing
 a different ID would register a different task than the caller requested.
 
-## Keep the position the parser found
+## Do the work once for both consumers
+
+Trace the whole operation. When one step already discovers a fact another
+step needs, pass it along if it will still be valid. This can remove a
+second pass and keep two interpretations from drifting apart.
 
 A command can contain the text `EX` as both a value and an expiry option.
 
@@ -110,7 +122,10 @@ original token order until rewriting. Validate counts, ranges and missing
 values during parsing. A public entry point accepting raw tokens must still
 parse them. Test a value named `EX` before the real option.
 
-## Check the batch before writing
+## Order work to prevent avoidable recovery
+
+Check prerequisites before making changes that are expensive to undo.
+Keep the decision valid until the change takes effect.
 
 Every requested item must be available or the entire reservation must fail.
 Assume `items` is a list of unique IDs and the transaction rolls back on
@@ -134,12 +149,16 @@ with store.transaction() as tx:
 ```
 
 **Why.** Checking first avoids unwinding earlier reservations when the last
-item is unavailable. The locks must cover the decision through commit and
-all competing writers must respect them. A transaction alone may not provide
-that guarantee. If the store already offers an atomic conditional batch
-write, use it. Test overlapping requests and a failed write.
+item is unavailable. Another writer could take the last item after the check.
+Hold the locks through commit and require competing writers to respect them.
+A transaction alone may not provide that guarantee. If the store already
+offers an atomic conditional batch write, use it. Test overlapping requests
+and a failed write.
 
-## Preserve the runtime default
+## Check what shorter code actually does
+
+Before deleting a branch, check how the language and library treat each
+input. An explicit condition can be the clearest way to preserve a default.
 
 A Go test helper accepts an optional `input *os.File`. On a fresh
 `exec.Cmd`, leaving `Stdin` nil connects the child to `os.DevNull`.

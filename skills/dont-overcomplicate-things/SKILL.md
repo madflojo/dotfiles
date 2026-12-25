@@ -1,15 +1,13 @@
 ---
 name: dont-overcomplicate-things
 description: >-
-  Guides engineering decisions from discovery through architecture, code,
-  tooling and operations. Use when asked “Do we need this?”, “Can we simplify
-  this workflow?” or “Is this overengineered?”, or when choosing a design,
-  investigating a proposed fix or weighing dependencies and performance.
-  Use it when simplifying code, choosing error or retry behavior,
-  deciding what to extract or reuse, or
-  choosing how a test will catch a defect.
-  Skip factual lookups, translation and mechanical edits with no engineering
-  choice. This skill does not conduct independent reviews.
+  Use for engineering brainstorming, discovery, user stories, implementation
+  plans and every architecture or design decision. Apply to every code or
+  test change that involves engineering judgment, including small fixes,
+  refactoring and new features. Use when choosing tools, dependencies or
+  operational practices, investigating a proposed fix or asking “Do we need
+  this?” Skip factual lookups, translation and purely mechanical edits with
+  no engineering choice. This skill does not conduct independent reviews.
 license: Apache-2.0
 ---
 
@@ -17,6 +15,17 @@ license: Apache-2.0
 
 Start with the simplest complete solution a maintainer can understand.
 A short function can still do too much.
+
+## Where to start
+
+Apply the six principles from the first idea through verification. Read the
+references that match the decision as it comes up.
+
+- Comparing materially different options? Use the [decision questions](references/scorecard.md).
+- Deciding what to build, reuse or operate? See [worked examples](references/examples.md).
+- Changing code or tests? Read [writing and testing code](references/writing-code.md).
+- Deciding where work belongs or what a simplification must preserve?
+  Compare the [code examples](references/code-examples.md).
 
 ## Six principles
 
@@ -93,14 +102,9 @@ within scope.
 
 ## Apply only what matters
 
-Compare materially different options internally with the
-[decision questions](references/scorecard.md), including during implementation.
-Skip equivalent choices. When building, test a plausible mistake where the
+Compare options internally, including during implementation. Skip equivalent
+choices. When building, test a plausible mistake where the
 consumer observes the outcome, including failure and recovery. Revisit the
 decision if evidence changes. Lead with the result, checks and uncertainty.
 For approval or consequential decisions, show the deciding tradeoff,
 accepted downside and what evidence would change the choice.
-
-- For architecture, tooling or migration, see [worked examples](references/examples.md).
-- For implementation and test design, see [writing and testing code](references/writing-code.md).
-- For errors, retries, parsing, ordering or defaults, see [code pairs](references/code-examples.md).
