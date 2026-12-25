@@ -61,6 +61,71 @@ Install it separately from the skills.
    from shared updates. If you keep a local copy in this repository, leave it
    untracked and locally ignored.
 
+## Start a Friday session
+
+Friday coordinates sessions and verifies results. Project sessions handle
+research, implementation and project changes. Status checks are read-only.
+Creating, resuming, messaging or archiving sessions requires authorization
+and tools that support the action.
+
+After setting up the shared guidance above, start a primary session from
+the checkout root using either command.
+For Codex desktop, open the `friday` folder and start a new chat.
+
+```sh
+codex -C friday
+(cd friday && copilot)
+```
+
+For an existing chat, replace the path in this request with the file’s
+absolute path on that machine.
+
+> Read /path/to/dotfiles/friday/AGENTS.md and use Friday mode in this chat.
+> Keep my personal and project instructions in effect.
+
+Leave [Friday’s instructions](friday/AGENTS.md) in this folder. Copying them
+to your global instructions would affect ordinary chats. To leave Friday,
+start a fresh session outside the folder without requesting the mode.
+
+Update each checkout to the same reviewed revision. From each repository
+root, compare the output of `git hash-object friday/AGENTS.md` across machines.
+Start a fresh Friday session or explicitly request a reread after updates.
+Ask which instructions loaded. If Friday is missing, check the starting
+folder and any `AGENTS.override.md` there. See [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+
+Syncing this file does not copy credentials, permissions, transcripts,
+schedules or live state. Available tools and visible sessions can differ
+by machine.
+
+### Optional named agents
+
+[Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app)
+and [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference)
+use different profile formats. Check for existing agents named `friday`
+before enabling a personal profile. Run one generator at a time and avoid
+editing the destination during refresh. From the dotfiles root, use Node.js
+22 or later to generate either profile. No npm install is needed. The
+destination filesystem must support hard links for first-time setup.
+
+- **Codex** — Run `node scripts/friday.mjs codex` to write
+  `~/.codex/agents/friday.toml`. In a fresh session, ask Codex to delegate
+  a status check to the `friday` subagent.
+- **Copilot CLI** — Run `node scripts/friday.mjs copilot` to write
+  `~/.copilot/agents/friday.agent.md`. Start with `copilot --agent friday`.
+
+The generator honors `CODEX_HOME` and `COPILOT_HOME`. Each profile embeds
+the full [shared instructions](friday/AGENTS.md). Edit that file, sync the
+checkout and rerun the same commands on each machine. A second run reports
+`Unchanged` when the profile matches. If a local edit, unrelated file or
+symlink blocks refresh, inspect and back it up before moving it aside.
+
+The Codex subagent reports back to its parent and inherits its permissions.
+Neither profile grants access to sessions, schedules or other tools.
+If the host lacks a tool, Friday must report the gap. Copilot CLI supports
+[workspace instructions](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
+and limits [agent prompts](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
+to 30,000 characters. Other Copilot surfaces may use different discovery rules.
+
 ## What's here
 
 | File or directory | Purpose |
