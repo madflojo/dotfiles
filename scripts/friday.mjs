@@ -16,9 +16,10 @@ function profile(target, text) {
     throw new Error('Copilot prompts are limited to 30,000 characters.');
   }
   const header = target === 'copilot' ? '---\n' : '';
+  // TOML also forbids literal DEL, which JSON leaves untouched.
   const body = target === 'copilot'
     ? `name: friday\ndescription: ${description}\ndisable-model-invocation: true\n---\n${text}`
-    : `name = "friday"\ndescription = "${description}"\ndeveloper_instructions = ${JSON.stringify(text)}\n`;
+    : `name = "friday"\ndescription = "${description}"\ndeveloper_instructions = ${JSON.stringify(text).replaceAll('\u007f', '\\u007f')}\n`;
   return header + marker + digest(header + body) + '\n' + body;
 }
 

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { load } from 'js-yaml';
+import { parse } from 'smol-toml';
 
 const source = readFileSync('friday/AGENTS.md', 'utf8');
 
@@ -28,17 +29,17 @@ function fixture(t, defaults = false) {
 
 test('both named roles embed the complete policy and refresh cleanly', t => {
   const { run, policy, codex, copilot } = fixture(t);
-  for (const text of [source, source + '\nLine with "quotes", \\ and €\n']) {
+  for (const text of [source, source + '\nLine with "quotes", \\ and €\u007f\r\n']) {
     writeFileSync(policy, text);
     for (const target of ['codex', 'copilot']) {
       const result = run(target);
       assert.equal(result.status, 0, result.stderr);
       assert.match(run(target).stdout, /unchanged/i);
     }
-    const toml = readFileSync(codex, 'utf8');
-    assert.match(toml, /^name = "friday"$/m);
-    assert.match(toml, /^description = ".+"$/m);
-    assert.equal(JSON.parse(toml.match(/^developer_instructions = (.+)$/m)[1]), text);
+    const agent = parse(readFileSync(codex, 'utf8'));
+    assert.equal(agent.name, 'friday');
+    assert.ok(agent.description);
+    assert.equal(agent.developer_instructions, text);
     const [, header, body] = readFileSync(copilot, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     const metadata = load(header);
     assert.equal(metadata.name, 'friday');

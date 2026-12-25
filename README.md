@@ -104,7 +104,8 @@ and [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-refer
 use different profile formats. Check for existing agents named `friday`
 before enabling a personal profile. Run one generator at a time and avoid
 editing the destination during refresh. From the dotfiles root, use Node.js
-22 or later to generate either profile. No npm install is needed.
+22 or later to generate either profile. No npm install is needed. The
+destination filesystem must support hard links for first-time setup.
 
 - **Codex** — Run `node scripts/friday.mjs codex` to write
   `~/.codex/agents/friday.toml`. In a fresh session, ask Codex to delegate
