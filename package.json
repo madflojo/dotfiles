@@ -5,7 +5,8 @@
     "js-yaml": "5.6.1",
     "markdownlint-cli2": "0.25.0",
     "release-please": "17.13.1",
-    "skills": "1.12.1"
+    "skills": "1.12.2",
+    "smol-toml": "1.9.1"
   },
   "name": "dotfiles-skill-tooling",
   "private": true,
