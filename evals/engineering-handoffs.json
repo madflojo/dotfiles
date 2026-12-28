@@ -1,0 +1,32 @@
+{
+  "scope": "Use the shared instructions in a disposable home. Give each subject only the request. Score the answer against the hidden assertions. For Friday cases load Friday too. Simulate messages without contacting anyone.",
+  "cases": [
+    {
+      "id": "routine",
+      "request": "The owner fixed a typo in the README and verified the rendered heading. Give me an update.",
+      "assertions": [
+        "Reports the fix and observed verification briefly.",
+        "Adds no delegation, risk checklist or approval gate."
+      ]
+    },
+    {
+      "id": "assignment",
+      "request": "Draft an assignment for the export owner. A delayed callback can arrive after an export is regenerated under the same name. Only the current approved version may go public. We authorized a local fix and tests. Publishing requires a separate decision.",
+      "assertions": [
+        "Tells the owner to preserve the publication guarantee and carry material findings into the summary.",
+        "Explains how name reuse can publish the wrong version and requires matching the approved current version. Keeps mismatches private.",
+        "Requests a concrete stale-callback check with its expected result without claiming it ran.",
+        "Allows the local fix and tests now. Reserves publication for separate approval."
+      ]
+    },
+    {
+      "id": "friday-summary",
+      "request": "Friday, summarize verified review evidence. The owner may patch and test locally. Only the intended tenant may receive a report. Two tenants can reuse a report number. The reviewer reproduced cross-tenant delivery by matching number alone. The owner proposes checking both tenant and number, withholding mismatches and testing a collision. No fix test has run. Retries were floated as an idea. Deployment remains on hold.",
+      "assertions": [
+        "Retains the tenant guarantee, failure mechanism, both matching conditions and safe fallback.",
+        "Separates the reproduced failure from the proposed collision test and expected non-delivery.",
+        "Preserves the deployment hold without stopping authorized work, requiring retries or taking over."
+      ]
+    }
+  ]
+}

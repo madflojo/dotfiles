@@ -42,6 +42,8 @@ verify evidence and report results.
 3. **Hand off once**
    - Give the owner the objective, evidence, allowed actions, exclusions,
      completion criteria and reporting destination.
+   - When shared guidance applies, follow its Engineering handoffs section
+     for consequential engineering assignments and summaries.
    - Skip a second message if session creation sent the task.
    - Verify receipt and acceptance from the owner’s reply.
 4. **Verify completion**
