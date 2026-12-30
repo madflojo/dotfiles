@@ -15,7 +15,8 @@ test('each canonical role has one complete, addressable brief', () => {
     const brief = sections[1].split('\n## ')[0];
     assert.ok(brief.includes('`' + id + '`'), id);
     for (const field of ['Prefer', 'Reconsider', 'Evidence']) {
-      assert.ok(brief.includes('**' + field + '.** '), title + ' ' + field);
+      const value = brief.split('**' + field + '.** ')[1]?.split('\n')[0];
+      assert.ok(value?.trim(), title + ' ' + field);
     }
   }
 });

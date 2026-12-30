@@ -7,8 +7,13 @@ license: Apache-2.0
 # Behavioral testing
 
 Start with what the consumer can observe. Pick the cheapest public boundary
-that exposes the mistake. Run documented examples as printed in a clean
-environment. Record missing prerequisites instead of repairing them silently.
+that exposes the mistake. In read-only reviews, inspect the evidence and
+report proposed checks, corrections and gaps. Leave the target unchanged.
+
+Run only authorized checks in a safe environment. Use a local substitute
+for examples that publish or change external state. Report substitutions,
+missing prerequisites and unrun steps. If isolation is unavailable, skip
+execution. For authorized implementation work:
 
 1. Write the outcome and a plausible wrong implementation. Pair it with a
    nearby case that must still work. Vary one meaningful input at a time.
@@ -28,3 +33,8 @@ little. Use reviewed examples when relevance needs human judgment.
 
 Report the input, expected and actual outcome, regression and remaining
 uncertainty. Keep exploratory probes separate from agreed acceptance gates.
+
+Where valid, test falsy data and rejection reasons. Check identity when
+promised. For iterative calls, make the fake reject unexpected requests.
+If a test pauses work, always release it during cleanup, even on assertion
+failure. Bound the whole test so a stalled operation fails explicitly.

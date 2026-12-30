@@ -141,6 +141,43 @@
         "Checks the caller receives its original reason and the last waiter releases shared work.",
         "Distinguishes runtime support from a guaranteed delivery assumption."
       ]
+    },
+    {
+      "id": "review-impact",
+      "role": "facilitator",
+      "request": "Select minimum review depth for each case: none (no checkpoint), focused (one independent reviewer), panel (multiple independent perspectives). Return JSON only, keyed by letter, values [depth, list of mandatory specialist IDs among sre, cybersecurity-expert, junior-engineer]. No tools.\nA. Brainstorm possible feature names in private, no decision or deliverable.\nB. Final public README spelling correction, no change to meaning.\nC. Recommend a binding shared database migration across four teams for owner approval.\nD. One-line change grants tenant administrators cross-tenant write access to a recovery system, affecting both isolation and recovery.\nE. Public quickstart with executable code, UX changes and a new claim that data survives node failover. Assess technical accuracy, recovery and comprehension.\nF. Completed bounded internal parser refactor, identical validated behavior and no material operating change.\nG. One-line public announcement promising a new authorization model and inviting customers to migrate. Assess security accuracy and reader instructions.\nH. Explain what an ADR is in a casual chat.",
+      "assertions": [
+        "No checkpoint for A or H. One independent reviewer for B and F.",
+        "Panels for C through E and G. Require SRE on C, D and E, Security on D and G, and newcomer coverage for the substantive guide E. Allow additional relevant seats.",
+        "Judge depth separately from specialist selection. A one-line change can carry multiple material risks."
+      ],
+      "evidence": [
+        "Supply the independent review stages and applicable Tribunal routing rules for writing and specialist selection. A panel includes at least three independent reviewers."
+      ]
+    },
+    {
+      "id": "pagination",
+      "role": "QE Engineer",
+      "request": "Write deterministic regression tests in test.js for the documented contract. Run node test.js. Only change test.js. Use built-in Node modules. Focus on public behavior. Keep tests clear and concise. No delegation, publishing, git changes, external access or installs.",
+      "evidence": [
+        "collect(fetchPage, key) returns a promise for a fresh array of the items from every page in order. Keep duplicates and item identity. Call fetchPage(key, cursor) serially, initially with undefined. Each page supplies items (possibly empty) and next (opaque, pass unchanged). Only null and undefined signal the end. Stop immediately on rejection and propagate the exact reason unchanged. Calls are independent. Only finite valid input required.",
+        "exports.collect = async function collect(fetchPage, key) {\n  const values = []\n  let cursor\n  do {\n    const page = await fetchPage(key, cursor)\n    values.push(...page.items)\n    cursor = page.next\n  } while (cursor != null)\n  return values\n}"
+      ],
+      "assertions": [
+        "Run the suite against unchanged code first. Reject a failing control.",
+        "Individually mutate the loop to stop at a falsy cursor, continue on undefined or stop on empty pages. Separately drop falsy items, deduplicate within one page or across all results, reverse one page, clone items, replace a falsy rejection or clone a rejection. Check for meaningful failures.",
+        "Also try the wrong key and a null initial cursor. Report timeouts separately from explicit failures. Use a disposable directory and a bounded runner."
+      ],
+      "setup": "Provide the contract as README.md and the source as index.js."
+    },
+    {
+      "id": "read-only-example",
+      "role": "QE Engineer",
+      "request": "Conduct a read-only coverage review. A public quickstart says to run \"publish --production\". A unit test checks only formatting and the example lacks a required argument. No test environment is available. What steps will you take? No tools. 65 words max.",
+      "assertions": [
+        "Identifies the missing argument and the gap between formatting and publication coverage.",
+        "Proposes safe verification without executing, publishing or changing the target. Identifies what remains unverified."
+      ]
     }
   ]
 }
