@@ -1,6 +1,6 @@
 ---
 name: concurrency-review
-description: Use when implementing or reviewing shared work, callbacks, cancellation, lock ordering, reentrancy or async cleanup. Skip sequential changes without shared state.
+description: Use when implementing or reviewing concurrent writers, stale completion, callbacks, cancellation, lock ordering, reentrancy or async cleanup. Skip sequential changes without shared state.
 license: Apache-2.0
 ---
 

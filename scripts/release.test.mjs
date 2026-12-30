@@ -26,6 +26,9 @@ const fixtureVersions = {
   'skills/kick-it-around': '0.0.0',
   'skills/many-hands': '0.0.0',
   'skills/validate-with-code': '0.0.0',
+  'skills/bug-detective': '0.0.0',
+  'skills/bye-bye-legacy': '0.0.0',
+  'skills/should-i-script-it': '0.0.0',
   'skills/once-bitten': '0.0.0',
   'skills/behavioral-testing': '0.0.0',
   'skills/concurrency-review': '0.0.0',
@@ -158,7 +161,7 @@ function initialMinor(name) {
   return ['project-blueprint', 'dont-overcomplicate-things'].includes(name) ? 2 : 1;
 }
 
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten', 'validate-with-code']) {
+for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten', 'validate-with-code', 'bug-detective', 'bye-bye-legacy', 'should-i-script-it']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
     const minor = initialMinor(name);

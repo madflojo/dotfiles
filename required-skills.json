@@ -2,6 +2,8 @@
   "required": {
     "./skills": [
       "behavioral-testing",
+      "bug-detective",
+      "bye-bye-legacy",
       "concurrency-review",
       "diagram-quality",
       "dont-overcomplicate-things",
@@ -19,6 +21,7 @@
       "repo-baseline-setup",
       "review-this",
       "session-analyzer",
+      "should-i-script-it",
       "technical-writing",
       "validate-with-code",
       "work-follow-up"

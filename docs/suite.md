@@ -51,6 +51,9 @@ Never copy private entries into shared instructions or release artifacts.
 | --- | --- | --- |
 | Understand a repo | Learn This Project | Baseline audit for setup gaps |
 | Design | Project Blueprint | Decision, NFR and concurrency guidance |
+| Investigate a failure | Bug Detective | Once Bitten for safe recovery |
+| Retire an interface | Bye Bye, Legacy | Blueprint for shared contracts |
+| Automate a check | Should I Script It? | Validate with Code for a trial |
 | Implement | Behavioral Testing | Go Style or frontend design |
 | Review | Review This | Tribunal at [review gates](../AGENTS-review.md) |
 | Deliver | Commit, PR and follow-up skills | Project maintenance tools |
@@ -108,3 +111,21 @@ owner, permitted action, completion evidence and recovery after a missed
 notification. Keep direct calls available. Use a schedule for genuinely
 time-based work or reconciliation when delivery can fail. A notification
 can wake a session. It cannot grant permission to act.
+
+## Test a route
+
+Run `node --test scripts/route-probes.test.mjs` from the repository root.
+The probes compare prompt vocabulary with each required local description
+before its first capitalized Skip clause. Two shared words are the minimum.
+A tie exposes a collision. The unrelated prompts should have no match.
+
+This is a smoke test for wording. Confirm changes in fresh sessions with
+unseen requests. Inspect the visible catalog and actual reads separately.
+Check task results and missed duties before comparing tokens. Include
+a no-skill control when measuring improvement. Keep plugins, hooks and
+model settings consistent within a comparison.
+
+Use [activity cases](../evals/engineering-activities.json) for model trials.
+Send only the prompt and shared instruction. Record which files the agent
+requested and score its answer against the expectation independently. Use
+fresh cases before drawing conclusions about transfer to unfamiliar tasks.

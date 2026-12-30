@@ -27,7 +27,11 @@ test('optional engineering routes resolve to independent skill packages', () => 
     'Significant tradeoff or uncertain design': 'engineering-decision',
     'A disputed claim a small experiment can settle': 'validate-with-code',
     'Operating targets or degraded behavior': 'non-functional-requirements',
-    'Shared work, cancellation or ordering hazards': 'concurrency-review',
+    'Requirements, feature verification or decision maps': 'project-blueprint',
+    'Unknown cause of a failure': 'bug-detective',
+    'Migrating callers or removing an old contract': 'bye-bye-legacy',
+    'Repeated manual work with a checkable result': 'should-i-script-it',
+    'Concurrent writers, cancellation or ordering hazards': 'concurrency-review',
     'New behavior, regression or weak assertions': 'behavioral-testing',
   };
   for (const [trigger, name] of Object.entries(routes)) {

@@ -1,6 +1,6 @@
 ---
 name: once-bitten
-description: Recover from a failed operation or distill recurring feedback into a durable improvement. Compare workflow skills only on explicit request. Skip unrelated edits and automatic memory updates.
+description: Recover from an interrupted operation, verify a repair and rerun a failed check safely or distill recurring feedback into a durable improvement. Compare workflow skills only on explicit request. Skip unrelated edits and automatic memory updates.
 license: Apache-2.0
 ---
 
@@ -13,8 +13,11 @@ First protect the work. Record the expected result, observed failure,
 revision and last confirmed side effect. Redact private data. Check the
 real destination before repeating a write. A timeout after creating a PR
 calls for a lookup by repository, branch and head. If uncertain, hold that
-action and continue unrelated work. Retry only a known transient failure
-when authorized, safe to repeat and bounded by existing limits.
+action and continue unrelated work. Retry an unchanged operation only
+for a known transient failure within existing limits. After repairing
+a deterministic cause such as a syntax error, rerun the failed check
+and verify the expected state. In both cases confirm authorization
+and safety before repeating any side effect.
 
 Separate the user's correction from your inference. Repeated attempts in
 one incident count once. Seek a second independent example before suggesting

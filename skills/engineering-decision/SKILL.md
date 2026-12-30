@@ -1,6 +1,6 @@
 ---
 name: engineering-decision
-description: Use when choosing between materially different designs, testing a disputed assumption, or deciding whether to record an architecture decision. Skip routine fixes and implementation of settled decisions.
+description: Use when comparing deep modules, domain boundaries or materially different designs, testing a disputed assumption, or deciding whether to record an architecture decision. Skip routine fixes and implementation of settled decisions.
 license: Apache-2.0
 ---
 
@@ -12,6 +12,24 @@ the current approach, smallest sufficient change and credible alternatives.
 Include operating cost, reversibility and the next plausible capability.
 Explain what evidence would change the choice. Separate hypothetical
 demand from commitments.
+
+## Model the domain before drawing a boundary
+
+Trace a normal operation and a failure using the consumer's terms.
+Name the identity, legal states, transitions, invariants and owner.
+Check those words against callers and stored data. Record a distinction
+where the same term means two things. A payment can be authorized
+without being settled.
+
+Compare the simplest direct call with a deep module, a small interface
+that hides substantial policy. What must each caller know or coordinate?
+Which change would require editing several callers? Prefer a boundary
+that keeps one invariant together without hiding material failure modes.
+
+For example, three callers might check stock and then decrement it.
+A reserve operation can own the atomic check and expose a clear sold-out
+result. Test competing reservations and repeated requests. A wrapper
+that still requires callers to coordinate both steps adds little.
 
 ## Resolve uncertainty cheaply
 

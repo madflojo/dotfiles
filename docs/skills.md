@@ -94,7 +94,7 @@ the manifest, package version file, and component release tag are authoritative.
 unreleased development baseline of `0.1.0`. Project Blueprint and Don’t
 Overcomplicate Things start at `0.2.0`. New engineering and workflow
 skills start at `0.1.0`. For Project Blueprint, Don’t Overcomplicate Things
-and the nine new skills, use `0.0.0` in the manifest and version file
+and the twelve new skills, use `0.0.0` in the manifest and version file
 until the first release. The configured initial version sets the first tag
 and avoids comparing against a tag that never existed.
 

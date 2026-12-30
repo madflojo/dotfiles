@@ -59,10 +59,21 @@ normal.
 Use installed guidance for the active question. Skip unrelated routes.
 Missing optional skills leave the workflow and required review intact.
 
+Read the narrowest matching skill before answering, including advice-only
+requests. Skip this list when no route fits. Expand only for a second
+question. A sequential pagination test needs behavioral testing. Load
+concurrency guidance only if operations overlap or share mutable state.
+Read Tribunal instructions at the applicable review checkpoint. Keep all
+required reviews and universal rules.
+
+- Requirements, feature verification or decision maps → `project-blueprint`.
+- Unknown cause of a failure → `bug-detective`.
+- Migrating callers or removing an old contract → `bye-bye-legacy`.
+- Repeated manual work with a checkable result → `should-i-script-it`.
 - Significant tradeoff or uncertain design → `engineering-decision`.
 - A disputed claim a small experiment can settle → `validate-with-code`.
 - Operating targets or degraded behavior → `non-functional-requirements`.
-- Shared work, cancellation or ordering hazards → `concurrency-review`.
+- Concurrent writers, cancellation or ordering hazards → `concurrency-review`.
 - New behavior, regression or weak assertions → `behavioral-testing`.
 
 ### Interactive workflows
@@ -74,7 +85,7 @@ engineering knowledge. Reviewer personas supply independent perspectives.
 - New repository or local workspace setup → `repo-baseline-setup`.
 - Open-ended exploration → `kick-it-around`.
 - Authorized crew coordination → `many-hands`.
-- Recovery or recurring corrections → `once-bitten`.
+- Safe reruns, recovery or recurring corrections → `once-bitten`.
 
 Only for explicit skill comparisons, use the dual-use reference in
 `once-bitten` when available. Run the primary workflow once.

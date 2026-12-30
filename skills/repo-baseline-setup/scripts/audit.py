@@ -65,6 +65,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="repository root")
     args = parser.parse_args()
+    args.root = args.root.resolve()
     if not args.root.is_dir():
         parser.error("supply an existing repository directory")
     print(json.dumps({key: inspect(args.root, key) for key in FILES}, indent=2))

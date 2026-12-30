@@ -128,9 +128,13 @@ test('audit sees conventional targets without executing either runner', t => {
   writeFileSync(at('Taskfile.yml'), 'tasks:\n  lint:\n    cmds: [touch ran]\n');
   writeFileSync(at('review.md'), 'Review the contract');
   writeFileSync(at('AGENTS.md'), '  ');
+  const snapshot = () => ['.github/dependabot.yaml', 'Makefile', 'Taskfile.yml', 'review.md', 'AGENTS.md']
+    .map(path => readFileSync(at(path)));
+  const contents = snapshot();
   const before = git('status', '--porcelain', '-uall');
   const result = audit(at);
   assert.deepEqual(result['AGENTS.md'], {state:'empty'});
+  assert.deepEqual(snapshot(), contents);
   assert.equal(result['review.md'].state, 'present');
   assert.equal(result.makefile.state, 'missing');
   assert.equal(result['REVIEW.md'].state, 'missing');
@@ -159,4 +163,18 @@ test('irrelevant long indentation does not stall the inventory', t => {
   mkdirSync(at('.github'));
   writeFileSync(at('.github/dependabot.yml'), ' '.repeat(500000) + 'x');
   assert.deepEqual(audit(at)['.github/dependabot.yml'].ecosystems, []);
+});
+
+test('audit follows an explicit root alias while skipping links inside it', t => {
+  const {at} = fixture(t);
+  mkdirSync(at('repo'));
+  symlinkSync('repo', at('alias'));
+  writeFileSync(at('repo/README.md'), 'read me');
+  symlinkSync('README.md', at('repo/AGENTS.md'));
+  symlinkSync('..', at('repo/.github'));
+  writeFileSync(at('dependabot.yml'), 'outside');
+  const result = audit(() => at('alias'));
+  assert.equal(result['README.md'].state, 'present');
+  assert.equal(result['AGENTS.md'].state, 'unchecked');
+  assert.equal(result['.github/dependabot.yml'].state, 'unchecked');
 });

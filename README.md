@@ -29,6 +29,9 @@ a replacement alongside an installed skill.
 | [repo-baseline-setup](skills/repo-baseline-setup/SKILL.md) | Bootstrap a repo and ignored local workspace |
 | [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
 | [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
+| [bug-detective](skills/bug-detective/SKILL.md) | Isolate the first wrong result |
+| [bye-bye-legacy](skills/bye-bye-legacy/SKILL.md) | Migrate callers and verify safe removal |
+| [should-i-script-it](skills/should-i-script-it/SKILL.md) | Decide which repeated checks to automate |
 | [once-bitten](skills/once-bitten/SKILL.md) | Recover safely and turn corrections into tests |
 | [validate-with-code](skills/validate-with-code/SKILL.md) | Test a disputed assumption before choosing a design |
 | [engineering-decision](skills/engineering-decision/SKILL.md) | Compare alternatives and preserve decision evidence |

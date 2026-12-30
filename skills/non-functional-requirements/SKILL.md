@@ -1,6 +1,6 @@
 ---
 name: non-functional-requirements
-description: Use when designing systems or changing latency, capacity, reliability, observability, maintainability, security or recovery. Skip cosmetic edits.
+description: Use when setting operating limits, checking measured thresholds, designing systems or changing latency, capacity, reliability, observability, maintainability, security or recovery. Skip cosmetic edits.
 license: Apache-2.0
 ---
 
@@ -34,3 +34,36 @@ repeating successful side effects.
 Capture the condition, measurable outcome, evidence, gap and ongoing owner.
 Distinguish planned checks from observed results. Preserve any required
 independent SRE and security reviews.
+
+## Check agreed numeric limits
+
+Prefer an existing project check. Otherwise use the bundled
+[limit checker](scripts/check_limits.py) with Python 3.9 or later.
+Set SKILL_DIR to the absolute directory containing this SKILL.md.
+Keep approved limits separate from observed values. Use exactly the same
+keys in both JSON files. Encode workload, metric and units in each key.
+
+For example, an owner might approve this limits.json file:
+
+```json
+{"peak_p99_ms":{"max":100},"recovery_jobs":{"min":12}}
+```
+
+A matching report.json contains measurements:
+
+```json
+{"peak_p99_ms":95,"recovery_jobs":12}
+```
+
+```sh
+python3 -I "$SKILL_DIR/scripts/check_limits.py" limits.json report.json
+```
+
+The command reads two local files. Each limit has one inclusive minimum
+or maximum. Exit 0 means all values met their bounds. Exit 1 lists breaches
+on standard error. Exit 2 indicates invalid input, including missing,
+extra or duplicate keys. The checker compares the supplied decimal values
+exactly. Each magnitude must be finite and no larger than Python's maximum
+finite float. Rounding before export can hide a breach. Keep the conditions and
+revision with the evidence. The checker cannot verify measurement quality,
+detect mislabeled units or decide whether an objective is appropriate.

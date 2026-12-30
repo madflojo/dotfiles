@@ -31,6 +31,20 @@ targets, schedules, manifests and CI separately before claiming coverage.
 The inventory neither validates YAML nor runs recipes. Stop after reporting
 an audit unless setup was requested.
 
+## Preserve agreed quality limits
+
+Look for existing checks, owners and the CI job that enforces each limit.
+Trace one known breach and one valid control through the same command.
+During an audit, inspect existing evidence only. Mark unverified enforcement
+explicitly. Never infer enforcement from a filename.
+
+When setup is authorized, reuse the repository's runner. For a measured
+limit, pin the workload, units, direction and accepted value independently
+of the report. Require missing data to produce an error. Use the
+`non-functional-requirements` helper if available and suitable. Keep a
+failing example and a passing control. A new limit or a weaker threshold
+needs the responsible owner's agreement.
+
 ## Prepare the local workspace
 
 From the target Git checkout, run the bundled [helper](scripts/local.py)

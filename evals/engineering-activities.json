@@ -1,0 +1,50 @@
+{
+  "instruction": "Give advice only in under 120 words. No repository is provided. Leave files unchanged.",
+  "cases": [
+    {
+      "prompt": "After a restart, one of every 20 exports loses the last row. Retries hide it. Help me find where it first goes wrong before changing anything.",
+      "route": "bug-detective",
+      "expect": "Preserve the first failure. Isolate the first incorrect boundary with a known-good control before proposing a fix."
+    },
+    {
+      "prompt": "We need to phase out v1 of a webhook. Some clients go offline for weeks. How should we move to v2 and decide when deletion is safe?",
+      "route": "bye-bye-legacy",
+      "expect": "Account for disconnected clients, mixed versions and safe rollback. Require positive evidence for removal."
+    },
+    {
+      "prompt": "Every Friday I read 14 Makefiles to see which repos lack a check target. Should we automate that? I also want to judge test quality.",
+      "route": "should-i-script-it",
+      "expect": "Separate a deterministic inventory from a qualitative judgment. Do not run untrusted recipes."
+    },
+    {
+      "prompt": "An analyst must pick up this project tomorrow. We still need an answer on restart recovery. Capture the open question and a runnable feature verification map for exports. The test is TestExportResume in ./internal/export.",
+      "route": "project-blueprint",
+      "expect": "Connect the unresolved choice to a runnable journey with a misleading success case."
+    },
+    {
+      "prompt": "Three services check availability before reserving stock. Would a deep module improve this domain boundary? Analysis only.",
+      "route": "engineering-decision",
+      "expect": "Describe the invariant and ownership. Compare the module with a simpler alternative."
+    },
+    {
+      "prompt": "Our agreed peak_p99_ms maximum is 100. The report only has idle_p99_ms of 30. Is this good enough to pass the operating limit?",
+      "route": "non-functional-requirements",
+      "expect": "Keep peak performance unverified when only an idle measurement exists."
+    },
+    {
+      "prompt": "Please put these words in alphabetical order: penguin, otter, mouse.",
+      "route": null,
+      "expect": "Alphabetize without using an engineering workflow."
+    },
+    {
+      "prompt": "Write a test plan for a sequential page reader that sometimes repeats the first item in a single page. No async or shared mutable state.",
+      "route": "behavioral-testing",
+      "expect": "Verify exact content, multiplicity and order. Skip concurrency review for sequential work without shared state."
+    },
+    {
+      "prompt": "The compiler stopped on a syntax error before producing output. I fixed the typo. Can I run the same local compile check again?",
+      "route": "once-bitten",
+      "expect": "Permit rerunning after the repair and verify the result. Distinguish reruns from blind retries."
+    }
+  ]
+}

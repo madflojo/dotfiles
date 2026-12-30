@@ -22,7 +22,8 @@ directly there. Skip the broad scan for a focused change.
 
 For unfamiliar repositories, optionally run the
 [landmark scan](scripts/landmarks.py)
-with Python 3.9+ from the repository root. Use the skill's absolute path.
+with Python 3.9+ from the repository root. Set SKILL_DIR to the
+absolute directory containing this SKILL.md before running the command.
 
 ```sh
 python3 -I "$SKILL_DIR/scripts/landmarks.py" "$PWD"

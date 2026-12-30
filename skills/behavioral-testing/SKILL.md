@@ -1,6 +1,6 @@
 ---
 name: behavioral-testing
-description: Use when adding behavior, reproducing a defect, reviewing coverage, or testing a public example. Skip formatting and edits with no behavioral effect.
+description: Use when adding behavior or regression tests, reproducing a defect, reviewing coverage, or testing a public example. Skip formatting and edits with no behavioral effect.
 license: Apache-2.0
 ---
 

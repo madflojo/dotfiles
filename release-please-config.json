@@ -199,6 +199,36 @@
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
       "bump-minor-pre-major": true
+    },
+    "skills/bug-detective": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "bug-detective",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/bye-bye-legacy": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "bye-bye-legacy",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/should-i-script-it": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "should-i-script-it",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
     }
   }
 }
