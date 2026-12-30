@@ -10,5 +10,9 @@
   "skills/session-analyzer": "0.2.0",
   "skills/technical-writing": "0.2.0",
   "skills/dont-overcomplicate-things": "0.0.0",
-  "skills/project-blueprint": "0.0.0"
+  "skills/project-blueprint": "0.0.0",
+  "skills/engineering-decision": "0.1.0",
+  "skills/behavioral-testing": "0.1.0",
+  "skills/concurrency-review": "0.1.0",
+  "skills/non-functional-requirements": "0.1.0"
 }

@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = file => readFileSync(file, 'utf8');
+const catalog = read('skills/engineering-tribunal/references/perspectives.md');
+const roles = [...catalog.matchAll(/^\| `([\w-]+)` \| ([^|]+) \|$/gm)];
+
+test('each canonical role has one complete, addressable brief', () => {
+  assert.equal(roles.length, 14);
+  assert.equal(new Set(roles.map(m => m[1])).size, roles.length);
+  for (const [, id, title] of roles) {
+    const sections = catalog.split('## ' + title + '\n');
+    assert.equal(sections.length, 2, title);
+    const brief = sections[1].split('\n## ')[0];
+    assert.ok(brief.includes('`' + id + '`'), id);
+    for (const field of ['Prefer', 'Reconsider', 'Evidence']) {
+      assert.ok(brief.includes('**' + field + '.** '), title + ' ' + field);
+    }
+  }
+});
+
+test('optional engineering routes resolve to independent skill packages', () => {
+  const policy = read('AGENTS.md');
+  const routes = {
+    'Significant tradeoff or uncertain design': 'engineering-decision',
+    'Operating targets or degraded behavior': 'non-functional-requirements',
+    'Shared work, cancellation or ordering hazards': 'concurrency-review',
+    'New behavior, regression or weak assertions': 'behavioral-testing',
+  };
+  for (const [trigger, name] of Object.entries(routes)) {
+    assert.ok(policy.includes(trigger + ' → `' + name + '`'), name);
+    assert.ok(read('skills/' + name + '/SKILL.md').includes('name: ' + name + '\n'));
+  }
+});

@@ -109,6 +109,46 @@
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
       "bump-minor-pre-major": true
+    },
+    "skills/engineering-decision": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "engineering-decision",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/behavioral-testing": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "behavioral-testing",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/concurrency-review": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "concurrency-review",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/non-functional-requirements": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "non-functional-requirements",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
     }
   }
 }

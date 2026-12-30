@@ -21,6 +21,10 @@ const fixtureVersions = {
   'skills/session-analyzer': '0.1.0',
   'skills/technical-writing': '0.1.0',
   'skills/dont-overcomplicate-things': '0.0.0',
+  'skills/engineering-decision': '0.1.0',
+  'skills/behavioral-testing': '0.1.0',
+  'skills/concurrency-review': '0.1.0',
+  'skills/non-functional-requirements': '0.1.0',
   'skills/project-blueprint': '0.0.0',
 };
 const boundary = 'a'.repeat(40);
@@ -142,7 +146,7 @@ test('a released package does not erase pending changes in unreleased packages',
   assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
 });
 
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint']) {
+for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
     const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;

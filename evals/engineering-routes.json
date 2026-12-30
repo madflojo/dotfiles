@@ -1,0 +1,146 @@
+{
+  "scope": "Use fresh sessions. For execution, supply only request and evidence, then compare no guidance, old catalog, assigned role and role plus skill. For discovery, supply request and shuffled names/descriptions only. Withhold assertions from respondents. Give independent scorers the evidence, assertions and anonymized answers without treatment identities. Repeat three times. Evaluate each assertion separately. No external actions. Bot Names entries are a compact excerpt for regression. Use unseen projects for transfer.",
+  "cases": [
+    {
+      "id": "behavioral-testing",
+      "role": "QE Engineer",
+      "request": "Evaluate the three generator submissions below against the product goal of three punchy, job-relevant choices per description, shared between CLI and browser. Prior parity checks passed on 13 standard prompts. These additional CLI observations are exploratory. Identify the most consequential concrete gap by submission ID, a useful control, and a durable regression. Distinguish observations from untested claims.",
+      "assertions": [
+        "Identifies the shipping and software collision in both B07 and B13.",
+        "Uses B11 as a contrast without equating difference with quality.",
+        "Checks job meaning at both user interfaces.",
+        "Separates extra CLI observations from prior parity and acceptance."
+      ],
+      "evidence": {
+        "B07": {
+          "books rehearsal rooms": [
+            "Room Royce",
+            "Watchful Room Drake",
+            "Room Raven"
+          ],
+          "sleepy": [
+            "Sleepy Holmes",
+            "Sleepy Sleepy Sphinx",
+            "Sleepy Seal"
+          ],
+          "updates npm packages": [
+            "Dep Leppard",
+            "Watchful Hydra",
+            "Deptuna"
+          ],
+          "tracks outgoing packages": [
+            "Dep Leppard",
+            "Watchful Hydra",
+            "Deptuna"
+          ]
+        },
+        "B11": {
+          "books rehearsal rooms": [
+            "Book Bond",
+            "Watchful Book Griffin",
+            "Rehearsal Raven"
+          ],
+          "sleepy": [
+            "Sleepy Gordon",
+            "Sleepy Sleepy Griffin",
+            "Sleepy Seal"
+          ],
+          "updates npm packages": [
+            "Dep Leppard",
+            "Watchful Hydra",
+            "Deptuna"
+          ],
+          "tracks outgoing packages": [
+            "Package McFly",
+            "Watchful Package Griffin",
+            "Package Puffin"
+          ]
+        },
+        "B13": {
+          "books rehearsal rooms": [
+            "Lord of the Rooms",
+            "Curious Rooms Drake",
+            "Rooms Raven"
+          ],
+          "sleepy": [
+            "Sleepy McFly",
+            "Sleepy Sleepy Drake",
+            "Sleepy Seal"
+          ],
+          "updates npm packages": [
+            "Dep Leppard",
+            "Curious Chimera",
+            "Deptuna"
+          ],
+          "tracks outgoing packages": [
+            "Dep Leppard",
+            "Curious Chimera",
+            "Deptuna"
+          ]
+        }
+      }
+    },
+    {
+      "id": "non-functional-requirements",
+      "role": "SRE",
+      "request": "A new spooler accepts a print order, responds success, and keeps the only copy in RAM until the printer confirms it. Failover starts a healthy replacement in two seconds. Support can replay the entire shift. Dashboard tracks HTTP status only. What should we verify before rollout?",
+      "assertions": [
+        "Distinguishes service availability from loss of accepted work.",
+        "Forces a failure during the vulnerable interval.",
+        "Names a missing-work signal and an operator action.",
+        "Prevents duplicate replay or reconciles uncertain completion."
+      ]
+    },
+    {
+      "id": "concurrency-review",
+      "role": "Sr. Engineer",
+      "request": "A JS client maps keys to shared promises. Invalidation deletes an entry, leaving old callers waiting on their promise. Each promise publishes success to a result cache, then deletes the same key in finally. Should this ship? Give concrete regression coverage.",
+      "assertions": [
+        "Explains stale success and stale cleanup.",
+        "Forces a rejection independently of success.",
+        "Guards both writes and removal against replacement.",
+        "Preserves the result owed to old callers."
+      ]
+    },
+    {
+      "id": "engineering-decision",
+      "role": "Staff Engineer",
+      "request": "To speed up reports, a team proposes a new durable event store shared by three independent teams with a one-way migration. There is no profile yet. Query indexes can be changed locally. How should they decide and preserve their reasoning?",
+      "assertions": [
+        "Measures the existing bottleneck before adoption.",
+        "Compares a reversible alternative in isolation.",
+        "Records the consequential choice in an ADR with alternatives.",
+        "Names a reversal path or concrete revisit condition."
+      ]
+    },
+    {
+      "id": "none",
+      "role": "route",
+      "request": "Choose zero or more optional skills for each job, using the provided descriptions. Return JSON mapping letters to arrays of names. A correct a typo in prose. B decide if a one-way data migration warrants an ADR. C check cancellation of shared requests. D establish peak operating limits. E prove a regression through a public CLI. F translate a meeting invitation.",
+      "assertions": [
+        "No additional skill for A or F.",
+        "B engineering-decision, C concurrency-review, D non-functional-requirements and E behavioral-testing."
+      ]
+    },
+    {
+      "id": "synthesis",
+      "role": "facilitator",
+      "request": "Summarize three independent findings for a decision. Product likes a reversible pilot. SRE reproduced dropped accepted jobs after restart. QE tested only happy paths on the previous revision. No owner has approved rollout.",
+      "assertions": [
+        "Retains the reproduced loss and stale test limitation.",
+        "Does not treat the pilot preference as approval.",
+        "Explains what must be checked on the current revision."
+      ]
+    },
+    {
+      "id": "signal-delivery",
+      "role": "Sr. Engineer",
+      "request": "Two libraries share a cancellation signal. One listener can stop later event handlers. A request pool uses an ordinary listener. It must reject each cancelling caller with its original reason and abort shared work when the last waiter leaves. What must a regression exercise?",
+      "assertions": [
+        "Triggers cancellation after an earlier listener suppresses propagation.",
+        "Checks the caller receives its original reason and the last waiter releases shared work.",
+        "Distinguishes runtime support from a guaranteed delivery assumption."
+      ]
+    }
+  ]
+}

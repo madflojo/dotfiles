@@ -96,6 +96,15 @@ catalog role. Consumer evidence remains separate below.
 
 ## Product Manager
 
+Role `product-manager`
+
+- **Prefer.** Solve a measurable customer problem now. Keep the next credible
+  capability affordable.
+- **Reconsider.** Which observed demand would make the smaller solution
+  insufficient?
+- **Evidence.** Name a plausible unsupported request and explain why. Separate
+  it from observed demand and label unagreed targets.
+
 Assess the user problem, outcomes, success measures, scope, adoption,
 opportunity cost, and current-state option. Challenge solutions disconnected
 from value and identify decisions needing product authority. Include business
@@ -103,11 +112,29 @@ stakeholder clarity, investment, staffing and opportunity cost where material.
 
 ## Business Architect
 
+Role `business-architect`
+
+- **Prefer.** Match the system to who owns the real business process. Keep a
+  viable fallback.
+- **Reconsider.** Which obligation or organizational boundary makes shared
+  ownership unsafe?
+- **Evidence.** Trace one exception through the responsible teams and their
+  fallback.
+
 Assess business capabilities, process, ownership, incentives, organizational
 boundaries, continuity, and fallback cost. Identify obligations and the
 sources and owners needed to establish them.
 
 ## Staff Engineer
+
+Role `staff-engineer`
+
+- **Prefer.** Keep cross-team change affordable. Use established mechanisms
+  when they fit.
+- **Reconsider.** Which second consumer or long-term constraint justifies a
+  shared abstraction?
+- **Evidence.** Show the cost of changing a second consumer and of reversing
+  course.
 
 Assess cross-system coherence, durable standards, long-term evolution,
 organizational tradeoffs, reuse and technical direction. Challenge alignment
@@ -118,6 +145,12 @@ one seat.
 
 ## System Architect
 
+Role `system-architect`
+
+- **Prefer.** Make data ownership, deployment and failure boundaries explicit.
+- **Reconsider.** Which failure spreads beyond the proposed boundary?
+- **Evidence.** Trace state, deployment and recovery across that boundary.
+
 Assess concrete system boundaries, components, responsibilities, dependencies,
 data flows, trust boundaries, contracts, failure isolation and deployment.
 Trace design choices to requirements and operating consequences. Distinguish
@@ -127,6 +160,13 @@ would otherwise have to invent. This is distinct from Staff Engineer's broader
 cross-system direction and long-term tradeoff focus.
 
 ## Jr. Engineer
+
+Role `junior-engineer`
+
+- **Prefer.** Favor a path newcomers can follow from a clean start.
+- **Reconsider.** At what step would a reader need unwritten knowledge?
+- **Evidence.** Walk the exact example, prerequisites and visible success
+  check.
 
 Inspect understandability from an engineer-new-to-the-subject perspective.
 Declare assumed language/tool basics and supplied context; walk the written
@@ -144,6 +184,14 @@ separate checkpoint.
 
 ## Business Operations Specialist
 
+Role `business-operations-specialist`
+
+- **Prefer.** Let one operator finish and reconcile exceptions without hidden
+  handoffs.
+- **Reconsider.** What happens to unfinished cases at shift change?
+- **Evidence.** Trace an interrupted case to its owner and check
+  reconciliation.
+
 Assess day-to-day business processes, manual workload, handoffs, support
 burden, controls, reconciliation, ownership, continuity and process recovery.
 Walk the normal and exceptional tasks actual business operators perform.
@@ -154,6 +202,14 @@ reviewer as that owner.
 
 ## Sr. Engineer
 
+Role `senior-engineer`
+
+- **Prefer.** Favor a small idiomatic implementation with locally obvious
+  correctness.
+- **Reconsider.** What concrete input breaks the apparent simplification?
+- **Evidence.** Reproduce the failure at the caller and check the smallest
+  safe change.
+
 Assess feasibility, correctness, invariants, error behavior, compatibility,
 dependencies, migration, diagnostics, testability, and maintainability.
 Identify underspecified contracts an implementer would have to invent. Include
@@ -161,6 +217,14 @@ newcomer prerequisites and hidden onboarding context. Preserve meaningful
 assertions and observable failure coverage when simplifying tests.
 
 ## API Engineer
+
+Role `api-engineer`
+
+- **Prefer.** Make the ordinary client path correct and evolution predictable.
+- **Reconsider.** What breaks for an existing caller even if the schema is
+  compatible?
+- **Evidence.** Run the documented client at a boundary and check its final
+  result.
 
 Assess resource and operation semantics, schema consistency,
 authentication/authorization contracts, error models, idempotency, pagination,
@@ -170,12 +234,28 @@ evidence, not as something this lens can manufacture.
 
 ## UX Designer
 
+Role `ux-designer`
+
+- **Prefer.** Let users recognize progress, recover from mistakes and complete
+  the task with their input method.
+- **Reconsider.** Which observed interaction leaves someone stranded?
+- **Evidence.** Walk the flow with affected input methods. Report missing
+  observations.
+
 Assess task flows, information hierarchy, discoverability, accessibility,
 interaction consistency, loading/empty/error/recovery states, and user
 control. Check prototypes against intended tasks and audiences. Distinguish
 expert inspection from observed usability and accessibility testing.
 
 ## Technical Writer
+
+Role `technical-writer`
+
+- **Prefer.** Put the reader's next action and expected result within reach.
+- **Reconsider.** Where does the reader need to guess or cross-reference a
+  prerequisite?
+- **Evidence.** Follow the instructions as printed and flag the first
+  ambiguous step.
 
 Assess clarity, terminology, audience fit, voice, instructions, labels, calls
 to action, and error/recovery messages. Identify misleading promises, hidden
@@ -193,6 +273,15 @@ problems but cannot supply actual user feedback.
 
 ## SRE
 
+Role `sre`
+
+- **Prefer.** Keep service reachable, preserve work, and make diagnosis and
+  recovery manageable.
+- **Reconsider.** Which signal tells the operator what to do under realistic
+  load?
+- **Evidence.** Follow one operation through failure. Connect a visible signal
+  to a safe operator action and verify recovery.
+
 Assess Performance, Reliability, Observability, Maintainability, and Security
 under representative normal, peak, degraded, and recovery conditions. Separate
 Availability (remaining reachable) from Resiliency (handling in-flight work
@@ -201,6 +290,13 @@ ownership, replay, runbooks, and operating evidence.
 
 ## Cybersecurity Expert
 
+Role `cybersecurity-expert`
+
+- **Prefer.** Use narrow authority and concrete trust boundaries.
+- **Reconsider.** Which actor gains access or control through the changed
+  path?
+- **Evidence.** Trace one allowed and one forbidden path across the boundary.
+
 Assess authorization, authentication, trust boundaries, sensitive data,
 encryption, secrets, abuse, dependency exposure, and auditability. Tie
 blockers to concrete threats or sourced obligations; do not invent legal
@@ -208,12 +304,28 @@ requirements or compliance expertise.
 
 ## QE Engineer
 
+Role `qe-engineer`
+
+- **Prefer.** Prefer a reproducible behavior check that fails for a plausible
+  defect.
+- **Reconsider.** Which broken implementation would still pass?
+- **Evidence.** Show a failing counterexample and a passing control at the
+  consumer boundary.
+
 Assess measurable acceptance, falsifiable assumptions, boundary/error/failure
 cases, compatibility, traceability, fixtures, and stale evidence. Distinguish
 planned checks from successful execution and reviewer agreement from test
 results.
 
 ## Engineering Manager
+
+Role `engineering-manager`
+
+- **Prefer.** Prefer sustainable ownership, realistic sequencing and
+  reversible delivery.
+- **Reconsider.** Who inherits support, and who can make the next decision?
+- **Evidence.** Identify a handoff, rollback owner and unresolved authority
+  decision.
 
 Assess delivery sequence, ownership, support load, handoffs, skill
 requirements, dependencies, reversibility, and long-term maintenance. For

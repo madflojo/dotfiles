@@ -16,6 +16,10 @@ Install individual skills or use the shared agent guidance below.
 | [learn-this-project](skills/learn-this-project/SKILL.md) | Explore a repository and explain how it works, with evidence |
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
 | [dont-overcomplicate-things](skills/dont-overcomplicate-things/SKILL.md) | Choose the simplest design that meets the consumer’s needs and explain when extra complexity is worthwhile |
+| [engineering-decision](skills/engineering-decision/SKILL.md) | Compare alternatives and preserve decision evidence |
+| [behavioral-testing](skills/behavioral-testing/SKILL.md) | Challenge weak tests at the public interface |
+| [concurrency-review](skills/concurrency-review/SKILL.md) | Trace competing owners, cancellation and cleanup |
+| [non-functional-requirements](skills/non-functional-requirements/SKILL.md) | Identify measurable operating requirements and evidence gaps |
 | [engineering-tribunal](skills/engineering-tribunal/SKILL.md) | Bring independent reviewers to consequential engineering decisions |
 | [diagram-quality](skills/diagram-quality/SKILL.md) | Make diagrams easier to follow while keeping them technically accurate |
 | [technical-writing](skills/technical-writing/SKILL.md) | Draft, edit, and review technical documentation, including ADRs, RFDs, PRDs, and architecture blueprints |

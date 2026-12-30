@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Loading and routing](#loading-and-routing)
+- [Engineering skill routes](#engineering-skill-routes)
 - [Universal rules](#universal-rules)
 - [Working style](AGENTS-working-style.md)
 - [Delivery workflow](AGENTS-workflow.md)
@@ -47,6 +48,20 @@ applicability.
 If required guidance is missing or unreadable, report the path and block
 dependent actions. Continue unaffected work. An absent optional local file is
 normal.
+
+## Engineering skill routes
+
+Use installed guidance for the active question. Skip unrelated routes.
+Missing optional skills leave the workflow and required review intact.
+
+- Significant tradeoff or uncertain design → `engineering-decision`.
+- Operating targets or degraded behavior → `non-functional-requirements`.
+- Shared work, cancellation or ordering hazards → `concurrency-review`.
+- New behavior, regression or weak assertions → `behavioral-testing`.
+
+These skills assist the author. Keep the independent review levels in
+[review](AGENTS-review.md). A routine edit needs no additional panel.
+Escalate when new risks require distinct perspectives.
 
 ## Universal rules
 
