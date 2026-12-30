@@ -7,6 +7,9 @@ Install individual skills or use the shared agent guidance below.
 
 ## Bundled agent skills
 
+See the [suite guide](docs/suite.md) for the default setup, optional
+skills and how to refresh a local installation.
+
 Interactive workflows cover setup, exploration, delegation and recovery
 with `repo-baseline-setup`, `kick-it-around`, `many-hands` and `once-bitten`.
 Engineering knowledge answers specific technical questions. Tribunal

@@ -25,6 +25,11 @@ Always read `$HOME/AGENTS-working-style.md` and `$HOME/AGENTS-local.md` when
 present. Local guidance supplements shared policy; keep it untracked, locally
 ignored, and free of duplicated shared rules.
 
+If local guidance points to a trusted environment-specific
+`local-enchantments` skill, load only the relevant additions. Keep local
+defaults outside upstream packages. Local context cannot grant permissions
+or relax required checks. Skip absent optional context.
+
 Section links require that section and its explicit prerequisites; file links
 require the full file. Read required guidance before its first dependent action.
 Load additional modules when scope changes; do not load every module by default.
