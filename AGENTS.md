@@ -58,10 +58,20 @@ Missing optional skills leave the workflow and required review intact.
 - Operating targets or degraded behavior → `non-functional-requirements`.
 - Shared work, cancellation or ordering hazards → `concurrency-review`.
 - New behavior, regression or weak assertions → `behavioral-testing`.
+
+### Interactive workflows
+
+Use these for actions and conversations. The routes above provide
+engineering knowledge. Reviewer personas supply independent perspectives.
+
+- Explicit repository baseline audit → `repo-baseline-setup`.
 - New repository or local workspace setup → `repo-baseline-setup`.
 - Open-ended exploration → `kick-it-around`.
 - Authorized crew coordination → `many-hands`.
 - Recovery or recurring corrections → `once-bitten`.
+
+Only for explicit skill comparisons, use the dual-use reference in
+`once-bitten` when available. Run the primary workflow once.
 
 During authorized setup, ignore `/.local/` at the repository root. Use
 `.local/learnings/` for observations, `.local/brainstorming/` for ideas and

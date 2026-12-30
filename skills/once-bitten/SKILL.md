@@ -1,10 +1,13 @@
 ---
 name: once-bitten
-description: Recover from a failed operation or distill recurring feedback into a durable improvement. Skip unrelated edits and automatic memory updates.
+description: Recover from a failed operation or distill recurring feedback into a durable improvement. Compare workflow skills only on explicit request. Skip unrelated edits and automatic memory updates.
 license: Apache-2.0
 ---
 
 # Once bitten, twice tested
+
+For explicit skill trials, use [dual use](references/dual-use.md) and
+skip the recovery steps unless there is an actual failure.
 
 First protect the work. Record the expected result, observed failure,
 revision and last confirmed side effect. Redact private data. Check the

@@ -11,6 +11,26 @@ remotes, existing build targets and sibling conventions. Respect existing
 choices. For an audit, return the gaps without editing. Only initialize Git
 if creating a repository is in scope. Never infer remote or release authority.
 
+## Audit without running project code
+
+Run the bundled [inventory](scripts/audit.py) with Python 3.9+ and an
+explicit repository root. Set SKILL_DIR to this skill's absolute directory.
+
+```sh
+python3 -I "$SKILL_DIR/scripts/audit.py" "$PWD"
+```
+
+Check the JSON for agent and review guidance, README, Dependabot and
+Make or Task entry points. Treat alternate paths as alternatives. Missing
+files are observations. Check which conventions actually apply. Empty
+files need inspection. Links, non-files, unreadable files and files over
+512 KiB are unchecked. Use a stable checkout.
+
+Target and ecosystem names are textual hints. Inspect includes, dynamic
+targets, schedules, manifests and CI separately before claiming coverage.
+The inventory neither validates YAML nor runs recipes. Stop after reporting
+an audit unless setup was requested.
+
 ## Prepare the local workspace
 
 From the target Git checkout, run the bundled [helper](scripts/local.py)
@@ -53,5 +73,5 @@ baseline work, within the requested scope.
    change protections or provision credentials as a side effect of setup.
 
 Verify from a clean checkout when possible. Report working commands,
-missing decisions and which checks were actually run. The helper handles
+missing decisions and which checks were actually run. The workspace helper handles
 only local workspace setup. Match the remaining work to the authorized scope.

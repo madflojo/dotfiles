@@ -7,6 +7,13 @@ Install individual skills or use the shared agent guidance below.
 
 ## Bundled agent skills
 
+Interactive workflows cover setup, exploration, delegation and recovery
+with `repo-baseline-setup`, `kick-it-around`, `many-hands` and `once-bitten`.
+Engineering knowledge answers specific technical questions. Tribunal
+personas define what reviewers value. Use the optional
+[comparison guide](skills/once-bitten/references/dual-use.md) to evaluate
+a replacement alongside an installed skill.
+
 | Skill | What it does |
 | --- | --- |
 | [fun-commit-msg](skills/fun-commit-msg/SKILL.md) | Write Conventional Commits and commit reviewed changes, with a little personality |

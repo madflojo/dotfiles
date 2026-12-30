@@ -113,3 +113,50 @@ test('preserves a staged deletion of the ignore file', t => {
   assert.throws(() => run('--apply'), /deleted/);
   assert.ok(!existsSync(at('.local')) && !existsSync(at('.gitignore')));
 });
+
+function audit(at) {
+  return JSON.parse(execFileSync('python3', [
+    '-I', resolve('skills/repo-baseline-setup/scripts/audit.py'), at('.')
+  ], { encoding: 'utf8', timeout: 5000 }));
+}
+
+test('audit sees conventional targets without executing either runner', t => {
+  const {at, git} = fixture(t);
+  mkdirSync(at('.github'));
+  writeFileSync(at('.github/dependabot.yaml'), 'version: 2\nupdates:\n  - package-ecosystem: "npm"\n');
+  writeFileSync(at('Makefile'), '$(shell touch ran)\nbuild test: deps\n\ttouch ran\n');
+  writeFileSync(at('Taskfile.yml'), 'tasks:\n  lint:\n    cmds: [touch ran]\n');
+  writeFileSync(at('review.md'), 'Review the contract');
+  writeFileSync(at('AGENTS.md'), '  ');
+  const before = git('status', '--porcelain', '-uall');
+  const result = audit(at);
+  assert.deepEqual(result['AGENTS.md'], {state:'empty'});
+  assert.equal(result['review.md'].state, 'present');
+  assert.equal(result.makefile.state, 'missing');
+  assert.equal(result['REVIEW.md'].state, 'missing');
+  assert.deepEqual(result.Makefile.targets, ['build','test']);
+  assert.deepEqual(result['Taskfile.yml'].targets, ['lint']);
+  assert.deepEqual(result['.github/dependabot.yaml'].ecosystems, ['npm']);
+  assert.equal(existsSync(at('ran')), false);
+  assert.equal(git('status', '--porcelain', '-uall'), before);
+});
+
+test('audit distinguishes missing paths from symlinks and directories', t => {
+  const {at} = fixture(t);
+  symlinkSync('.', at('.github'));
+  symlinkSync('missing', at('AGENTS.md'));
+  mkdirSync(at('Makefile'));
+  const report = audit(at);
+  assert.equal(report['.github/dependabot.yml'].state, 'unchecked');
+  assert.equal(report['AGENTS.md'].state, 'unchecked');
+  assert.equal(report.Makefile.state, 'unchecked');
+  assert.equal(report['REVIEW.md'].state, 'missing');
+  assert.equal(existsSync(at('.local')), false);
+});
+
+test('irrelevant long indentation does not stall the inventory', t => {
+  const {at} = fixture(t);
+  mkdirSync(at('.github'));
+  writeFileSync(at('.github/dependabot.yml'), ' '.repeat(500000) + 'x');
+  assert.deepEqual(audit(at)['.github/dependabot.yml'].ecosystems, []);
+});
