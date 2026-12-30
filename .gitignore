@@ -6,3 +6,4 @@ node_modules/
 /scheduled-prompts/blueprint-moving.md
 /scheduled-prompts/pr-follow-up.md
 /scheduled-prompts/session-sync.md
+/.local/

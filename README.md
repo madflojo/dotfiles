@@ -16,6 +16,10 @@ Install individual skills or use the shared agent guidance below.
 | [learn-this-project](skills/learn-this-project/SKILL.md) | Explore a repository and explain how it works, with evidence |
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
 | [dont-overcomplicate-things](skills/dont-overcomplicate-things/SKILL.md) | Choose the simplest design that meets the consumer’s needs and explain when extra complexity is worthwhile |
+| [repo-baseline-setup](skills/repo-baseline-setup/SKILL.md) | Bootstrap a repo and ignored local workspace |
+| [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
+| [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
+| [once-bitten](skills/once-bitten/SKILL.md) | Recover safely and turn corrections into tests |
 | [engineering-decision](skills/engineering-decision/SKILL.md) | Compare alternatives and preserve decision evidence |
 | [behavioral-testing](skills/behavioral-testing/SKILL.md) | Challenge weak tests at the public interface |
 | [concurrency-review](skills/concurrency-review/SKILL.md) | Trace competing owners, cancellation and cleanup |

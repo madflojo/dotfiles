@@ -58,6 +58,16 @@ Missing optional skills leave the workflow and required review intact.
 - Operating targets or degraded behavior → `non-functional-requirements`.
 - Shared work, cancellation or ordering hazards → `concurrency-review`.
 - New behavior, regression or weak assertions → `behavioral-testing`.
+- New repository or local workspace setup → `repo-baseline-setup`.
+- Open-ended exploration → `kick-it-around`.
+- Authorized crew coordination → `many-hands`.
+- Recovery or recurring corrections → `once-bitten`.
+
+During authorized setup, ignore `/.local/` at the repository root. Use
+`.local/learnings/` for observations, `.local/brainstorming/` for ideas and
+`.local/scratch/` for disposable work. Verify the paths are ignored before
+writing. Never hide tracked work, store secrets or depend on local notes for
+a clean build. Keep decisions and tests needed by others in shared files.
 
 These skills assist the author. Keep the independent review levels in
 [review](AGENTS-review.md). A routine edit needs no additional panel.

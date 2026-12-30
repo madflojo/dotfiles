@@ -149,6 +149,46 @@
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
       "bump-minor-pre-major": true
+    },
+    "skills/repo-baseline-setup": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "repo-baseline-setup",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/kick-it-around": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "kick-it-around",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/many-hands": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "many-hands",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
+    },
+    "skills/once-bitten": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "once-bitten",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
     }
   }
 }

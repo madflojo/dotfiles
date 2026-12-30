@@ -34,3 +34,15 @@ test('optional engineering routes resolve to independent skill packages', () => 
     assert.ok(read('skills/' + name + '/SKILL.md').includes('name: ' + name + '\n'));
   }
 });
+
+test('replacement routes keep their destinations without legacy prerequisites', () => {
+  const policy = read('AGENTS.md');
+  const modules = [policy, read('AGENTS-review.md'), read('AGENTS-workflow.md')].join('\n');
+  for (const name of ['repo-baseline-setup','kick-it-around','many-hands','once-bitten']) {
+    assert.ok(policy.includes('→ `' + name + '`'));
+    assert.ok(read('skills/' + name + '/SKILL.md').includes('name: ' + name + '\n'));
+  }
+  for (const old of ['self-improvement','self-healing','simplify-and-harden']) {
+    assert.ok(!modules.includes('`' + old + '`'));
+  }
+});

@@ -245,21 +245,22 @@ authorize implementation merge.
 
 ## Continuous improvement
 
-- Use `self-improvement` for corrections, outdated knowledge, missing
+- Use `once-bitten` when installed for corrections, outdated knowledge, missing
   capabilities, completed failures with reusable lessons, and better recurring
   approaches. Review relevant learnings before major work.
 - Write a durable learning only to an established ignored local learning store
   or when the user authorizes the write; otherwise report the candidate learning
   without creating unrelated files.
-- Use `self-healing` instead for an unexpected, task-blocking runtime or tool
+- Use the recovery path for an unexpected, task-blocking runtime or tool
   failure whose repair is within the authorized scope; do not invoke it for
-  expected negative tests or use it to broaden the task, and pass recurring
-  verified patterns to `self-improvement` afterward.
+  expected negative tests or use it to broaden the task, and verify recovery
+  before recording a reusable lesson.
 - Search existing learning entries before adding one, link or update related
   patterns instead of duplicating them, and never record secrets, credentials,
   personal data, or unrelated sensitive context.
 - Keep learnings concise and actionable. Promote recurring, broadly useful
-  patterns only when the skill's promotion threshold is met and the user has
+  patterns only after three occurrences across two or more distinct tasks
+  within 30 days, and only when the user has
   authorized the durable policy or memory change.
 
 ## External writes

@@ -38,3 +38,15 @@ Where valid, test falsy data and rejection reasons. Check identity when
 promised. For iterative calls, make the fake reject unexpected requests.
 If a test pauses work, always release it during cleanup, even on assertion
 failure. Bound the whole test so a stalled operation fails explicitly.
+
+## Progression and regression
+
+When a project stages planned capabilities, land functional examples early.
+Keep unimplemented cases visible as nonblocking progression tests. Record
+the expected failure and the work that will close it. Fail real regressions
+immediately. Never demote an existing failure to keep a build green.
+
+Pair the user journey with focused unit tests at tricky boundaries.
+After implementation, verify the example passes and catches the original
+defect in a disposable copy. Promote it into the blocking suite with the
+fix. Confirm CI actually runs it. Follow stricter repository rules.

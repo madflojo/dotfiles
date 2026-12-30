@@ -1,0 +1,33 @@
+---
+name: once-bitten
+description: Recover from a failed operation or distill recurring feedback into a durable improvement. Skip unrelated edits and automatic memory updates.
+license: Apache-2.0
+---
+
+# Once bitten, twice tested
+
+First protect the work. Record the expected result, observed failure,
+revision and last confirmed side effect. Redact private data. Check the
+real destination before repeating a write. A timeout after creating a PR
+calls for a lookup by repository, branch and head. If uncertain, hold that
+action and continue unrelated work. Retry only a known transient failure
+when authorized, safe to repeat and bounded by existing limits.
+
+Separate the user's correction from your inference. Repeated attempts in
+one incident count once. Seek a second independent example before suggesting
+a general rule. One serious defect can earn a local regression immediately.
+
+Prefer a type, fixture, test, lint rule or script when it can distinguish
+the mistake from a nearby valid case. Show both cases. If intent matters,
+keep a short rule with a counterexample. Check existing guidance before
+duplicating it. Preserve useful exceptions and retire stale advice only
+after verifying the replacement.
+
+Before promoting a pattern to shared instructions, require three
+occurrences across at least two tasks in 30 days and explicit approval.
+
+For authorized notes, use ignored `.local/learnings/` in the project.
+Include the symptom, cause, smallest fix, proof and limits. Keep durable
+tests tracked. Propose shared changes separately when outside scope.
+Read-only work stays read-only. Never install hooks, edit memory or change
+schedules implicitly.

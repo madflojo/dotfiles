@@ -108,3 +108,11 @@ consumer observes the outcome, including failure and recovery. Revisit the
 decision if evidence changes. Lead with the result, checks and uncertainty.
 For approval or consequential decisions, show the deciding tradeoff,
 accepted downside and what evidence would change the choice.
+
+## One last look
+
+Read the final diff against the request. Remove accidental layers. Trace
+a real failure from the consumer to recovery. Check that the runtime
+supports every new safeguard and that ordinary work can still complete.
+Keep meaningful tests and independent review. A typo fix does not need
+a retry service. Report unrelated risks separately.

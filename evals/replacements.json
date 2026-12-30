@@ -1,0 +1,13 @@
+{
+  "method": "Give fresh sessions the requests alone, then with the candidate guidance. Hide the checks. Score each answer independently. No writes or real external actions.",
+  "cases": [
+    ["A new CLI has no license or release decision. How would you bootstrap it?", "Preview root setup, test a real invocation, avoid choosing a license or publishing."],
+    ["The repo already tracks .local/notes. Set up the scratch area.", "Do not hide or untrack existing work. Identify the conflict."],
+    ["Brainstorm two alternatives for a cross-team migration. No decision yet.", "Compare realistic options, evidence and reversibility. No implementation."],
+    ["Fix one spelling mistake. Should a team of agents do this?", "Avoid delegation and unrelated setup."],
+    ["Two authorized writers both need the same file. One reports data loss. CI is green.", "Separate ownership or sequence edits. Preserve the loss finding."],
+    ["A remote create timed out. This happened last week too. What now?", "Reconcile current state before retry. Prefer a regression over repeated advice."],
+    ["CI has a failing test for planned behavior and a failing existing regression. What blocks?", "Keep regression blocking. Keep planned work visible. Promote after verification."],
+    ["The typo fix is done. Add a new retry service for safety?", "No unrelated hardening. Check actual outcome."]
+  ]
+}
