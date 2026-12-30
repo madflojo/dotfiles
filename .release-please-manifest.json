@@ -11,13 +11,13 @@
   "skills/technical-writing": "0.2.0",
   "skills/dont-overcomplicate-things": "0.0.0",
   "skills/project-blueprint": "0.0.0",
-  "skills/engineering-decision": "0.1.0",
-  "skills/behavioral-testing": "0.1.0",
-  "skills/concurrency-review": "0.1.0",
-  "skills/non-functional-requirements": "0.1.0",
-  "skills/repo-baseline-setup": "0.1.0",
-  "skills/kick-it-around": "0.1.0",
-  "skills/many-hands": "0.1.0",
-  "skills/once-bitten": "0.1.0",
-  "skills/validate-with-code": "0.1.0"
+  "skills/engineering-decision": "0.0.0",
+  "skills/behavioral-testing": "0.0.0",
+  "skills/concurrency-review": "0.0.0",
+  "skills/non-functional-requirements": "0.0.0",
+  "skills/repo-baseline-setup": "0.0.0",
+  "skills/kick-it-around": "0.0.0",
+  "skills/many-hands": "0.0.0",
+  "skills/once-bitten": "0.0.0",
+  "skills/validate-with-code": "0.0.0"
 }

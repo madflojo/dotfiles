@@ -15,7 +15,7 @@ demand from commitments.
 
 ## Resolve uncertainty cheaply
 
-When evidence could change the choice, use `validate-with-code` if
+When an experiment could change the choice, use `validate-with-code` if
 available. Otherwise prefer an existing test or read-only capability check.
 If still uncertain, stay within authorized access and compare the same
 synthetic inputs against a control in isolated scratch space. Check failure
@@ -26,9 +26,11 @@ disposable work you own. Keep normal review for anything that ships.
 ## Leave a useful record
 
 Use the project's decision policy. For a durable direction with material
-alternatives and expensive reversal, write an architecture decision record
-(ADR) in the established location. Link an existing decision when it already
-settles the question. For reversible local choices use the issue or change
+alternatives and expensive reversal, recommend an architecture decision
+record (ADR). For analysis only, keep the recommendation in the response.
+Write a file only when documentation changes are authorized. Link an
+existing decision when it already settles the question.
+For reversible local choices use the issue or change
 notes. Routine work needs no separate document.
 
 Record status and owner, context, options, evidence and gaps, choice and

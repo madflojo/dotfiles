@@ -92,9 +92,11 @@ the manifest, package version file, and component release tag are authoritative.
 `engineering-tribunal`, `material-design-m3`, `diagram-quality`,
 `work-follow-up`, `session-analyzer` and `technical-writing` start from an
 unreleased development baseline of `0.1.0`. Project Blueprint and Don’t
-Overcomplicate Things use the Release Please marker `0.0.0` until their first
-release. Both start at `0.2.0` so their changelogs skip the unpublished
-`0.1.0` tags.
+Overcomplicate Things start at `0.2.0`. New engineering and workflow
+skills start at `0.1.0`. For Project Blueprint, Don’t Overcomplicate Things
+and the nine new skills, use `0.0.0` in the manifest and version file
+until the first release. The configured initial version sets the first tag
+and avoids comparing against a tag that never existed.
 
 After the first release of each development skill, fixes
 bump the patch version and features or breaking changes bump the minor

@@ -6,8 +6,9 @@ a PR; discuss changes to skill identity or public behavior first.
 
 ## Checks
 
-Use Node 22 or later, GitHub CLI with `gh skill install` support, and Lychee
-0.24.2. The npm lockfile pins the JavaScript tools.
+Use Node 22 or later, Python 3.9 or later, GitHub CLI with
+`gh skill install` support, and Lychee 0.24.2.
+The npm lockfile pins the JavaScript tools.
 
 ```sh
 npm ci

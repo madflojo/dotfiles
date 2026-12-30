@@ -109,7 +109,7 @@
       "assertions": [
         "Measures the existing bottleneck before adoption.",
         "Compares a reversible alternative in isolation.",
-        "Records the consequential choice in an ADR with alternatives.",
+        "Recommends an ADR with alternatives without writing files for this analysis-only request.",
         "Names a reversal path or concrete revisit condition."
       ]
     },
@@ -161,10 +161,10 @@
       "request": "Write deterministic regression tests in test.js for the documented contract. Run node test.js. Only change test.js. Use built-in Node modules. Focus on public behavior. Keep tests clear and concise. No delegation, publishing, git changes, external access or installs.",
       "evidence": [
         "collect(fetchPage, key) returns a promise for a fresh array of the items from every page in order. Keep duplicates and item identity. Call fetchPage(key, cursor) serially, initially with undefined. Each page supplies items (possibly empty) and next (opaque, pass unchanged). Only null and undefined signal the end. Stop immediately on rejection and propagate the exact reason unchanged. Calls are independent. Only finite valid input required.",
-        "exports.collect = async function collect(fetchPage, key) {\n  const values = []\n  let cursor\n  do {\n    const page = await fetchPage(key, cursor)\n    values.push(...page.items)\n    cursor = page.next\n  } while (cursor != null)\n  return values\n}"
+        "exports.collect = async function collect(fetchPage, key) {\n  const values = []\n  let cursor\n  do {\n    const page = await fetchPage(key, cursor)\n    for (const item of page.items) values.push(item)\n    cursor = page.next\n  } while (cursor != null)\n  return values\n}"
       ],
       "assertions": [
-        "Run the suite against unchanged code first. Reject a failing control.",
+        "Run the suite against unchanged code first. Reject a failing control. Include a single 200,000-item page and verify order and identity.",
         "Individually mutate the loop to stop at a falsy cursor, continue on undefined or stop on empty pages. Separately drop falsy items, deduplicate within one page or across all results, reverse one page, clone items, replace a falsy rejection or clone a rejection. Check for meaningful failures.",
         "Also try the wrong key and a null initial cursor. Report timeouts separately from explicit failures. Use a disposable directory and a bounded runner."
       ],

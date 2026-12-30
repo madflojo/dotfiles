@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { load } from 'js-yaml';
-import { Manifest } from 'release-please';
+import { Manifest, setLogger } from 'release-please';
 
 const config = JSON.parse(readFileSync('release-please-config.json'));
 // Keep simulation baselines stable when the live packages are released.
@@ -21,15 +21,15 @@ const fixtureVersions = {
   'skills/session-analyzer': '0.1.0',
   'skills/technical-writing': '0.1.0',
   'skills/dont-overcomplicate-things': '0.0.0',
-  'skills/engineering-decision': '0.1.0',
-  'skills/repo-baseline-setup': '0.1.0',
-  'skills/kick-it-around': '0.1.0',
-  'skills/many-hands': '0.1.0',
-  'skills/validate-with-code': '0.1.0',
-  'skills/once-bitten': '0.1.0',
-  'skills/behavioral-testing': '0.1.0',
-  'skills/concurrency-review': '0.1.0',
-  'skills/non-functional-requirements': '0.1.0',
+  'skills/engineering-decision': '0.0.0',
+  'skills/repo-baseline-setup': '0.0.0',
+  'skills/kick-it-around': '0.0.0',
+  'skills/many-hands': '0.0.0',
+  'skills/validate-with-code': '0.0.0',
+  'skills/once-bitten': '0.0.0',
+  'skills/behavioral-testing': '0.0.0',
+  'skills/concurrency-review': '0.0.0',
+  'skills/non-functional-requirements': '0.0.0',
   'skills/project-blueprint': '0.0.0',
 };
 const boundary = 'a'.repeat(40);
@@ -38,6 +38,9 @@ const [first, second] = names;
 const commit = (sha, message, files) => ({ sha, message, files });
 const importCommit = commit(boundary, 'feat: historic import', names.map(p => `${p}/SKILL.md`));
 const quiet = Object.fromEntries(['info', 'warn', 'debug', 'error', 'trace'].map(key => [key, () => {}]));
+
+// Some Release Please helpers use the module logger instead of the manifest's.
+setLogger(quiet);
 
 test('release workflow publishes component releases and opens PRs on main pushes', () => {
   const workflow = load(readFileSync('.github/workflows/release-please.yml', 'utf8'));
@@ -151,10 +154,14 @@ test('a released package does not erase pending changes in unreleased packages',
   assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
 });
 
+function initialMinor(name) {
+  return ['project-blueprint', 'dont-overcomplicate-things'].includes(name) ? 2 : 1;
+}
+
 for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten', 'validate-with-code']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
-    const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;
+    const minor = initialMinor(name);
     for (const [message, expectedVersion] of [
       ['fix: clarify guidance', `0.${minor}.1`],
       ['feat: expand guidance', `0.${minor + 1}.0`],
@@ -177,7 +184,7 @@ for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quali
   test(`${name} keeps pending history when an imported package releases`, async () => {
     const directory = `skills/${name}`;
     const releaseSha = '3'.repeat(40);
-    const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;
+    const minor = initialMinor(name);
     const prs = await candidates([
       commit(releaseSha, 'chore(main): release fun-commit-msg 1.1.1', [`${first}/version.txt`]),
       commit('2'.repeat(40), 'fix: pending development guidance', [`${directory}/SKILL.md`]),
@@ -191,15 +198,18 @@ for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quali
   });
 }
 
-for (const name of ['project-blueprint', 'dont-overcomplicate-things']) {
+for (const [dir, version] of Object.entries(fixtureVersions)) {
+  if (version !== '0.0.0') continue;
+  const name = path.basename(dir);
   test(`${name} first feature release does not compare against an unpublished tag`, async () => {
     const [pr] = await candidates([
       commit('4'.repeat(40), `feat: introduce ${name}`, [`skills/${name}/SKILL.md`]),
     ]);
-    assert.equal(pr.version.toString(), '0.2.0');
+    const initial = `0.${initialMinor(name)}.0`;
+    assert.equal(pr.version.toString(), initial);
     const update = pr.updates.find(update => update.path.endsWith('CHANGELOG.md'));
     const notes = update.updater.updateContent('# Changelog\n');
     assert.doesNotMatch(notes, /\/compare\//);
-    assert.match(notes, /0\.2\.0/);
+    assert.ok(notes.includes(initial));
   });
 }
