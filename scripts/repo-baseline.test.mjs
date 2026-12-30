@@ -59,6 +59,25 @@ test('refuses tracked content without hiding it', t => {
   assert.throws(() => run('--apply'), /tracked/);
   assert.ok(!existsSync(at('.gitignore')));
 });
+test('refuses case variants of tracked local content before writing', t => {
+  const {at, git, run} = fixture(t);
+  git('config', 'core.ignoreCase', 'true');
+  mkdirSync(at('.LOCAL'));
+  writeFileSync(at('.LOCAL/data'), 'keep');
+  git('add', '-f', '.LOCAL/data');
+  const input = 'build/\n';
+  writeFileSync(at('.gitignore'), input);
+
+  assert.throws(() => run('--apply'), /tracked/);
+  assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
+  assert.equal(readFileSync(at('.LOCAL/data'), 'utf8'), 'keep');
+  assert.equal(git('ls-files').trim(), '.LOCAL/data');
+  for (const folder of ['learnings', 'brainstorming', 'scratch']) {
+    assert.ok(!existsSync(at('.LOCAL/' + folder)));
+    assert.ok(!existsSync(at('.local/' + folder)));
+  }
+});
+
 test('reports contradictory rules without rewriting user intent', t => {
   const {at, run} = fixture(t);
   const input = '/.local/\n!/.local/\n';
@@ -66,6 +85,24 @@ test('reports contradictory rules without rewriting user intent', t => {
   assert.throws(() => run('--apply'), /conflict/);
   assert.equal(readFileSync(at('.gitignore'),'utf8'), input);
   assert.ok(!existsSync(at('.local')));
+});
+
+test('preserves an explicit uppercase workspace exception', t => {
+  const {at, git, run} = fixture(t);
+  git('config', 'core.ignoreCase', 'true');
+  const input = '!/.LOCAL/\n';
+  writeFileSync(at('.gitignore'), input);
+  mkdirSync(at('.local'));
+  writeFileSync(at('.local/data'), 'keep');
+
+  const status = () => git('status', '--porcelain', '--untracked-files=all');
+  const before = status();
+  assert.match(before, /[.]local[/]data/);
+  assert.throws(() => run('--apply'), /conflict/);
+  assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
+  assert.equal(readFileSync(at('.local/data'), 'utf8'), 'keep');
+  assert.equal(status(), before);
+  assert.ok(!existsSync(at('.local/scratch')));
 });
 
 test('does not append through a hard link', t => {

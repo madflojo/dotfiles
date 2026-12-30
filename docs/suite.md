@@ -114,7 +114,8 @@ can wake a session. It cannot grant permission to act.
 
 ## Test a route
 
-Run `node --test scripts/route-probes.test.mjs` from the repository root.
+From the repository root, run `npm ci` to install the test dependencies.
+Then run `node --test scripts/route-probes.test.mjs`.
 The probes compare prompt vocabulary with each required local description
 before its first capitalized Skip clause. Two shared words are the minimum.
 A tie exposes a collision. The unrelated prompts should have no match.

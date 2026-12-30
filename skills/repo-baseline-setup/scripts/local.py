@@ -19,7 +19,8 @@ def setup(apply):
             raise SystemExit(f"refusing symlink: {path}")
         if path.exists() and not (path.is_file() if path == ignore else path.is_dir()):
             raise SystemExit(f"unexpected path type: {path}")
-    if git("-C", root, "ls-files", "--", ".local"):
+    # Case variants can share the same directory on supported filesystems.
+    if git("-C", root, "ls-files", "--", ":(top,icase).local"):
         raise SystemExit("tracked .local content needs review")
     if git("-C", root, "ls-files", "-u", "--", ".gitignore"):
         raise SystemExit("resolve .gitignore conflict first")
@@ -31,7 +32,8 @@ def setup(apply):
         raise SystemExit("refusing to restore a deleted .gitignore")
     data = ignore.read_bytes() if ignore.exists() else b""
     lines = data.splitlines()
-    if any(line.startswith(b"!") and b".local" in line[1:].split(b"/") for line in lines):
+    if any(line.startswith(b"!") and b".local" in line[1:].lower().split(b"/")
+           for line in lines):
         raise SystemExit("conflicting .local exception in .gitignore")
     append = b"/.local/" not in lines
     if append and ignore.exists() and ignore.stat().st_nlink > 1:

@@ -57,7 +57,10 @@ python3 "$SKILL_DIR/scripts/local.py" --apply
 
 The first command previews. Use the second only for authorized setup.
 It appends `/.local/` when absent and prepares three ignored directories.
-Stop on conflicts or tracked notes. Never untrack someone else's files.
+Stop on tracked notes under any capitalization of `.local` or on an
+explicit `.local` exception. Before applying, review any wildcard
+exceptions that should keep local files visible. Never untrack someone
+else's files.
 Inspect the resulting status and ignore rule. Keep secrets out of notes.
 
 - `.local/learnings/` holds observed surprises, evidence and exceptions.

@@ -20,9 +20,9 @@ would justify testing that distinction before building another client.
 
 When a cheap experiment could reverse the answer, state the deciding result
 first. Use disposable scratch space and safe data only within scope. Leave
-unresolved choices visible. For work spanning sessions, link each open
-decision to its owner and evidence. Record settled consequential decisions
-in the project's shared design record. Keep tentative notes local.
+unresolved choices visible and name the owner and evidence for each. Summarize
+settled decisions in the conversation. Write a shared design record or local
+notes only when the user or project workflow authorizes that write.
 
 Follow required proposal review. A brainstorm grants no build authority.
 When implementation is already authorized, continue independent work
