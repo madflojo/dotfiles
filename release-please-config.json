@@ -189,6 +189,16 @@
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
       "bump-minor-pre-major": true
+    },
+    "skills/validate-with-code": {
+      "initial-version": "0.1.0",
+      "release-type": "simple",
+      "component": "validate-with-code",
+      "include-component-in-tag": true,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "version-file": "version.txt",
+      "bump-minor-pre-major": true
     }
   }
 }

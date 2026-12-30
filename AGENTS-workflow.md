@@ -219,6 +219,16 @@ authorize implementation merge.
 
 ## Skill maintenance
 
+When using `skill-creator` or `skill-authoring`, apply this dotfiles
+guidance alongside [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
+Start with real failures. Write a positive case, a near miss and an
+exception before expanding instructions. Put the trigger and exclusions
+in the description. Load examples and scripts only on the relevant route.
+Test discovery separately from behavior with guidance supplied. Preserve
+useful exceptions and compare held-out outcomes before optimizing tokens.
+Use this repository's checks. Keep upstream CI and installation steps
+scoped to the projects that require them.
+
 - If a named skill is missing at a remembered path, check the current skill
   catalog and installed-source inventory once before declaring it unavailable.
   Use the current maintained installation; do not restore duplicate copies to

@@ -25,6 +25,7 @@ test('optional engineering routes resolve to independent skill packages', () => 
   const policy = read('AGENTS.md');
   const routes = {
     'Significant tradeoff or uncertain design': 'engineering-decision',
+    'A disputed claim a small experiment can settle': 'validate-with-code',
     'Operating targets or degraded behavior': 'non-functional-requirements',
     'Shared work, cancellation or ordering hazards': 'concurrency-review',
     'New behavior, regression or weak assertions': 'behavioral-testing',

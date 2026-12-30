@@ -15,19 +15,13 @@ demand from commitments.
 
 ## Resolve uncertainty cheaply
 
-If measurement can change the answer, define the deciding observation
-first. Prefer an existing test or a small read-only capability check.
-For a scratch implementation, isolate the work, use synthetic data and
-compare the same inputs, workload and failure path against a control.
-Stay within authorized access. Avoid external writes, credentials and
-production state. Record the command, versions, results and limitations.
-Discard only disposable work you own. Production changes follow normal
-implementation and review.
-
-For example, before adding a queue to absorb bursts, replay the same burst
-with the current worker and a bounded buffer. Compare wait time, rejected
-work and restart behavior. If both meet the agreed constraints, explain
-what extra operating work the queue would introduce.
+When evidence could change the choice, use `validate-with-code` if
+available. Otherwise prefer an existing test or read-only capability check.
+If still uncertain, stay within authorized access and compare the same
+synthetic inputs against a control in isolated scratch space. Check failure
+behavior and setup cost. Avoid secrets, external writes and production
+state. Record commands, versions, results and limitations. Remove only
+disposable work you own. Keep normal review for anything that ships.
 
 ## Leave a useful record
 

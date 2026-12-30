@@ -30,6 +30,7 @@ a replacement alongside an installed skill.
 | [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
 | [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
 | [once-bitten](skills/once-bitten/SKILL.md) | Recover safely and turn corrections into tests |
+| [validate-with-code](skills/validate-with-code/SKILL.md) | Test a disputed assumption before choosing a design |
 | [engineering-decision](skills/engineering-decision/SKILL.md) | Compare alternatives and preserve decision evidence |
 | [behavioral-testing](skills/behavioral-testing/SKILL.md) | Challenge weak tests at the public interface |
 | [concurrency-review](skills/concurrency-review/SKILL.md) | Trace competing owners, cancellation and cleanup |

@@ -25,6 +25,7 @@ const fixtureVersions = {
   'skills/repo-baseline-setup': '0.1.0',
   'skills/kick-it-around': '0.1.0',
   'skills/many-hands': '0.1.0',
+  'skills/validate-with-code': '0.1.0',
   'skills/once-bitten': '0.1.0',
   'skills/behavioral-testing': '0.1.0',
   'skills/concurrency-review': '0.1.0',
@@ -150,7 +151,7 @@ test('a released package does not erase pending changes in unreleased packages',
   assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
 });
 
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten']) {
+for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten', 'validate-with-code']) {
   test(`${name} releases independently and remains pre-major while being refined`, async () => {
     const directory = `skills/${name}`;
     const minor = fixtureVersions[directory] === '0.0.0' ? 2 : 1;

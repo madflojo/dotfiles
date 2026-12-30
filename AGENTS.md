@@ -60,6 +60,7 @@ Use installed guidance for the active question. Skip unrelated routes.
 Missing optional skills leave the workflow and required review intact.
 
 - Significant tradeoff or uncertain design → `engineering-decision`.
+- A disputed claim a small experiment can settle → `validate-with-code`.
 - Operating targets or degraded behavior → `non-functional-requirements`.
 - Shared work, cancellation or ordering hazards → `concurrency-review`.
 - New behavior, regression or weak assertions → `behavioral-testing`.
