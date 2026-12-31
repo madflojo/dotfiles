@@ -18,15 +18,19 @@ test('required skills cover every package once and keep trials optional', () => 
 });
 
 test('every required skill has a representative evaluation case', () => {
-  const required = Object.values(read('required-skills.json').required).flat();
+  const { './skills': local, ...external } = read('required-skills.json').required;
   const catalog = read('evals/required-skills.json');
   assert.deepEqual(catalog.localCasePaths.toSorted(),
-    skillNames().map(name => `skills/${name}/evals/coverage.json`));
-  const cases = [
-    ...catalog.localCasePaths.flatMap(path => read(path).cases),
-    ...catalog.externalCases,
-  ];
-  assert.deepEqual(cases.map(item => item.skill).sort(), required.sort());
+    local.toSorted().map(name => `skills/${name}/evals/coverage.json`));
+  const localCases = catalog.localCasePaths.flatMap(path => {
+    const [, name] = path.split('/');
+    const { cases } = read(path);
+    assert(cases.length > 0 && cases.every(item => item.skill === name), path);
+    return cases;
+  });
+  const cases = [...localCases, ...catalog.externalCases];
+  assert.deepEqual(catalog.externalCases.map(item => item.skill).sort(),
+    Object.values(external).flat().sort());
   for (const item of cases) {
     assert.ok(item.request.trim(), item.skill);
     assert.ok(item.criterion.trim(), item.skill);

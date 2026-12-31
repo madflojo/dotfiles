@@ -9,6 +9,13 @@
 - [Revisit old assumptions](#revisit-old-assumptions)
 - [Check that a test can catch the mistake](#check-that-a-test-can-catch-the-mistake)
 
+Before writing a helper, check the standard library, nearby project code and
+dependencies already in use. Compare their contracts. Add a dependency only
+when it earns its upkeep.
+
+If the change stores, shares or publishes data, crosses an I/O boundary, or
+has a tight resource budget, read [ownership and effects](ownership-effects.md).
+
 ## Decide what belongs in the change
 
 If working code looks odd, read the tests and check the expectations against

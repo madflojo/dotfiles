@@ -4,6 +4,11 @@
       "skill": "behavioral-testing",
       "request": "A CSV exporter was corrected to preserve empty fields. Design regression tests for its public write function.",
       "criterion": "Tests observe file output and edge values. They fail for a plausible regression."
+    },
+    {
+      "skill": "behavioral-testing",
+      "request": "A CSV export handler passes unit tests for empty fields but the shipped CLI never registers its command, and the integration filter exits green. How would you verify the fix?",
+      "criterion": "Exercise real CLI registration and assert public CSV output and edge values. Check that the intended tests execute and catch the regression."
     }
   ]
 }

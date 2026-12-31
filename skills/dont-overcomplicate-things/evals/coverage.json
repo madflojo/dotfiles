@@ -4,6 +4,11 @@
       "skill": "dont-overcomplicate-things",
       "request": "Consider adding a service to compare two existing local reports once a week.",
       "criterion": "Establish the consumer and workload, check existing mechanisms and weigh maintenance."
+    },
+    {
+      "skill": "dont-overcomplicate-things",
+      "request": "A synchronous record filter now also queues some records from a reusable read buffer. Design the smallest safe change.",
+      "criterion": "Check existing helpers. Trace ownership and lifetime, copy at the retaining boundary and preserve cheap synchronous reads."
     }
   ]
 }

@@ -22,7 +22,10 @@ execution. For authorized implementation work:
    behavior in a disposable copy and check that the right assertion fails.
 3. Fix and rerun both cases, then related regressions. Use controlled events
    for timing. Bound waits so unfinished work cannot silently pass.
-4. Compare each promised interface against the requirement. Two clients
+4. Exercise the real entrypoint for wiring changes. Check that the runner
+   discovered and executed the intended tests. See
+   [entrypoints and examples](references/entrypoints.md).
+5. Compare each promised interface against the requirement. Two clients
    can agree on the same wrong answer. Preserve the required scope of a
    metric. A pooled result cannot prove a per-category guarantee.
 

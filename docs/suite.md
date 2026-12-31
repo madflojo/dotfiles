@@ -88,6 +88,12 @@ Never copy private entries into shared instructions or release artifacts.
 | Operate | Non-functional requirements | Telemetry, Redis or Postgres |
 | Improve | Session Analyzer, Once Bitten | Paired trials |
 
+For implementation, start with the
+[coding guidance](../skills/dont-overcomplicate-things/references/writing-code.md).
+Follow its ownership and effects reference when data outlives a call, work
+can fail partway, or resource limits affect the design. For public entrypoint
+changes, check [wiring and discovery](../skills/behavioral-testing/references/entrypoints.md).
+
 Keep external tools available for specialized checks. A minimal install
 loses automatic discovery of those checks and the comparison workflows.
 It also omits marketing, contract and reporting templates. Verify actual
@@ -167,3 +173,9 @@ The suite tests verify that every required skill has a case.
 Send only the prompt and shared instruction. Record which files the agent
 requested and score its answer against the expectation independently. Use
 fresh cases before drawing conclusions about transfer to unfamiliar tasks.
+
+## Coding guidance sources
+
+The ownership, capability and verification guidance draws on the
+[Blood skill and references](https://github.com/anomalyco/blood/tree/28be0190c321b4931529a9ff4384b8f5f8667dcd/skills/blood).
+The guidance uses local language conventions and tooling.
