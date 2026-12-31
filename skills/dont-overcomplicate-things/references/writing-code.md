@@ -10,8 +10,10 @@
 - [Check that a test can catch the mistake](#check-that-a-test-can-catch-the-mistake)
 
 Before writing a helper, check the standard library, nearby project code and
-dependencies already in use. Compare their contracts. Add a dependency only
-when it earns its upkeep.
+dependencies already in use. Compare their contracts. Add a helper only if
+it removes meaningful repetition, expresses a reusable boundary or makes an
+important behavior testable. Explain why existing code falls short. Add a
+dependency only when it earns its upkeep.
 
 If the change stores, shares or publishes data, crosses an I/O boundary, or
 has a tight resource budget, read [ownership and effects](ownership-effects.md).
@@ -45,6 +47,10 @@ Extract a helper when its name and contract explain enough to understand
 the call. Keep a short sequence together if readers would have to follow
 mutable state through several helpers to see why it works.
 
+Use idiomatic formatting and blank lines to show related steps. Keep helpers
+private until another consumer needs them. Make a private boundary's inputs,
+effects and errors clear where readers would otherwise have to infer them.
+
 Suppose a service is retiring one of two message formats. Keep each format’s
 setup and expectations easy to delete. Share the transport fixture if both
 formats use it the same way. For several errors from one database operation
@@ -69,6 +75,11 @@ be broken, check how that state could arise before adding a fallback. Choose
 recovery, reporting or an assertion according to the system’s obligations.
 
 ## Look one call earlier
+
+Give each effective default or supported-version rule one authoritative
+owner. Derive or validate dependent values from it. A deployment pin can
+record a chosen version separately from a compatibility range when both
+purposes are explicit.
 
 A parser already knows which token is an option. Carry that fact forward.
 If a library leaks a private marker for an omitted value, check whether the

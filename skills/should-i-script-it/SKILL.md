@@ -8,7 +8,9 @@ license: Apache-2.0
 
 Show two real examples of the repeated work, or one costly failure worth
 preventing. Identify the exact input, output, acceptable variation and
-who maintains the rule. Keep decisions about intent with a person.
+who maintains the rule. Script the repeatable steps with checkable results.
+Keep interpretation and tradeoffs with the agent or person doing the work.
+Keep approval with the authorized owner.
 
 1. Try the existing command, type, test, schema or linter first. Put a
    shared invariant beside the code that owns it. Use a skill helper for
@@ -25,6 +27,8 @@ who maintains the rule. Keep decisions about intent with a person.
    fixture. Document invocation, failure behavior, owner and when to
    retire the rule. Ask for any missing authority before changing CI.
 
-A baseline scan can report that a Makefile declares a test target.
-It cannot establish that the target runs meaningful tests. Keep that
-judgment in the review and avoid running arbitrary recipes during discovery.
+A helper can report whether a Makefile declares a test target or whether a
+document includes required headings. Assessing whether those tests are
+meaningful or the document answers a reader's question takes judgment.
+Keep those decisions in the review. Avoid running arbitrary recipes during
+discovery.

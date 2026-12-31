@@ -110,6 +110,10 @@ Escalate when new risks require distinct perspectives.
 - Inspect repository status and remotes before synchronizing or editing.
   Preserve user-owned edits, deletions, scope, branches, worktrees, and
   untracked files.
+- Use conversation as context. Check authoritative records before claiming a
+  decision is accepted or an action is delivered. Direct user authorization
+  applies within its stated scope. Ask only when a material decision or
+  permission remains unresolved.
 - Separate verified facts from inference, proposals, and unknowns. Name material
   evidence gaps and source dates or revisions. Never report blocked or unrun
   verification as success.

@@ -4,6 +4,11 @@
       "skill": "validate-with-code",
       "request": "Two parsers disagree on an empty input. Design a short experiment to decide which preserves the contract.",
       "criterion": "Use isolated input, predeclared criteria and a result that can change the decision."
+    },
+    {
+      "skill": "validate-with-code",
+      "request": "An approved migration depends on whether the target accepts an empty field. Design a small check.",
+      "criterion": "Test the disputed assumption using approved synthetic data and a comparison. Report limits and route any reopened tradeoff to engineering-decision."
     }
   ]
 }

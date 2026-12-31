@@ -4,6 +4,11 @@
       "skill": "review-this",
       "request": "Review an output contract change and distinguish a correctness defect from a style suggestion.",
       "criterion": "Ground findings in source and observable impact, and state verification limits."
+    },
+    {
+      "skill": "review-this",
+      "request": "The artifact author scored it highly. Can the team close the required independent review?",
+      "criterion": "Separate scored assessment from independent review and approval. Cite the correct evidence gap and keep the gate open."
     }
   ]
 }

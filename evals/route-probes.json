@@ -4,6 +4,7 @@
   ["Should we automate this repeated manual check with a script?", "should-i-script-it"],
   ["Map feature verification and unresolved decisions across sessions.", "project-blueprint"],
   ["Compare deep modules and domain boundaries.", "engineering-decision"],
+  ["Settle a disputed assumption using a scratch benchmark experiment.", "validate-with-code"],
   ["Check operating limits against measured thresholds.", "non-functional-requirements"],
   ["Add regression tests for sequential pagination.", "behavioral-testing"],
   ["Trace concurrent writers and stale cleanup.", "concurrency-review"],

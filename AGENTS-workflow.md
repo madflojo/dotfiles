@@ -174,7 +174,9 @@ authorize implementation merge.
   explicit contracts; use short names only in tiny scopes.
 - Test boundary behavior with idiomatic table-driven/parameterized tests where
   appropriate. Cover happy, error, boundary, and regression cases. Use
-  mocks/fakes only at controlled boundaries; no BDD frameworks or Gherkin.
+  mocks and fakes only at controlled boundaries. Prefer the ecosystem's
+  idiomatic tests by default. Use BDD frameworks or Gherkin when explicitly
+  requested or established by project conventions.
 - Keep tests deterministic: readiness signals, synchronization, and bounded
   condition checks replace arbitrary sleeps/timing-dependent polling. Prefer
   isolated dynamic resources, such as ephemeral ports, over fixed shared
@@ -201,6 +203,10 @@ authorize implementation merge.
   the audience needs to understand, or a required disclosure applies. Preserve
   reader-relevant sources, methodology, limitations, and uncertainty; do not
   confuse these with internal authoring notes.
+- Lead the README with what the project does, who it serves, how to set it up,
+  and a first useful task. Put contributor setup, testing, maintenance and
+  release procedures in the contributor guide. Link both from the relevant
+  entry point and update them when the workflows change.
 - Preserve intentional user edits, deletions, scope, and structure; do not
   restore or narrow material merely because supporting details are incomplete,
   and label unknowns explicitly.
@@ -289,6 +295,10 @@ scoped to the projects that require them.
 - Distinguish drafting content from publishing it. Reuse existing user
   authorization within its scope; do not infer push or publication authority
   from a request to draft text.
+- Keep concurrent open PRs within actual review capacity. Check active PRs,
+  reviewer availability and repository limits before opening another. Sequence
+  ready work when reviewers cannot take more. Apply repository rules and
+  explicit user limits.
 - For PRs, determine the intended integration base from explicit instructions,
   the existing PR, or repository conventions. A branch's tracking upstream is
   not necessarily its PR base. Use a merge-base/three-dot diff for PR file

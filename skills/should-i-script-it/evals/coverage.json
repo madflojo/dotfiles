@@ -4,6 +4,11 @@
       "skill": "should-i-script-it",
       "request": "A maintainer checks a manifest against its lockfile each week. Decide whether to automate.",
       "criterion": "Evaluate determinism, costs and current mechanisms. Specify failure and ownership."
+    },
+    {
+      "skill": "should-i-script-it",
+      "request": "We verify required headings and reader comprehension on every generated manual. Which work is scriptable?",
+      "criterion": "Script the checkable structure and leave reader comprehension and exceptions for agent or human judgment."
     }
   ]
 }

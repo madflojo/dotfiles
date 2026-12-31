@@ -23,6 +23,9 @@
   outstanding evidence; all completion and delivery gates remain in force.
 - Distinguish product defects, fragile tests, and tooling, authentication, or
   environment blockers. Unrun or blocked checks are not success.
+- Use approved synthetic data in tests, fixtures, docs and examples. Prefer
+  clearly invented stand-ins. Follow project rules for fixture approval and
+  keep real records, secrets and values that resemble private records out.
 - Rerun relevant checks after review fixes. Never claim success without fresh
   evidence.
 - Inspect rendered diagrams and documents before claiming correctness. For

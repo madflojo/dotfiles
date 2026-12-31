@@ -9,6 +9,11 @@
       "skill": "behavioral-testing",
       "request": "A CSV export handler passes unit tests for empty fields but the shipped CLI never registers its command, and the integration filter exits green. How would you verify the fix?",
       "criterion": "Exercise real CLI registration and assert public CSV output and edge values. Check that the intended tests execute and catch the regression."
+    },
+    {
+      "skill": "behavioral-testing",
+      "request": "An agent wrote a template and a test that reuses the template helper to build expected output. The test renders a stub.",
+      "criterion": "Use independent expected outcomes with synthetic cases and render the actual template. Challenge a shared mistake and scale review to risk."
     }
   ]
 }
