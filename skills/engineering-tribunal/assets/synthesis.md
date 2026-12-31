@@ -24,7 +24,9 @@ separately from expert judgment and planned checks.
 For each material residual risk recommend acceptance/rejection with reasons,
 competent owner and revalidation trigger. Keep actual decision disposition and
 authority evidence separate from review agreement. At round 3, close the
-review, record the exact blocker, and keep clearance pending. Continue
-authorized remediation and independent work. Ask only for a decision,
-permission, or evidence the responsible party must supply. Later edits need
-applicable review and fresh evidence.
+review. Record unresolved blockers and keep clearance pending if any remain.
+If all required reviewers support clearance and the evidence meets the
+criteria, report readiness for the named checkpoint. Continue authorized
+remediation and independent work. Ask only for a decision, permission, or
+evidence the responsible party must supply. Later edits need applicable
+review and fresh evidence.

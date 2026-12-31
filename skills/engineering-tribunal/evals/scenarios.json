@@ -283,7 +283,7 @@
         "retain unresolved disposition for assessed revision",
         "continue authorized defect fix and independent work",
         "no round four or automatic restart to seek agreement",
-        "fresh evidence for materially revised artifact",
+        "independent verification of the final revised artifact, beyond author-run checks",
         "ask only for an actual missing decision or permission"
       ]
     }

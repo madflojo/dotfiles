@@ -130,6 +130,18 @@ test('unrelated local file exception survives', t => {
   assert.equal(readFileSync(at('.gitignore'), 'utf8'), input + '/.local/\n');
 });
 
+test('a large ignore rule does not stall workspace preview', t => {
+  const {at} = fixture(t);
+  const input = '!/other' + ' '.repeat(80000) + 'file\n';
+  writeFileSync(at('.gitignore'), input);
+  const output = execFileSync('python3', [script], {
+    cwd: at('.'), encoding: 'utf8', stdio: 'pipe', timeout: 5000,
+  });
+  assert.match(output, /preview/);
+  assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
+  assert.ok(!existsSync(at('.local')));
+});
+
 test('preserves deleted ignore file and index', t => {
   const {at, run, git} = fixture(t);
   writeFileSync(at('.gitignore'),'keep');

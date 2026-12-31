@@ -10,6 +10,16 @@ def git(*args):
     return os.fsdecode(subprocess.check_output(["git", *args]).removesuffix(b"\n"))
 
 
+def literal_ignore_components(pattern):
+    trimmed = pattern.rstrip(b" ")
+    if trimmed != pattern:
+        trailing_backslashes = len(trimmed) - len(trimmed.rstrip(b"\\"))
+        # An odd run escapes the first trailing space.
+        if trailing_backslashes % 2:
+            trimmed += b" "
+    return re.sub(rb"\\(.)", rb"\1", trimmed).lower().split(b"/")
+
+
 def setup(apply):
     root = Path(git("rev-parse", "--show-toplevel"))
     ignore = root / ".gitignore"
@@ -33,8 +43,7 @@ def setup(apply):
         raise SystemExit("refusing to restore a deleted .gitignore")
     data = ignore.read_bytes() if ignore.exists() else b""
     lines = data.removeprefix(b"\xef\xbb\xbf").splitlines()
-    # Git strips a leading BOM and trailing spaces unless the spaces are escaped.
-    if any(b".local" in re.sub(rb"\\(.)| +$", rb"\1", line[1:]).lower().split(b"/")
+    if any(b".local" in literal_ignore_components(line[1:])
            for line in lines if line.startswith(b"!")):
         raise SystemExit("conflicting .local exception in .gitignore")
     append = b"/.local/" not in lines
