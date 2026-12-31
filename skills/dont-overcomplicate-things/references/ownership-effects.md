@@ -30,6 +30,12 @@ An importer that reserves a slot and then fails to open a source must
 release its slot. An importer that only borrows a reader must leave it open.
 Make a release failure observable when it leaves the slot occupied.
 
+Writing a record and its secondary index in separate commits can leave
+one visible without the other. Use the existing transaction boundary for
+both. For a local file replacement, finish staging before publishing the
+new path. Clean up the staging file on failure and leave the old file
+readable until replacement.
+
 Keep missing data, invalid data and unavailable dependencies distinct when
 they lead to different actions. A catch-all returning an empty list can
 turn an outage into a deletion decision.
@@ -44,6 +50,8 @@ Export only the operations callers need. Name values for their meaning,
 units and state, such as deadline_ms or remaining_attempts. Use verbs that
 expose ownership changes. For example, take_next signals removal and
 peek_next signals a read. Follow local naming conventions.
+
+## Resource budgets
 
 When cost matters, name a workload and its budget before tuning. Count
 allocations, copies and operations where they constrain the consumer.

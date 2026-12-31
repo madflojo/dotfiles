@@ -89,9 +89,9 @@ Never copy private entries into shared instructions or release artifacts.
 | Improve | Session Analyzer, Once Bitten | Paired trials |
 
 For implementation, start with the
-[coding guidance](../skills/dont-overcomplicate-things/references/writing-code.md).
-Follow its ownership and effects reference when data outlives a call, work
-can fail partway, or resource limits affect the design. For public entrypoint
+[Write it right](../skills/dont-overcomplicate-things/references/write-it-right.md).
+Follow a section when ownership, failure, compatibility, or cost can change
+the implementation. For public entrypoint
 changes, check [wiring and discovery](../skills/behavioral-testing/references/entrypoints.md).
 
 Keep external tools available for specialized checks. A minimal install

@@ -88,7 +88,9 @@ identify what provides it now. An assertion repeating the condition just
 tested may add little. Checking a record when writing it and again when
 reading it can catch corruption between those operations.
 
-Check that a familiar tool accepts the right inputs on supported platforms.
+Check supported runtime versions before adopting an API or argument. Test
+the minimum supported version when a behavior depends on it. Check that a
+familiar tool accepts the right inputs on supported platforms.
 A language’s integer parser might accept digit separators that a wire
 protocol forbids. Check for a strict mode first. If a dedicated parser is
 necessary, explain the difference beside the code so the next maintainer

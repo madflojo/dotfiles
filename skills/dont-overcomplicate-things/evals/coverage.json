@@ -9,6 +9,16 @@
       "skill": "dont-overcomplicate-things",
       "request": "A synchronous record filter now also queues some records from a reusable read buffer. Design the smallest safe change.",
       "criterion": "Check existing helpers. Trace ownership and lifetime, copy at the retaining boundary and preserve cheap synchronous reads."
+    },
+    {
+      "skill": "dont-overcomplicate-things",
+      "request": "Fix a misspelled local option label without changing behavior.",
+      "criterion": "Skip the skill for the mechanical edit. If already loaded, avoid deeper references."
+    },
+    {
+      "skill": "dont-overcomplicate-things",
+      "request": "An importer writes a record and its index in separate commits. A reader can see only one. Where would you look?",
+      "criterion": "Use the partial failure section to find the publication boundary. Keep the transaction with the facts it makes visible."
     }
   ]
 }

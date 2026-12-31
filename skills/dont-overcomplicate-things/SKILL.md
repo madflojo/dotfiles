@@ -25,7 +25,7 @@ references that match the decision as it comes up.
 
 - Comparing materially different options? Use the [decision questions](references/scorecard.md).
 - Deciding what to build, reuse or operate? See [worked examples](references/examples.md).
-- Changing code or tests? Read [writing and testing code](references/writing-code.md).
+- Changing code or tests? Use [Write it right](references/write-it-right.md).
 - Deciding where work belongs or what a simplification must preserve?
   Compare the [code examples](references/code-examples.md).
 
