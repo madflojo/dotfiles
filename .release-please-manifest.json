@@ -1,26 +1,3 @@
 {
-  "skills/fun-commit-msg": "1.1.0",
-  "skills/fun-pull-requests": "1.2.0",
-  "skills/learn-this-project": "1.0.1",
-  "skills/review-this": "1.0.1",
-  "skills/engineering-tribunal": "0.2.0",
-  "skills/material-design-m3": "0.1.0",
-  "skills/diagram-quality": "0.2.0",
-  "skills/work-follow-up": "0.2.0",
-  "skills/session-analyzer": "0.2.0",
-  "skills/technical-writing": "0.2.0",
-  "skills/dont-overcomplicate-things": "0.0.0",
-  "skills/project-blueprint": "0.0.0",
-  "skills/engineering-decision": "0.0.0",
-  "skills/behavioral-testing": "0.0.0",
-  "skills/concurrency-review": "0.0.0",
-  "skills/non-functional-requirements": "0.0.0",
-  "skills/repo-baseline-setup": "0.0.0",
-  "skills/kick-it-around": "0.0.0",
-  "skills/many-hands": "0.0.0",
-  "skills/once-bitten": "0.0.0",
-  "skills/validate-with-code": "0.0.0",
-  "skills/bug-detective": "0.0.0",
-  "skills/bye-bye-legacy": "0.0.0",
-  "skills/should-i-script-it": "0.0.0"
+  ".": "0.0.0"
 }

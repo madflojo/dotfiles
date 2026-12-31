@@ -4,9 +4,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { helper } from './go-helper-test.mjs';
 
-const scan = root => JSON.parse(execFileSync('python3',
-  ['-I', 'skills/learn-this-project/scripts/landmarks.py', root], {stdio:'pipe'}));
+const command = helper('skills/learn-this-project/scripts/landmarks.go');
+const scan = root => JSON.parse(execFileSync(command, [root], {stdio:'pipe'}));
 
 test('landmarks are shallow paths, never contents, symlinks or generated trees', t => {
   const root = mkdtempSync(join(tmpdir(), 'landmarks-'));

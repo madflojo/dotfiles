@@ -1,4 +1,4 @@
-name: Skill releases
+name: Dotfiles release
 
 on:
   push:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   boundary:
     name: Verify release activation
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -18,7 +19,7 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify the import boundary
+      - name: Verify the root release boundary
         run: |
           node --input-type=module <<'JS'
           import { readFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ jobs:
           import { execFileSync } from 'node:child_process';
           const config = JSON.parse(readFileSync('release-please-config.json'));
           const sha = config['bootstrap-sha'];
-          assert(/^[a-f0-9]{40}$/.test(sha) && !/^0+$/.test(sha), 'Set the merged import SHA before activation');
+          assert(/^[a-f0-9]{40}$/.test(sha) && !/^0+$/.test(sha), 'Set the pre-cutover main SHA before activation');
           execFileSync('git', ['merge-base', '--is-ancestor', sha, 'HEAD']);
           JS
   release:
@@ -41,4 +42,5 @@ jobs:
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          target-branch: main
           skip-github-release: false

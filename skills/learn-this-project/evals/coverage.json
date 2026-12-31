@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "learn-this-project",
+      "request": "A README promises JSON export, but the workspace has multiple CLI entry points. Trace the active command.",
+      "criterion": "Verify the entry point, visible behavior and test. Flag conflicting prose."
+    }
+  ]
+}

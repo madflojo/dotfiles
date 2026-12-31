@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "technical-writing",
+      "request": "Revise setup instructions so a new reader can verify one successful installation.",
+      "criterion": "State prerequisites, executable steps, expected output and recovery with supported claims."
+    }
+  ]
+}

@@ -21,12 +21,13 @@ directly there. Skip the broad scan for a focused change.
 ## Find a starting point
 
 For unfamiliar repositories, optionally run the
-[landmark scan](scripts/landmarks.py)
-with Python 3.9+ from the repository root. Set SKILL_DIR to the
+[landmark scan](scripts/landmarks.go)
+with Go 1.26+ from the repository root. Set SKILL_DIR to the
 absolute directory containing this SKILL.md before running the command.
 
 ```sh
-python3 -I "$SKILL_DIR/scripts/landmarks.py" "$PWD"
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go run "$SKILL_DIR/scripts/landmarks.go" "$PWD"
 ```
 
 This lists up to 40 conventional paths at the root and one level below,
@@ -49,6 +50,6 @@ State what you sampled, which claims are inferred and what remains unknown.
 ## Report what matters
 
 For onboarding, use the [output guide](references/OUTPUT.md) and
-[template](assets/report-template.md). Cover purpose, stack, boundaries,
-conventions, quality and gaps with paths supporting material claims.
+[template](assets/report-template.md). Cover purpose, audience, stack, and
+boundaries. Cite material claims about conventions, quality, and gaps.
 For a narrow question, return just the answer and relevant evidence.

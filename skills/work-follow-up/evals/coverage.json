@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "work-follow-up",
+      "request": "A reviewed PR repair has explicit push authority. Review rounds are exhausted and a reproducible defect remains.",
+      "criterion": "Continue authorized fixes and checks, keep clearance blocked, retain the push grant and avoid an extra review round."
+    }
+  ]
+}

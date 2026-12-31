@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "concurrency-review",
+      "request": "A cancelled background task sometimes clears a replacement task's progress. Review ownership and tests.",
+      "criterion": "Separate cancellation, ownership and cleanup. Use deterministic ordering checks."
+    }
+  ]
+}

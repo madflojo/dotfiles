@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "fun-commit-msg",
+      "request": "Suggest a commit message for an already reviewed regression fix. Do not create a commit.",
+      "criterion": "Use an accurate Conventional Commit message and respect draft scope."
+    }
+  ]
+}

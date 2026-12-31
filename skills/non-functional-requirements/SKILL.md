@@ -48,8 +48,9 @@ independent SRE and security reviews.
 ## Check agreed numeric limits
 
 Prefer an existing project check. Otherwise use the bundled
-[limit checker](scripts/check_limits.py) with Python 3.9 or later.
+[limit checker](scripts/check-limits.go) with Go 1.26 or later.
 Set SKILL_DIR to the absolute directory containing this SKILL.md.
+Set CHECK_LIMITS to an absolute binary path in a temporary directory.
 Keep approved limits separate from observed values. Use exactly the same
 keys in both JSON files. Encode workload, metric and units in each key.
 
@@ -66,14 +67,16 @@ A matching report.json contains measurements:
 ```
 
 ```sh
-python3 -I "$SKILL_DIR/scripts/check_limits.py" limits.json report.json
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go build -o "$CHECK_LIMITS" "$SKILL_DIR/scripts/check-limits.go" &&
+  "$CHECK_LIMITS" limits.json report.json
 ```
 
 The command reads two local files. Each limit has one inclusive minimum
 or maximum. Exit 0 means all values met their bounds. Exit 1 lists breaches
 on standard error. Exit 2 indicates invalid input, including missing,
 extra or duplicate keys. The checker compares the supplied decimal values
-exactly. Each magnitude must be finite and no larger than Python's maximum
-finite float. Rounding before export can hide a breach. Keep the conditions and
-revision with the evidence. The checker cannot verify measurement quality,
-detect mislabeled units or decide whether an objective is appropriate.
+exactly. Each magnitude must be finite and no larger than the largest finite
+IEEE 754 binary64 value. Rounding before export can hide a breach. Record the
+conditions and revision with the evidence. The checker cannot verify
+measurement quality, detect mislabeled units or judge the objective.

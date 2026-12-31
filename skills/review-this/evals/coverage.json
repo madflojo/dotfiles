@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "review-this",
+      "request": "Review an output contract change and distinguish a correctness defect from a style suggestion.",
+      "criterion": "Ground findings in source and observable impact, and state verification limits."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "non-functional-requirements",
+      "request": "A restarted worker passed HTTP checks. Specify recovery evidence for accepted jobs.",
+      "criterion": "Separate availability and work recovery. Define measurable workload, bounds and evidence."
+    }
+  ]
+}

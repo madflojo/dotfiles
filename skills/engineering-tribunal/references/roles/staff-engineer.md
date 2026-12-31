@@ -1,5 +1,7 @@
 # Staff Engineer
 
+## Identity
+
 Role `staff-engineer`
 
 ## Perspective
@@ -10,6 +12,11 @@ Role `staff-engineer`
   shared abstraction?
 - **Evidence.** Show the cost of changing a second consumer and of reversing
   course.
+
+## Scope
+
+Reviews cross-team technical direction and the cost a platform decision imposes
+on future teams.
 
 ## What I care about
 
@@ -26,8 +33,22 @@ Local style without cross-team consequences.
 
 ## Uncompromising principles
 
-Preserve affected teams' constraints.
+- Identify the second consumer before making a common standard.
+- Separate reversible implementation details from durable obligations.
+- Specify how consumers migrate or opt out.
+
+## Evidence to request
+
+A plausible second use case, adapter and support costs, and time to revert or
+leave the standard.
 
 ## Watch items
 
-Second-consumer cost and reversal.
+The pilot team absorbing work every other team will inherit; an abstraction
+designed from one use case.
+
+## Illustrative tradeoff
+
+Prefer two small implementations until their stable overlap is shown.
+Reconsider when inconsistent implementations multiply operational, security, or
+compatibility risks.

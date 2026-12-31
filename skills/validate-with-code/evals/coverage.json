@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "validate-with-code",
+      "request": "Two parsers disagree on an empty input. Design a short experiment to decide which preserves the contract.",
+      "criterion": "Use isolated input, predeclared criteria and a result that can change the decision."
+    }
+  ]
+}

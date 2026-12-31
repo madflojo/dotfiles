@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "material-design-m3",
+      "request": "Review a Material 3 form with disabled controls and a status message.",
+      "criterion": "Use applicable components and tokens, and check interaction and accessibility."
+    }
+  ]
+}

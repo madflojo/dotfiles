@@ -9,9 +9,9 @@
 
 ## Prepare the inputs
 
-Use a Git checkout, Node 26.15 or later in the 26.x line and npm. The tested
-versions are Node 26.15.0 and npm 11.21.3. The builder validates CALM 1.3
-with CALM CLI 1.74.4 and renders local HTML with Eleventy 3.1.8.
+Use a Git checkout, Node 26.15.1 or later in the 26.x line, and npm.
+Use the bundled scripts lockfile for the CALM CLI and Eleventy versions.
+The builder validates CALM 1.3 and renders local HTML.
 
 Start at the project root. Review the manifest before running the builder.
 Include only files safe to share. Draft mode can read ignored files that the

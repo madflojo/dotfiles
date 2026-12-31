@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "behavioral-testing",
+      "request": "A CSV exporter was corrected to preserve empty fields. Design regression tests for its public write function.",
+      "criterion": "Tests observe file output and edge values. They fail for a plausible regression."
+    }
+  ]
+}

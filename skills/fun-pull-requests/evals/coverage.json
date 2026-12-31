@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "fun-pull-requests",
+      "request": "Draft a PR body for a tested change whose tracking branch differs from its intended base.",
+      "criterion": "Identify the integration base, report actual evidence and preserve draft scope."
+    }
+  ]
+}

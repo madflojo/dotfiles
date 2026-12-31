@@ -6,8 +6,9 @@ a PR; discuss changes to skill identity or public behavior first.
 
 ## Checks
 
-Use Node 22 or later, Python 3.9 or later, GitHub CLI with
-`gh skill install` support, and Lychee 0.24.2.
+Use Go 1.26 or later, Node.js 22.20 or later with npm, Git, GitHub CLI with
+`gh skill install` support, Make, and Lychee 0.24.2. Workspace helper
+validation runs on macOS or Linux.
 The npm lockfile pins the JavaScript tools.
 
 ```sh
@@ -41,13 +42,11 @@ dependencies there. CI runs this after the standard Node 22 checks.
 ## Review and merge
 
 Use a Conventional Commit squash title: `fix(fun-commit-msg): clarify staging`
-or `feat(review-this): expand boundary review`. Changed package paths select
-releases; a title's scope does not select packages by itself. Keep unrelated
-skill changes in separate PRs. `feat` requests a minor release and `fix` a
-patch; `!` or a `BREAKING CHANGE:` footer requests a major release for stable
-skills. The development skills stay within `0.x`, as described in the
-[development version policy](docs/skills.md#independent-releases). Internal
-`chore`, `ci`, and `test` changes normally do not request a release.
+or `feat(review-this): expand boundary review`. Skills, guidance and
+configuration share one release version. A `feat` requests a minor release,
+a `fix` requests a patch, and a breaking change requests a major release.
+Documentation, tests, and CI changes using `docs`, `test`, or `ci` do not
+normally request a release.
 
 Review the latest head and the **Skill validation** check before merging.
 Review Dependabot PR diffs and CI just like other changes. Grouped updates
@@ -64,7 +63,7 @@ human approval. Reconfirm exact hosted check names before enabling a ruleset.
 
 ## Releases
 
-See [skill releases and cutover](docs/skills.md#independent-releases).
+See [skill releases and cutover](docs/skills.md#repository-release).
 Release PRs require review and passing checks before merge. GitHub may require
 a maintainer to approve workflow runs on token-created PRs. Approve the run
 for the latest head and verify its results; a missing or skipped check does

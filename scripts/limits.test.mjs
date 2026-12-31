@@ -4,8 +4,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { helper } from './go-helper-test.mjs';
 
-const check = 'skills/non-functional-requirements/scripts/check_limits.py';
+const check = helper('skills/non-functional-requirements/scripts/check-limits.go');
 const limits = { peak_p99_ms: { max: 100 }, recovery_jobs: { min: 12 } };
 const exact = { peak_p99_ms: 100, recovery_jobs: 12 };
 
@@ -17,7 +18,7 @@ function run(t, expected, observed) {
     writeFileSync(path, typeof value === 'string' ? value : JSON.stringify(value));
     return path;
   });
-  return spawnSync('python3', ['-I', check, ...paths], { encoding: 'utf8', timeout: 5000 });
+  return spawnSync(check, paths, { encoding: 'utf8', timeout: 5000 });
 }
 
 test('bounds include equality and every breach names its metric', t => {
@@ -36,6 +37,12 @@ test('decimal comparisons preserve precision in both inputs', t => {
   assert.equal(run(t, { total: { max: 1 } }, '{"total":1.00000000000000001}').status, 1);
 });
 
+test('valid Unicode keys retain exact identity', t => {
+  assert.equal(run(t, '{"\\ud83d\\ude00":{"max":1}}', '{"😀":1}').status, 0);
+  assert.equal(run(t, '{"\\ufffd":{"max":1}}', '{"�":1}').status, 0);
+  assert.equal(run(t, '{"\\\\ud800":{"max":1}}', '{"\\\\ud800":1}').status, 0);
+});
+
 test('bad inputs never count as passing measurements or ordinary breaches', t => {
   for (const [rules, values] of [
     [{}, {}], [limits, { recovery_jobs: 10 }], [limits, {...exact, extra: 1}],
@@ -44,6 +51,9 @@ test('bad inputs never count as passing measurements or ordinary breaches', t =>
     [{ x: { max: 1, min: 2 } }, { x: 1 }], [limits, '[]'], [limits, '{'],
     [{x:{min:0}}, '{"x":0,"x":2}'], [{x:{max:0}}, '{"x":NaN}'],
     [{x:{min:0}}, '{"x":1e999}'], [{x:{min:true}}, {x:1}],
+    ['{"\\ud800":{"max":1}}', '{"\\udc00":1}'],
+    ['{"\\uDEAD":{"max":1}}', '{"\\uFFFD":1}'],
+    ['{"x":{"max":1}}', '{"\\uD800":1}'],
   ]) {
     const result = run(t, rules, values);
     assert.equal(result.status, 2, result.stderr);

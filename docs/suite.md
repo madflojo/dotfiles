@@ -133,9 +133,9 @@ reserve reference for Grafana's Tessl rubric and contributor checks.
   and applicable license terms. Write a test for the difference. Compare
   decisions on real work before replacing a working skill.
 
-Prefer Python 3 with the standard library for portable helpers and model
-trial drivers. Keep JSON cases and Node tests for this repo's existing
-checks. Use shell for short command sequences. Reuse an existing tool
+Use standard-library Go for portable skill helpers, and keep JSON cases
+and Node tests in the existing repository harness.
+Use shell for short command sequences. Reuse an existing tool
 before adding a language, runtime dependency or service.
 
 ## Bots and events
@@ -160,9 +160,10 @@ Check task results and missed duties before comparing tokens. Include
 a no-skill control when measuring improvement. Keep plugins, hooks and
 model settings consistent within a comparison.
 
-The [required-skill cases](../evals/required-skills.json) give each skill in
-the full profile a first evaluation. Use [activity cases](../evals/engineering-activities.json)
-for comparisons across routes.
+Each bundled skill keeps its cases in its own `evals/` directory. Use the
+[required-skill index](../evals/required-skills.json) to locate coverage and
+the [activity cases](../evals/engineering-activities.json) for cross-suite trials.
+The suite tests verify that every required skill has a case.
 Send only the prompt and shared instruction. Record which files the agent
 requested and score its answer against the expectation independently. Use
 fresh cases before drawing conclusions about transfer to unfamiliar tasks.

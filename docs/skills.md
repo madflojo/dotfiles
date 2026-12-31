@@ -3,7 +3,7 @@
 ## Contents
 
 - [Install one skill](#install-one-skill)
-- [Independent releases](#independent-releases)
+- [Repository release](#repository-release)
 - [Migration and original sources](#migration-and-original-sources)
 - [Cutover checklist](#cutover-checklist)
 
@@ -17,7 +17,7 @@ Inspect and back up an existing destination before replacing a whole package.
 
 With GitHub CLI's `gh skill install` command available, set `DOTFILES` to
 the absolute path of a reviewed dotfiles checkout. Run this in the project
-where you want the skill.
+where you want the skill. Project scope requires a Git checkout.
 
 ```sh
 gh skill install "$DOTFILES" learn-this-project \
@@ -29,7 +29,8 @@ Confirm `learn-this-project` appears. Start a fresh Codex session in the
 project and ask for a short repository map using that skill. For use across
 projects, choose `--scope user` in both commands.
 
-For Skills CLI, install one at project scope from this checkout:
+For Skills CLI, use Node.js 22.20+ with npm. Install one skill at project
+scope from this checkout:
 
 ```sh
 npx skills@1.9.0 add . --skill fun-commit-msg --agent codex --copy --yes
@@ -46,7 +47,7 @@ Project Blueprint includes templates for architecture documents, delivery
 plans, features, user stories and tasks. Use only the ones you need.
 To build the optional
 [local handbook](../skills/project-blueprint/references/handbook.md),
-use Node.js 26.15 or later in the 26.x series. In the installed skill's
+use Node.js 26.15.1 or later in the 26.x series. In the installed skill's
 `scripts/` directory, run `npm ci` to install the locked CALM and Eleventy
 dependencies. Keep those dependencies outside the dotfiles source checkout.
 
@@ -77,76 +78,37 @@ npx skills@1.9.0 add https://github.com/madflojo/dotfiles/tree/MERGED_SHA \
 ```
 
 Verify a remote install from its intended revision before redirecting
-consumers from an original skill repository. A published component tag and
-a verified consumer cutover are separate milestones. Without a pin, GitHub
-CLI can select the repository's latest release, which may belong to a
-different skill. After a real component release exists,
-pin its tag, such as `fun-commit-msg-v1.1.1`; that example is not a promise that
-the tag has been published. Do not use root `v` tags for new dotfiles releases.
+consumers from an original skill repository. Prefer a reviewed commit or a
+verified root release tag for a repeatable install. Original component tags
+remain valid historical pins.
 
 Go style remains maintained in
 [its standalone repository](https://github.com/madflojo/go-style-agent-skill).
 
-## Independent releases
+## Repository release
 
-Use a reviewed dotfiles commit when installing the full suite. The active
-Release Please workflow still publishes component versions. A repository-wide
-release would need a separate migration of the workflow, version files and
-installer pin guidance. The steps below describe today's supported behavior.
+A dotfiles release versions the full checkout, including skills, guidance,
+tooling and shell settings. Release Please updates the root manifest,
+`version.txt`, and `CHANGELOG.md`, and uses tags such as `v1.0.0`.
+Each skill can still be installed as an individual package at that revision.
+External skill sources are pinned separately.
 
-All bundled skills participate in the Release Please manifest.
-Each has its own version, `CHANGELOG.md`, `version.txt`, release PR, and tag
-`<skill>-v<version>`. There is no root release package or shared version.
-Editor/configuration changes cannot select all skills for release.
+The first root release uses `1.0.0`. The `0.0.0` manifest entry marks the
+unreleased checkout. The root release boundary is the verified pre-cutover
+`main` commit. Historical component releases, tags, and per-skill
+changelogs remain available for existing pins. The workflow makes one root
+release proposal for qualifying commits after the boundary. Documentation,
+tests, and CI changes can leave it with no release candidate.
 
-Initial versions are `1.1.0` for both fun skills and `1.0.1` for the discovery
-and review skills. These are verified original repository releases, not new
-dotfiles tags. Historical changelog links still point to their original repos.
-Skill frontmatter versions, where present, are informational and unchanged;
-the manifest, package version file, and component release tag are authoritative.
-
-`engineering-tribunal`, `material-design-m3`, `diagram-quality`,
-`work-follow-up`, `session-analyzer` and `technical-writing` start from an
-unreleased development baseline of `0.1.0`. Project Blueprint and Don’t
-Overcomplicate Things start at `0.2.0`. New engineering and workflow
-skills start at `0.1.0`. For Project Blueprint, Don’t Overcomplicate Things
-and the twelve new skills, use `0.0.0` in the manifest and version file
-until the first release. The configured initial version sets the first tag
-and avoids comparing against a tag that never existed.
-
-After the first release of each development skill, fixes
-bump the patch version and features or breaking changes bump the minor
-version within `0.x`. Promoting any of these skills to `1.0.0` requires a
-deliberate
-release-policy change. Their versions do not follow the four imported skills.
-
-Release Please runs on pushes to `main` and supports manual dispatch. It
-creates or updates a release PR for each changed skill, with proposed versions
-and changelog entries. The bootstrap boundary is the merged import commit
-`303626387d238095d18317844469300d77609d5d`; later skill changes remain eligible.
-Unrelated repository changes do not select skill packages for release.
-
-Component tag and GitHub Release publication are enabled in both the workflow
-input and release configuration. Merging a generated release PR causes the
-next successful `main` workflow to publish its component tag and GitHub Release.
-Review its version, package paths, notes, and checks before merging, and obtain
-owner authorization for the release. Routine maintenance authority to open a
-release proposal does not authorize merging or publishing it. Do not publish a
-real release as a test. Keep the workflow input and configuration aligned; an
-untagged merged release can block subsequent release proposals.
-
-Verify hosted bot-created PR checks before merging a release PR. GitHub can
-require maintainer approval to start these runs; no new credentials are
-required by this setup. Workflow permissions/settings may need owner action
-if GitHub rejects PR creation. Do not weaken checks to bypass this.
-
-Retain the bootstrap boundary until all configured skills have actual dotfiles
-release boundaries. Removing it after only one package releases can cause
-other packages to scan pre-bootstrap history. Fixture tests cover the partial
-release case. Release Please retries use deterministic release PR branches;
-do not manually duplicate a release after an ambiguous failure. Inspect PRs,
-tags, and releases first. Review a release PR's version, package paths, notes,
-and latest checks before merging it.
+Release Please runs on pushes to `main` and supports manual dispatch. Review
+the version, notes, and checks before merging its proposal. The next
+successful `main` run publishes the root tag and GitHub Release. Treat
+publishing and merging release PRs as separate authorized actions.
+Before cutover, keep open component release proposals out of the merge queue.
+Have the owner reconcile any merged, untagged proposal with its pending label
+before activation. Check for the actual root release proposal after activation.
+A successful workflow alone cannot show that it created one. Reviewers can
+validate versions and selective installs in isolated fixtures.
 
 ## Migration and original sources
 

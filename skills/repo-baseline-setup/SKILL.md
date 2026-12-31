@@ -13,11 +13,12 @@ if creating a repository is in scope. Never infer remote or release authority.
 
 ## Audit without running project code
 
-Run the bundled [inventory](scripts/audit.py) with Python 3.9+ and an
+Run the bundled [inventory](scripts/audit.go) with Go 1.26+ and an
 explicit repository root. Set SKILL_DIR to this skill's absolute directory.
 
 ```sh
-python3 -I "$SKILL_DIR/scripts/audit.py" "$PWD"
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go run "$SKILL_DIR/scripts/audit.go" "$PWD"
 ```
 
 Check the JSON for agent and review guidance, README, Dependabot and
@@ -47,12 +48,15 @@ needs the responsible owner's agreement.
 
 ## Prepare the local workspace
 
-From the target Git checkout, run the bundled [helper](scripts/local.py)
-using Python 3.9+ and Git. Set SKILL_DIR to this skill's absolute directory.
+From the target Git checkout, run the bundled [helper](scripts/local.go)
+using Go 1.26+ and Git on macOS or Linux. Set SKILL_DIR to this skill's
+absolute directory.
 
 ```sh
-python3 "$SKILL_DIR/scripts/local.py"
-python3 "$SKILL_DIR/scripts/local.py" --apply
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go run "$SKILL_DIR/scripts/local.go"
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go run "$SKILL_DIR/scripts/local.go" --apply
 ```
 
 The first command previews. Use the second only for authorized setup.

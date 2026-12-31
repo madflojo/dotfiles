@@ -33,16 +33,13 @@ not present predicted user reactions as collected feedback."
 ## Escalation after the final round
 
 **Input:** "Decision review round 3 assessed revision r19. Two reviewers
-prefer option B. Cybersecurity Expert cites an unresolved mandatory
-authorization constraint. The author proposes a fourth draft to obtain
-agreement."
+support the plan. Security identifies a missing approval only the data owner
+can grant. The author suggests a fourth review to seek agreement."
 
-**Output:** "Round 3 exhausted; no consensus on a permissible recommendation.
-Retain r19, the individual recommendations, constraint evidence and finding
-history. Escalate the exact authorization requirement and viable remedies to
-the competent authority. Do not run round 4 or reset the lifecycle to obtain
-agreement. A later draft has no readiness coverage from the r19 assessments;
-favorable votes supply neither an exception nor approval."
+**Output:** "Close the review of r19 with clearance pending. Ask the data owner
+for that approval and preserve Security's finding. Continue any authorized
+validation or corrections that can proceed. The review has reached its limit,
+and the owner's decision still controls the affected action."
 
 ## Newcomer comprehension
 

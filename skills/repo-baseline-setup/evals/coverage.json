@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "repo-baseline-setup",
+      "request": "Set up ignored scratch space where Git already tracks a note under .LOCAL.",
+      "criterion": "Refuse before writing and preserve tracked content, the index and ignore rules."
+    }
+  ]
+}

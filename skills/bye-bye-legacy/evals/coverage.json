@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "bye-bye-legacy",
+      "request": "Remove an old report URL used by a scheduled consumer. How do you sequence the migration?",
+      "criterion": "Find affected consumers, migrate and verify them, then remove the old route."
+    }
+  ]
+}

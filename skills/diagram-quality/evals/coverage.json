@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "diagram-quality",
+      "request": "Review a queue diagram with red arrows used for both retries and operator actions.",
+      "criterion": "Preserve flow semantics and make the arrows distinguishable in a readable rendering."
+    }
+  ]
+}

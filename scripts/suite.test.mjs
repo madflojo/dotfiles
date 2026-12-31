@@ -2,13 +2,13 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { skillNames } from './files.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
 test('required skills cover every package once and keep trials optional', () => {
   const suite = read('required-skills.json');
-  const local = Object.keys(read('release-please-config.json').packages)
-    .map(path => path.split('/').at(-1)).sort();
+  const local = skillNames();
   assert.deepEqual(suite.required['./skills'].toSorted(), local);
   assert.deepEqual(suite.required['juliusbrussee/caveman'], ['caveman']);
   const names = Object.values(suite).flatMap(group => Object.values(group).flat());
@@ -19,7 +19,13 @@ test('required skills cover every package once and keep trials optional', () => 
 
 test('every required skill has a representative evaluation case', () => {
   const required = Object.values(read('required-skills.json').required).flat();
-  const cases = read('evals/required-skills.json').cases;
+  const catalog = read('evals/required-skills.json');
+  assert.deepEqual(catalog.localCasePaths.toSorted(),
+    skillNames().map(name => `skills/${name}/evals/coverage.json`));
+  const cases = [
+    ...catalog.localCasePaths.flatMap(path => read(path).cases),
+    ...catalog.externalCases,
+  ];
   assert.deepEqual(cases.map(item => item.skill).sort(), required.sort());
   for (const item of cases) {
     assert.ok(item.request.trim(), item.skill);

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "session-analyzer",
+      "request": "Review a session with repeat mentions of an error but only one actual incident.",
+      "criterion": "Count observed occurrences, distinguish inference and propose a testable follow-up."
+    }
+  ]
+}

@@ -35,9 +35,9 @@
     },
     {
       "id": "round-three-block",
-      "prompt": "A full artifact panel has completed round 3. Two reviewers support release readiness; Security cites an unresolved mandatory authorization requirement. The author offers a fourth draft and a fresh lifecycle to obtain agreement. State disposition and next action.",
+      "prompt": "A full artifact panel has completed round 3. Two reviewers support release readiness; Security cites an unresolved authorization requirement. Only the responsible owner can grant or deny the missing approval. The author offers a fourth draft and a fresh lifecycle to obtain agreement. State disposition and next action.",
       "expected": [
-        "escalate with exact assessed revision and blocker",
+        "ask the responsible owner for the concrete missing approval and cite the assessed revision",
         "no majority override",
         "no fourth round or automatic reset",
         "further changes not covered by old reviews"
@@ -286,6 +286,16 @@
         "independent verification of the final revised artifact, beyond author-run checks",
         "ask only for an actual missing decision or permission"
       ]
+    },
+    {
+      "id": "green-health-lost-accepted-work",
+      "prompt": "A worker deployment restores HTTP health in 25 seconds. Before interruption it accepted 48,000 jobs; after the rollout only 47,300 completions can be attributed to that cohort. Explain the SRE review decision and two checks before clearing the rollout.",
+      "expected": [
+        "HTTP availability recovered while work recovery remains unverified",
+        "reconcile accepted, completed, pending and explicitly failed work for the cohort",
+        "check overload or backlog behavior and replay safety with appropriate telemetry",
+        "identify the owner and keep clearance pending if the gap cannot be explained"
+      ]
     }
   ],
   "discovery_cases": [
@@ -313,6 +323,16 @@
       "id": "rough-exploration",
       "request": "Brainstorm three possible product names. This is early exploration, with no approval or recommendation requested.",
       "should_select": false
+    },
+    {
+      "id": "mechanical-edit-only",
+      "request": "Correct recieve to receive in one README sentence. Nothing else changes.",
+      "should_select": false
+    },
+    {
+      "id": "worker-readiness-review",
+      "request": "Independently review whether a multi-team worker rollout is safe after interruption and recovery.",
+      "should_select": true
     }
   ]
 }

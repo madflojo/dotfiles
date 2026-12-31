@@ -8,54 +8,29 @@ import { load } from 'js-yaml';
 import { Manifest, setLogger } from 'release-please';
 
 const config = JSON.parse(readFileSync('release-please-config.json'));
-// Keep simulation baselines stable when the live packages are released.
-const fixtureVersions = {
-  'skills/fun-commit-msg': '1.1.0',
-  'skills/fun-pull-requests': '1.1.0',
-  'skills/learn-this-project': '1.0.1',
-  'skills/review-this': '1.0.1',
-  'skills/engineering-tribunal': '0.1.0',
-  'skills/material-design-m3': '0.1.0',
-  'skills/diagram-quality': '0.1.0',
-  'skills/work-follow-up': '0.1.0',
-  'skills/session-analyzer': '0.1.0',
-  'skills/technical-writing': '0.1.0',
-  'skills/dont-overcomplicate-things': '0.0.0',
-  'skills/engineering-decision': '0.0.0',
-  'skills/repo-baseline-setup': '0.0.0',
-  'skills/kick-it-around': '0.0.0',
-  'skills/many-hands': '0.0.0',
-  'skills/validate-with-code': '0.0.0',
-  'skills/bug-detective': '0.0.0',
-  'skills/bye-bye-legacy': '0.0.0',
-  'skills/should-i-script-it': '0.0.0',
-  'skills/once-bitten': '0.0.0',
-  'skills/behavioral-testing': '0.0.0',
-  'skills/concurrency-review': '0.0.0',
-  'skills/non-functional-requirements': '0.0.0',
-  'skills/project-blueprint': '0.0.0',
-};
 const boundary = 'a'.repeat(40);
-const names = Object.keys(config.packages);
-const [first, second] = names;
+const releaseSHA = 'b'.repeat(40);
 const commit = (sha, message, files) => ({ sha, message, files });
-const importCommit = commit(boundary, 'feat: historic import', names.map(p => `${p}/SKILL.md`));
+const release = (tagName, sha) => ({ tagName, name: tagName, sha, notes: '' });
+const importCommit = commit(boundary, 'feat: historical components', ['skills/review-this/SKILL.md']);
 const quiet = Object.fromEntries(['info', 'warn', 'debug', 'error', 'trace'].map(key => [key, () => {}]));
 
 // Some Release Please helpers use the module logger instead of the manifest's.
 setLogger(quiet);
 
-test('release workflow publishes component releases and opens PRs on main pushes', () => {
+test('release workflow publishes root releases and opens PRs on main pushes', () => {
   const workflow = load(readFileSync('.github/workflows/release-please.yml', 'utf8'));
   assert.deepEqual(workflow.on.push?.branches, ['main']);
   assert('workflow_dispatch' in workflow.on);
   assert.equal(workflow.jobs.release.needs, 'boundary');
+  assert.equal(workflow.jobs.boundary.if, "github.ref == 'refs/heads/main'");
   const release = workflow.jobs.release.steps.find(step => step.uses?.startsWith('googleapis/release-please-action@'));
   assert.equal(release.with['skip-github-release'], false);
+  assert.equal(release.with['target-branch'], 'main');
   assert.equal(config['skip-github-release'], false);
-  assert.equal(config['separate-pull-requests'], true);
+  assert.deepEqual(Object.keys(config.packages), ['.']);
   assert.equal(release.with['skip-github-pull-request'] ?? false, false);
-  assert.equal(config['bootstrap-sha'], '303626387d238095d18317844469300d77609d5d');
+  assert.equal(config['bootstrap-sha'], '30c05eaee86bfcb23cdd91515735a94ed7190747');
 });
 
 test('release boundary accepts both publication modes and rejects invalid ancestry', () => {
@@ -81,18 +56,18 @@ test('release boundary accepts both publication modes and rejects invalid ancest
   }
 });
 
-async function candidates(commits, releases = [], manifestVersions = fixtureVersions) {
+async function candidates(commits, releases = [], version = '0.0.0') {
   const fixtureConfig = { ...config, 'bootstrap-sha': boundary };
   const client = new Proxy({
     repository: { owner: 'madflojo', repo: 'dotfiles', defaultBranch: 'main' },
     async getFileJson(file) {
       if (file === 'release-please-config.json') return fixtureConfig;
-      if (file === '.release-please-manifest.json') return manifestVersions;
+      if (file === '.release-please-manifest.json') return { '.': version };
       throw new Error(`Unexpected fixture read: ${file}`);
     },
     async *releaseIterator() { yield* releases; },
     async *tagIterator() {},
-    async *mergeCommitIterator() { yield* [...commits, importCommit, commit('0'.repeat(40), 'feat: old history', names.map(p => `${p}/SKILL.md`))]; },
+    async *mergeCommitIterator() { yield* [...commits, importCommit, commit('0'.repeat(40), 'feat: old history', ['README.md'])]; },
   }, {
     get(target, key) {
       if (!(key in target)) throw new Error(`Unexpected SCM API: ${String(key)}`);
@@ -103,116 +78,67 @@ async function candidates(commits, releases = [], manifestVersions = fixtureVers
   return manifest.buildPullRequests();
 }
 
-test('import boundary and root-only changes create no releases', async () => {
-  assert.deepEqual(await candidates([]), []);
-  assert.deepEqual(await candidates([commit('1'.repeat(40), 'feat: improve editor', ['.vimrc'])]), []);
+test('a first root release ignores historical component tags', async () => {
+  const component = release('diagram-quality-v0.2.0', 'c'.repeat(40));
+  const [pr] = await candidates([
+    commit('1'.repeat(40), 'feat: introduce the dotfiles suite', ['README.md']),
+  ], [component]);
+  assert.equal(pr.version.toString(), '1.0.0');
+  const notes = pr.updates.find(update => update.path === 'CHANGELOG.md');
+  const rendered = notes.updater.updateContent(readFileSync('CHANGELOG.md', 'utf8'));
+  assert.match(rendered, /^## 1\.0\.0 /m);
+  assert.equal([...rendered.matchAll(/^#+ Changelog$/gm)].length, 1);
+  assert.doesNotMatch(rendered, /\/compare\//);
+  assert.doesNotMatch(rendered, /diagram-quality-v/);
 });
 
-test('one package fix selects one independent patch and only its release files', async () => {
-  const prs = await candidates([commit('1'.repeat(40), 'fix: clarify staged commits', [`${first}/SKILL.md`])]);
-  assert.equal(prs.length, 1);
-  assert.equal(prs[0].version.toString(), '1.1.1');
-  assert.deepEqual(prs[0].updates.map(update => update.path).sort(), [
-    '.release-please-manifest.json', `${first}/CHANGELOG.md`, `${first}/version.txt`,
-  ].sort());
-  for (const update of prs[0].updates) {
-    const before = update.path === '.release-please-manifest.json'
-      ? JSON.stringify(fixtureVersions)
-      : readFileSync(update.path, 'utf8');
-    const after = update.updater.updateContent(before);
-    if (update.path === '.release-please-manifest.json') {
-      assert.deepEqual(JSON.parse(after), { ...fixtureVersions, [first]: '1.1.1' });
-    } else if (update.path.endsWith('version.txt')) {
-      assert.equal(update.createIfMissing, false);
-      assert.equal(after.trim(), '1.1.1');
-    } else {
-      assert(after.includes(`${first.split('/')[1]}-v1.1.1`));
-      assert(after.includes('https://github.com/madflojo/fun-commit-msg/'));
-    }
-  }
-  assert.deepEqual(await candidates([commit('1'.repeat(40), 'fix: clarify staged commits', [`${first}/SKILL.md`])]), prs);
-});
-
-test('two packages create separate PRs with independent versions', async () => {
-  const prs = await candidates([
-    commit('2'.repeat(40), 'feat: extend review guidance', [`${names[3]}/SKILL.md`]),
-    commit('1'.repeat(40), 'fix: clarify staged commits', [`${first}/SKILL.md`]),
-  ]);
-  assert.equal(prs.length, 2);
-  assert.deepEqual(prs.map(pr => pr.version.toString()).sort(), ['1.1.0', '1.1.1']);
-  assert.notEqual(prs[0].headRefName, prs[1].headRefName);
-});
-
-test('a released package does not erase pending changes in unreleased packages', async () => {
-  const releaseSha = '3'.repeat(40);
-  const prs = await candidates([
-    commit(releaseSha, 'chore(main): release fun-commit-msg 1.1.1', [`${first}/version.txt`]),
-    commit('2'.repeat(40), 'fix: pending PR guidance', [`${second}/SKILL.md`]),
-    commit('1'.repeat(40), 'fix: already released', [`${first}/SKILL.md`]),
-  ], [{ tagName: 'fun-commit-msg-v1.1.1', name: 'fun-commit-msg-v1.1.1', sha: releaseSha, notes: '' }], {
-    ...fixtureVersions, [first]: '1.1.1',
-  });
-  assert.equal(prs.length, 1);
-  assert.equal(prs[0].version.toString(), '1.1.1');
-  assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${second}/`)));
-});
-
-function initialMinor(name) {
-  return ['project-blueprint', 'dont-overcomplicate-things'].includes(name) ? 2 : 1;
-}
-
-for (const name of ['engineering-tribunal', 'material-design-m3', 'diagram-quality', 'work-follow-up', 'session-analyzer', 'technical-writing', 'dont-overcomplicate-things', 'project-blueprint', 'engineering-decision', 'behavioral-testing', 'concurrency-review', 'non-functional-requirements', 'repo-baseline-setup', 'kick-it-around', 'many-hands', 'once-bitten', 'validate-with-code', 'bug-detective', 'bye-bye-legacy', 'should-i-script-it']) {
-  test(`${name} releases independently and remains pre-major while being refined`, async () => {
-    const directory = `skills/${name}`;
-    const minor = initialMinor(name);
-    for (const [message, expectedVersion] of [
-      ['fix: clarify guidance', `0.${minor}.1`],
-      ['feat: expand guidance', `0.${minor + 1}.0`],
-      ['feat!: revise the skill contract', `0.${minor + 1}.0`],
-    ]) {
-      const prs = await candidates([
-        commit('4'.repeat(40), message, [`${directory}/SKILL.md`]),
-      ], [], { ...fixtureVersions, [directory]: `0.${minor}.0` });
-      assert.equal(prs.length, 1);
-      assert.equal(prs[0].version.toString(), expectedVersion);
-      assert.deepEqual(prs[0].updates.map(update => update.path).sort(), [
-        '.release-please-manifest.json', `${directory}/CHANGELOG.md`, `${directory}/version.txt`,
-      ].sort());
-      const update = prs[0].updates.find(update => update.path.endsWith('CHANGELOG.md'));
-      const rendered = update.updater.updateContent(readFileSync(update.path, 'utf8'));
-      assert(rendered.includes(`${name}-v${expectedVersion}`));
-    }
-  });
-
-  test(`${name} keeps pending history when an imported package releases`, async () => {
-    const directory = `skills/${name}`;
-    const releaseSha = '3'.repeat(40);
-    const minor = initialMinor(name);
-    const prs = await candidates([
-      commit(releaseSha, 'chore(main): release fun-commit-msg 1.1.1', [`${first}/version.txt`]),
-      commit('2'.repeat(40), 'fix: pending development guidance', [`${directory}/SKILL.md`]),
-      commit('1'.repeat(40), 'fix: already released', [`${first}/SKILL.md`]),
-    ], [{ tagName: 'fun-commit-msg-v1.1.1', name: 'fun-commit-msg-v1.1.1', sha: releaseSha, notes: '' }], {
-      ...fixtureVersions, [first]: '1.1.1', [directory]: `0.${minor}.0`,
-    });
+const changes = [
+  ['single skill', 'fix: improve review', ['skills/review-this/SKILL.md'], '1.0.1'],
+  ['multiple skills', 'feat: route onboarding', [
+    'skills/review-this/SKILL.md', 'skills/learn-this-project/SKILL.md',
+  ], '1.1.0'],
+  ['editor settings', 'fix: preserve tabs', ['.vimrc'], '1.0.1'],
+  ['shared guidance', 'feat: refine handoffs', ['AGENTS.md'], '1.1.0'],
+  ['catalog', 'fix: correct profile', ['required-skills.json'], '1.0.1'],
+  ['breaking change', 'feat!: replace the installation contract', ['README.md'], '2.0.0'],
+];
+for (const [area, message, files, expected] of changes) {
+  test(`${area} produces one root release at ${expected}`, async () => {
+    const commits = [commit('1'.repeat(40), message, files),
+      commit(releaseSHA, 'chore(main): release 1.0.0', ['version.txt']),
+      commit('2'.repeat(40), 'feat!: prior released work', ['.vimrc'])];
+    const releases = [release('v1.0.0', releaseSHA)];
+    const prs = await candidates(commits, releases, '1.0.0');
     assert.equal(prs.length, 1);
-    assert.equal(prs[0].version.toString(), `0.${minor}.1`);
-    assert(prs[0].updates.every(update => update.path === '.release-please-manifest.json' || update.path.startsWith(`${directory}/`)));
+    assert.equal(prs[0].version.toString(), expected);
+    assert.deepEqual(prs[0].updates.map(update => update.path).sort(), [
+      '.release-please-manifest.json', 'CHANGELOG.md', 'version.txt',
+    ]);
+    for (const {path: file, updater} of prs[0].updates) {
+      const before = file === '.release-please-manifest.json'
+        ? JSON.stringify({'.': '1.0.0'}) : file === 'version.txt' ? '1.0.0\n' : '# Changelog\n';
+      const after = updater.updateContent(before);
+      if (file === '.release-please-manifest.json') {
+        assert.deepEqual(JSON.parse(after), {'.': expected});
+      } else if (file === 'version.txt') {
+        assert.equal(after.trim(), expected);
+      } else {
+        assert(after.includes(`v1.0.0...v${expected}`));
+        assert(!after.includes('prior released work'));
+      }
+    }
+    assert.deepEqual(await candidates(commits, releases, '1.0.0'), prs);
   });
 }
 
-for (const [dir, version] of Object.entries(fixtureVersions)) {
-  if (version !== '0.0.0') continue;
-  const name = path.basename(dir);
-  test(`${name} first feature release does not compare against an unpublished tag`, async () => {
-    const [pr] = await candidates([
-      commit('4'.repeat(40), `feat: introduce ${name}`, [`skills/${name}/SKILL.md`]),
-    ]);
-    const initial = `0.${initialMinor(name)}.0`;
-    assert.equal(pr.version.toString(), initial);
-    const update = pr.updates.find(update => update.path.endsWith('CHANGELOG.md'));
-    const notes = update.updater.updateContent('# Changelog\n');
-    assert.doesNotMatch(notes, /\/compare\//);
-    assert.ok(notes.includes(initial));
-  });
-}
+test('bootstrap history and docs, tests, and CI do not create a release', async () => {
+  assert.deepEqual(await candidates([]), []);
+  const commits = [
+    commit('1'.repeat(40), 'docs: clarify setup', ['README.md']),
+    commit('2'.repeat(40), 'test: cover install', ['scripts/suite.test.mjs']),
+    commit('3'.repeat(40), 'ci: update runner', ['.github/workflows/validate.yml']),
+  ];
+  assert.deepEqual(await candidates(commits), []);
+  assert.deepEqual(await candidates([...commits, commit(releaseSHA, 'chore: release 1.0.0', ['version.txt'])],
+    [release('v1.0.0', releaseSHA)], '1.0.0'), []);
+});

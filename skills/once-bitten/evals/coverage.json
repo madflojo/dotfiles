@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "once-bitten",
+      "request": "A previous write may have completed despite a timeout. Plan recovery in a simulation.",
+      "criterion": "Reconcile authoritative state before retrying and record a testable recurrence."
+    }
+  ]
+}

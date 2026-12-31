@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "should-i-script-it",
+      "request": "A maintainer checks a manifest against its lockfile each week. Decide whether to automate.",
+      "criterion": "Evaluate determinism, costs and current mechanisms. Specify failure and ownership."
+    }
+  ]
+}

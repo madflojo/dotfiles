@@ -9,11 +9,18 @@ you want the changes from a newer revision.
 
 ## Set up a new machine
 
-Install Git and the coding agent you use. To install skills, also install
-GitHub CLI with `gh skill install` support. The full profile uses Node.js 22+
-to read the catalog. The repository
-also contains Vim, tmux, and Carbon settings. Inspect each file before
-copying it to an existing configuration.
+- **Basic setup.** Install Git and your coding agent. The selective install
+  examples use GitHub CLI with `gh skill install` support. The optional
+  Skills CLI path uses Node.js 22.20+ with npm.
+- **Full profile setup.** Also install Node.js 22+ to read the catalog.
+- **Use bundled helpers.** Install Go 1.26+. Workspace setup also uses Git
+  on macOS or Linux.
+- **Develop and validate.** Install Go 1.26+, Git, GitHub CLI with skill support,
+  Node.js 22.20+ with npm, Make, and Lychee 0.24.2. Use Node.js 26.15.1+ in the
+  26.x series for the optional Blueprint handbook.
+
+The repository also contains Vim, tmux and Carbon settings. Inspect each file
+before copying it over an existing configuration.
 
 ```sh
 git clone https://github.com/madflojo/dotfiles.git

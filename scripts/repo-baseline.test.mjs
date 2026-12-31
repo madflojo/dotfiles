@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { linkSync, mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { chmodSync, linkSync, mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, mkdirSync, symlinkSync } from 'node:fs';
+import { join } from 'node:path';
+import { helper } from './go-helper-test.mjs';
 import { tmpdir } from 'node:os';
 
-const script = resolve('skills/repo-baseline-setup/scripts/local.py');
+const script = helper('skills/repo-baseline-setup/scripts/local.go');
+const auditCommand = helper('skills/repo-baseline-setup/scripts/audit.go');
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'baseline-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -13,7 +15,7 @@ function fixture(t) {
   const exec = (command, ...args) => execFileSync(command, args, { cwd: root, encoding: 'utf8', stdio: 'pipe' });
   const git = (...args) => exec('git', ...args);
   git('init', '-q');
-  const run = (...args) => exec('python3', script, ...args);
+  const run = (...args) => exec(script, ...args);
   return { at, git, run };
 }
 
@@ -37,7 +39,7 @@ test('preserves CRLF and preexisting rules from a subdirectory', t => {
   const {at} = fixture(t);
   writeFileSync(at('.gitignore'),'build/\r\n*.tmp');
   mkdirSync(at('src'));
-  execFileSync('python3',[script,'--apply'],{cwd:at('src')});
+  execFileSync(script,['--apply'],{cwd:at('src')});
   assert.equal(readFileSync(at('.gitignore'),'utf8'),'build/\r\n*.tmp\r\n/.local/\r\n');
   assert.ok(!existsSync(at('src/.local')));
 });
@@ -134,13 +136,36 @@ test('a large ignore rule does not stall workspace preview', t => {
   const {at} = fixture(t);
   const input = '!/other' + ' '.repeat(80000) + 'file\n';
   writeFileSync(at('.gitignore'), input);
-  const output = execFileSync('python3', [script], {
+  const output = execFileSync(script, [], {
     cwd: at('.'), encoding: 'utf8', stdio: 'pipe', timeout: 5000,
   });
   assert.match(output, /preview/);
   assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
   assert.ok(!existsSync(at('.local')));
 });
+
+for (const [type, command] of [['file', 'touch'], ['directory', 'mkdir -p']]) {
+  test('workspace apply handles a concurrent ' + type + ' creation', t => {
+    const {at} = fixture(t);
+    mkdirSync(at('bin'));
+    const realGit = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+    const wrapper = '#!/bin/sh\n' +
+      'if [ "$3" = check-ignore ]; then mkdir -p .local; ' + command + ' .local/learnings; fi\n' +
+      'exec "$REAL_GIT" "$@"\n';
+    writeFileSync(at('bin/git'), wrapper);
+    chmodSync(at('bin/git'), 0o700);
+
+    const options = {
+      cwd: at('.'), encoding: 'utf8', stdio: 'pipe',
+      env: { ...process.env, REAL_GIT: realGit, PATH: at('bin') + ':' + process.env.PATH },
+    };
+    if (type === 'file') {
+      assert.throws(() => execFileSync(script, ['--apply'], options), /unexpected path type/);
+    } else {
+      assert.match(execFileSync(script, ['--apply'], options), /verified ignored local workspace/);
+    }
+  });
+}
 
 test('preserves deleted ignore file and index', t => {
   const {at, run, git} = fixture(t);
@@ -156,7 +181,7 @@ test('a trailing newline cannot redirect setup to a sibling checkout', t => {
   const {at, git} = fixture(t);
   git('init','-q','repo');
   git('init','-q','repo\n');
-  execFileSync('python3',[script,'--apply'],{cwd:at('repo\n')});
+  execFileSync(script,['--apply'],{cwd:at('repo\n')});
   assert.ok(existsSync(at('repo\n/.local/scratch')));
   assert.ok(!existsSync(at('repo/.gitignore')) && !existsSync(at('repo/.local')));
 });
@@ -173,9 +198,7 @@ test('preserves a staged deletion of the ignore file', t => {
 });
 
 function audit(at) {
-  return JSON.parse(execFileSync('python3', [
-    '-I', resolve('skills/repo-baseline-setup/scripts/audit.py'), at('.')
-  ], { encoding: 'utf8', timeout: 5000 }));
+  return JSON.parse(execFileSync(auditCommand, [at('.')], { encoding: 'utf8', timeout: 5000 }));
 }
 
 test('audit sees conventional targets without executing either runner', t => {
