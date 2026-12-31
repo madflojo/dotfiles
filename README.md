@@ -1,9 +1,38 @@
 # dotfiles 🧰
 
-Terminal and editor settings, shared agent instructions, and reusable skills.
-Install individual skills or use the shared agent guidance below.
+This is a working configuration repository for terminal tools, editors, and
+coding agents. The skills and instructions evolve as experiments become useful
+or get retired. Use a reviewed commit for repeatable installs and refresh when
+you want the changes from a newer revision.
 
 [![License](https://img.shields.io/github/license/madflojo/dotfiles)](LICENSE)
+
+## Set up a new machine
+
+Install Git and the coding agent you use. To install skills, also install
+GitHub CLI with `gh skill install` support. The full profile uses Node.js 22+
+to read the catalog. The repository
+also contains Vim, tmux, and Carbon settings. Inspect each file before
+copying it to an existing configuration.
+
+```sh
+git clone https://github.com/madflojo/dotfiles.git
+cd dotfiles
+git checkout --detach REVIEWED_DOTFILES_SHA
+```
+
+Replace `REVIEWED_DOTFILES_SHA` with the commit you inspected.
+
+Choose how much to install.
+
+| Setup | What to install | Start here |
+| --- | --- | --- |
+| Minimal | One skill for a current task, or just the editor and terminal settings | [Install one skill](docs/skills.md#install-one-skill) |
+| Full engineering profile | Shared agent guidance and all skills listed under `required`. Add optional tools for the work you do. | [Agent guidance](#agent-guidance-installation) and [stage the full profile](docs/suite.md#set-up-or-refresh) |
+
+On a machine with existing customizations, back up the destinations first.
+After installation, start a fresh session and confirm it can find the
+guidance and selected skills. The checkout does not install anything by itself.
 
 ## Bundled agent skills
 

@@ -2,15 +2,18 @@
 
 [Required skills](../required-skills.json) lists source directories or
 GitHub repositories and exact skill names. Ownership and loading are
-independent. Go Style belongs to the suite even when a
-writing session has no use for them.
+independent. Add Go Style when working on Go. For a minimal setup, install
+only the task-specific packages you need. The full profile starts with
+`required`, then adds tools from `onDemand` for the work you do.
 
 ## Set up or refresh
 
-1. Start with `required` for the personal engineering profile. Use dotfiles
-   from the same revision as the shared AGENTS files. Resolve external
-   names in a reviewed source checkout. Record its revision locally.
-   The list selects packages and does not lock versions.
+1. For a new machine, follow the [README setup](../README.md#set-up-a-new-machine).
+   For a full profile, install the shared AGENTS files from the same dotfiles
+   revision. Clone [caveman](https://github.com/JuliusBrussee/caveman) separately
+   and run `git checkout --detach REVIEWED_CAVEMAN_SHA` in its checkout, replacing
+   the placeholder with the reviewed commit. Set `CAVEMAN_REPO` to that checkout's
+   absolute path. The manifest selects packages. Record both source SHAs.
 2. Stage each whole package in a fresh directory. From the dotfiles root,
    with STAGE set to a new absolute directory and CAVEMAN_REPO to a
    reviewed upstream checkout, use Node 22+ and GitHub CLI with skill support.
@@ -29,10 +32,33 @@ writing session has no use for them.
    ```
 
 3. Compare staged packages, including references and scripts, with the
-   active installation. Check for local edits and duplicate skill names
-   across roots. Test in an isolated session. Preserve a backup and use
-   the [installation guide](skills.md) for authorized changes. Restore the
-   previous packages and matching instructions together if checks fail.
+   active installation. Back up existing packages and check for duplicate
+   skill names. From the dotfiles checkout, use the same sources to install
+   the full profile for Codex. Keep `CAVEMAN_REPO` exported. This block is
+   for a fresh profile. For a refresh, back up the changed packages and use
+   the same install command with `--force` only for each approved replacement.
+
+   ```sh
+   sh <<'PROFILE_INSTALL'
+   [ -n "$CAVEMAN_REPO" ] || exit 1
+   list="require('./required-skills.json').required['./skills']"
+   names=$(node -p "$list.join(' ')") || exit 1
+   [ -n "$names" ] || exit 1
+   for name in $names
+   do
+     gh skill install . "$name" \
+       --from-local --agent codex --scope user || exit 1
+   done
+   gh skill install "$CAVEMAN_REPO" caveman \
+     --from-local --agent codex --scope user || exit 1
+   gh skill list --agent codex --scope user
+   PROFILE_INSTALL
+   ```
+
+   Check the listed names against the `required` groups, including caveman.
+   In a fresh Codex session, ask it to use `learn-this-project` for one repo and
+   confirm it found the installed skill. If verification fails, restore the
+   previous packages and matching instructions together.
 4. Add `onDemand` packages by activity. Keep `compare` for explicit
    [paired trials](../skills/once-bitten/references/dual-use.md).
    `reserve` records alternatives outside the default setup. No section
@@ -84,8 +110,16 @@ Keep Diagram Quality responsible for what a picture communicates.
 When enriching it, separate diagram choice and layout from Mermaid
 syntax and rendering. Preserve direction, failure paths and the meaning
 of line styles. Test a rendered example at its actual reading size.
-Keep slide delivery independent so presentation conventions can evolve
-without affecting diagrams in technical documentation.
+Diagram Design and Mermaid Diagrams are candidates for consolidation into
+the diagram workflow. Keep their current catalog routes until the bundled
+skill covers their distinct layout and syntax tasks. Keep slides separate
+from technical diagrams. Evaluate whether local tailoring warrants a copy
+of the slides guidance before adding one.
+
+Use Playwright CLI as a tool-specific reference. Compare any proposed local
+copy on freshness, supported commands, and maintenance before choosing it.
+For general skill authoring, use Skill Creator. Grafana Skill Authoring is a
+reserve reference for Grafana's Tessl rubric and contributor checks.
 
 ## Choose how to maintain a skill
 
@@ -126,7 +160,9 @@ Check task results and missed duties before comparing tokens. Include
 a no-skill control when measuring improvement. Keep plugins, hooks and
 model settings consistent within a comparison.
 
-Use [activity cases](../evals/engineering-activities.json) for model trials.
+The [required-skill cases](../evals/required-skills.json) give each skill in
+the full profile a first evaluation. Use [activity cases](../evals/engineering-activities.json)
+for comparisons across routes.
 Send only the prompt and shared instruction. Record which files the agent
 requested and score its answer against the expectation independently. Use
 fresh cases before drawing conclusions about transfer to unfamiliar tasks.

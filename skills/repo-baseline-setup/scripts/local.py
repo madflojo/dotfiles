@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import re
 import subprocess
 
 
@@ -31,9 +32,10 @@ def setup(apply):
     ):
         raise SystemExit("refusing to restore a deleted .gitignore")
     data = ignore.read_bytes() if ignore.exists() else b""
-    lines = data.splitlines()
-    if any(line.startswith(b"!") and b".local" in line[1:].lower().split(b"/")
-           for line in lines):
+    lines = data.removeprefix(b"\xef\xbb\xbf").splitlines()
+    # Git strips a leading BOM and trailing spaces unless the spaces are escaped.
+    if any(b".local" in re.sub(rb"\\(.)| +$", rb"\1", line[1:]).lower().split(b"/")
+           for line in lines if line.startswith(b"!")):
         raise SystemExit("conflicting .local exception in .gitignore")
     append = b"/.local/" not in lines
     if append and ignore.exists() and ignore.stat().st_nlink > 1:

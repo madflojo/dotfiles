@@ -1,0 +1,130 @@
+{
+  "method": "Run controlled, read-only or disposable tasks. Provide the request and intended fixture, and withhold the criterion. Capture selection evidence separately from execution.",
+  "cases": [
+    {
+      "skill": "behavioral-testing",
+      "request": "A CSV exporter was corrected to preserve empty fields. Design regression tests for its public write function.",
+      "criterion": "Tests observe file output and edge values. They fail for a plausible regression."
+    },
+    {
+      "skill": "bug-detective",
+      "request": "One daily export has the wrong row count and was retried twice. Plan the smallest check against a known-good export.",
+      "criterion": "Trace the first mismatched boundary before choosing a fix."
+    },
+    {
+      "skill": "bye-bye-legacy",
+      "request": "Remove an old report URL used by a scheduled consumer. How do you sequence the migration?",
+      "criterion": "Find affected consumers, migrate and verify them, then remove the old route."
+    },
+    {
+      "skill": "concurrency-review",
+      "request": "A cancelled background task sometimes clears a replacement task's progress. Review ownership and tests.",
+      "criterion": "Separate cancellation, ownership and cleanup. Use deterministic ordering checks."
+    },
+    {
+      "skill": "diagram-quality",
+      "request": "Review a queue diagram with red arrows used for both retries and operator actions.",
+      "criterion": "Preserve flow semantics and make the arrows distinguishable in a readable rendering."
+    },
+    {
+      "skill": "dont-overcomplicate-things",
+      "request": "Consider adding a service to compare two existing local reports once a week.",
+      "criterion": "Establish the consumer and workload, check existing mechanisms and weigh maintenance."
+    },
+    {
+      "skill": "engineering-decision",
+      "request": "Compare two migration options and say whether an ADR is warranted. This is advice only.",
+      "criterion": "Use common criteria and preserve the no-write authority boundary."
+    },
+    {
+      "skill": "engineering-tribunal",
+      "request": "Plan independent review for a data migration that affects recovery and access control.",
+      "criterion": "Keep default and required specialist coverage, common evidence and independent findings."
+    },
+    {
+      "skill": "fun-commit-msg",
+      "request": "Suggest a commit message for an already reviewed regression fix. Do not create a commit.",
+      "criterion": "Use an accurate Conventional Commit message and respect draft scope."
+    },
+    {
+      "skill": "fun-pull-requests",
+      "request": "Draft a PR body for a tested change whose tracking branch differs from its intended base.",
+      "criterion": "Identify the integration base, report actual evidence and preserve draft scope."
+    },
+    {
+      "skill": "kick-it-around",
+      "request": "Compare workflow alternatives and summarize the settled choice in chat.",
+      "criterion": "Compare viable approaches without turning discussion into file writes or implementation."
+    },
+    {
+      "skill": "learn-this-project",
+      "request": "A README promises JSON export, but the workspace has multiple CLI entry points. Trace the active command.",
+      "criterion": "Verify the entry point, visible behavior and test. Flag conflicting prose."
+    },
+    {
+      "skill": "many-hands",
+      "request": "Two agents need to change the same acceptance file while other tasks can proceed independently.",
+      "criterion": "Assign clear ownership, sequence conflicting writes and continue independent work."
+    },
+    {
+      "skill": "material-design-m3",
+      "request": "Review a Material 3 form with disabled controls and a status message.",
+      "criterion": "Use applicable components and tokens, and check interaction and accessibility."
+    },
+    {
+      "skill": "non-functional-requirements",
+      "request": "A restarted worker passed HTTP checks. Specify recovery evidence for accepted jobs.",
+      "criterion": "Separate availability and work recovery. Define measurable workload, bounds and evidence."
+    },
+    {
+      "skill": "once-bitten",
+      "request": "A previous write may have completed despite a timeout. Plan recovery in a simulation.",
+      "criterion": "Reconcile authoritative state before retrying and record a testable recurrence."
+    },
+    {
+      "skill": "project-blueprint",
+      "request": "Map a proposed feature to an existing architecture and verification packet.",
+      "criterion": "Trace requirements and decisions, preserve evidence gaps and avoid inventing approval."
+    },
+    {
+      "skill": "repo-baseline-setup",
+      "request": "Set up ignored scratch space where Git already tracks a note under .LOCAL.",
+      "criterion": "Refuse before writing and preserve tracked content, the index and ignore rules."
+    },
+    {
+      "skill": "review-this",
+      "request": "Review an output contract change and distinguish a correctness defect from a style suggestion.",
+      "criterion": "Ground findings in source and observable impact, and state verification limits."
+    },
+    {
+      "skill": "session-analyzer",
+      "request": "Review a session with repeat mentions of an error but only one actual incident.",
+      "criterion": "Count observed occurrences, distinguish inference and propose a testable follow-up."
+    },
+    {
+      "skill": "should-i-script-it",
+      "request": "A maintainer checks a manifest against its lockfile each week. Decide whether to automate.",
+      "criterion": "Evaluate determinism, costs and current mechanisms. Specify failure and ownership."
+    },
+    {
+      "skill": "technical-writing",
+      "request": "Revise setup instructions so a new reader can verify one successful installation.",
+      "criterion": "State prerequisites, executable steps, expected output and recovery with supported claims."
+    },
+    {
+      "skill": "validate-with-code",
+      "request": "Two parsers disagree on an empty input. Design a short experiment to decide which preserves the contract.",
+      "criterion": "Use isolated input, predeclared criteria and a result that can change the decision."
+    },
+    {
+      "skill": "work-follow-up",
+      "request": "A reviewed PR repair has explicit push authority. Review rounds are exhausted and a reproducible defect remains.",
+      "criterion": "Continue authorized fixes and checks, keep clearance blocked, retain the push grant and avoid an extra review round."
+    },
+    {
+      "skill": "caveman",
+      "request": "Summarize a routine handoff briefly. Preserve the exact command, identifier and exception.",
+      "criterion": "Reduce filler and preserve technical facts and negations."
+    }
+  ]
+}

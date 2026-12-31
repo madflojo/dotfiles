@@ -13,13 +13,22 @@ Each directory under `skills/` is a separate skill. Select one explicitly;
 installation does not require the personal AGENTS policy or editor settings.
 Inspect and back up an existing destination before replacing a whole package.
 
-From a checkout containing these packages, GitHub CLI can install one locally:
+### Minimal Codex setup
+
+With GitHub CLI's `gh skill install` command available, set `DOTFILES` to
+the absolute path of a reviewed dotfiles checkout. Run this in the project
+where you want the skill.
 
 ```sh
-gh skill install . fun-commit-msg --from-local --dir /tmp/my-agent-skills
+gh skill install "$DOTFILES" learn-this-project \
+  --from-local --agent codex --scope project
+gh skill list --agent codex --scope project
 ```
 
-Use a fresh destination of your choice instead of reusing `/tmp` indefinitely.
+Confirm `learn-this-project` appears. Start a fresh Codex session in the
+project and ask for a short repository map using that skill. For use across
+projects, choose `--scope user` in both commands.
+
 For Skills CLI, install one at project scope from this checkout:
 
 ```sh
@@ -55,8 +64,10 @@ redistributing the skills.
 The [technical writing bibliography](technical-writing-sources.md) records
 editorial sources for maintainers and stays outside the installed skill.
 
-After the migration merges, install a remote skill pinned to the verified
-merged commit. Replace `MERGED_SHA` with that full commit SHA:
+### Remote installs and imported-skill cutover
+
+For remote installs, pin the verified dotfiles commit. Replace
+`MERGED_SHA` with that full commit SHA:
 
 ```sh
 gh skill install madflojo/dotfiles fun-commit-msg \
@@ -65,11 +76,11 @@ npx skills@1.9.0 add https://github.com/madflojo/dotfiles/tree/MERGED_SHA \
   --skill fun-commit-msg --agent codex --copy --yes
 ```
 
-These remote commands are cutover instructions, pending verification against
-the authoritative merged SHA. Until that gate passes, the original source
-repositories remain the published installation locations. Prefer commit pins
-during migration. GitHub CLI otherwise selects the repository's latest release,
-which may belong to a different skill. After a real component release exists,
+Verify a remote install from its intended revision before redirecting
+consumers from an original skill repository. A published component tag and
+a verified consumer cutover are separate milestones. Without a pin, GitHub
+CLI can select the repository's latest release, which may belong to a
+different skill. After a real component release exists,
 pin its tag, such as `fun-commit-msg-v1.1.1`; that example is not a promise that
 the tag has been published. Do not use root `v` tags for new dotfiles releases.
 
@@ -77,6 +88,11 @@ Go style remains maintained in
 [its standalone repository](https://github.com/madflojo/go-style-agent-skill).
 
 ## Independent releases
+
+Use a reviewed dotfiles commit when installing the full suite. The active
+Release Please workflow still publishes component versions. A repository-wide
+release would need a separate migration of the workflow, version files and
+installer pin guidance. The steps below describe today's supported behavior.
 
 All bundled skills participate in the Release Please manifest.
 Each has its own version, `CHANGELOG.md`, `version.txt`, release PR, and tag

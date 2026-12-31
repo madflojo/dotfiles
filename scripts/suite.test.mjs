@@ -17,6 +17,16 @@ test('required skills cover every package once and keep trials optional', () => 
   assert.equal(Object.values(suite.compare).flat().length, 6);
 });
 
+test('every required skill has a representative evaluation case', () => {
+  const required = Object.values(read('required-skills.json').required).flat();
+  const cases = read('evals/required-skills.json').cases;
+  assert.deepEqual(cases.map(item => item.skill).sort(), required.sort());
+  for (const item of cases) {
+    assert.ok(item.request.trim(), item.skill);
+    assert.ok(item.criterion.trim(), item.skill);
+  }
+});
+
 test('documented staging stops before installation on failed or empty lookup', () => {
   const example = readFileSync('docs/suite.md', 'utf8').split('```sh\n')[1].split('```')[0];
   for (const [lookup, count] of [['return 1', 0], ['return 0', 0], ['echo first second', 3]]) {

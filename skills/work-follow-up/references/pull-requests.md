@@ -22,7 +22,10 @@ support a finding, record a reasoned disagreement; escalate unresolved risk or
 scope choices to the competent owner.
 
 An authorized repair uses the normal repository workflow, independent review,
-and fresh affected checks. Preserve user edits and branch ownership. Resolve a
+and fresh affected checks. A review limit can leave clearance pending. Continue
+authorized corrections and independent work, and carry forward existing push
+or publication authority for the same scope. Preserve user edits and branch
+ownership. Resolve a
 thread only after its finding is addressed and verified; explain an
 evidence-backed disagreement rather than deleting dissent. A comment requesting
 a larger feature does not authorize scope expansion.

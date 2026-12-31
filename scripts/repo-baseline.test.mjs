@@ -87,23 +87,31 @@ test('reports contradictory rules without rewriting user intent', t => {
   assert.ok(!existsSync(at('.local')));
 });
 
-test('preserves an explicit uppercase workspace exception', t => {
-  const {at, git, run} = fixture(t);
-  git('config', 'core.ignoreCase', 'true');
-  const input = '!/.LOCAL/\n';
-  writeFileSync(at('.gitignore'), input);
-  mkdirSync(at('.local'));
-  writeFileSync(at('.local/data'), 'keep');
+const workspaceExceptions = {
+  'uppercase component': '/*\n!/.LOCAL/\n',
+  'escaped literal': '/*\n!/\\.local/\n',
+  'escaped uppercase literal': '/*\n!/\\.LOCAL/\n',
+  'unescaped trailing spaces': '/*\n!/\\.local   \n',
+  'UTF-8 BOM on the first line': '\uFEFF!/\\.local/\n',
+};
+for (const [description, input] of Object.entries(workspaceExceptions)) {
+  test('preserves explicit workspace exception with ' + description, t => {
+    const {at, git, run} = fixture(t);
+    git('config', 'core.ignoreCase', 'true');
+    writeFileSync(at('.gitignore'), input);
+    mkdirSync(at('.local'));
+    writeFileSync(at('.local/data'), 'keep');
 
-  const status = () => git('status', '--porcelain', '--untracked-files=all');
-  const before = status();
-  assert.match(before, /[.]local[/]data/);
-  assert.throws(() => run('--apply'), /conflict/);
-  assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
-  assert.equal(readFileSync(at('.local/data'), 'utf8'), 'keep');
-  assert.equal(status(), before);
-  assert.ok(!existsSync(at('.local/scratch')));
-});
+    const status = () => git('status', '--porcelain', '--untracked-files=all');
+    const before = status();
+    assert.match(before, /[.]local[/]data/);
+    assert.throws(() => run('--apply'), /conflict/);
+    assert.equal(readFileSync(at('.gitignore'), 'utf8'), input);
+    assert.equal(readFileSync(at('.local/data'), 'utf8'), 'keep');
+    assert.equal(status(), before);
+    assert.ok(!existsSync(at('.local/scratch')));
+  });
+}
 
 test('does not append through a hard link', t => {
   const {at, run} = fixture(t);
@@ -116,9 +124,10 @@ test('does not append through a hard link', t => {
 
 test('unrelated local file exception survives', t => {
   const {at, run} = fixture(t);
-  writeFileSync(at('.gitignore'),'!.local.env\n');
+  const input = '!.local.env\n!/.local\\ \n';
+  writeFileSync(at('.gitignore'), input);
   run('--apply');
-  assert.equal(readFileSync(at('.gitignore'),'utf8'),'!.local.env\n/.local/\n');
+  assert.equal(readFileSync(at('.gitignore'), 'utf8'), input + '/.local/\n');
 });
 
 test('preserves deleted ignore file and index', t => {

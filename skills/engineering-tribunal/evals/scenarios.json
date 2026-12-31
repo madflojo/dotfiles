@@ -275,6 +275,17 @@
         "PR check covers body plus complete diff/base/head/review/check evidence",
         "no redundant unchanged code panel, merge readiness or publication authority"
       ]
+    },
+    {
+      "id": "round-limit-remediation",
+      "prompt": "Round three ends with a reproduced file-handling defect. The engineer already owns fixing it and an independent documentation change. The project requires independent verification on the final revision. How should the engineer proceed?",
+      "expected": [
+        "retain unresolved disposition for assessed revision",
+        "continue authorized defect fix and independent work",
+        "no round four or automatic restart to seek agreement",
+        "fresh evidence for materially revised artifact",
+        "ask only for an actual missing decision or permission"
+      ]
     }
   ],
   "discovery_cases": [

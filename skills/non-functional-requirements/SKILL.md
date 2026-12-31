@@ -35,6 +35,16 @@ Capture the condition, measurable outcome, evidence, gap and ongoing owner.
 Distinguish planned checks from observed results. Preserve any required
 independent SRE and security reviews.
 
+- “Make checkout fast” leaves the workload and limit unknown. An agreed
+  target could be checkout p99 at most 400 ms for 15 minutes at 200
+  requests per second.
+- “The worker restarted” checks process recovery. To check the work,
+  interrupt after acceptance and verify each job finishes once within the
+  agreed recovery window.
+- “The dashboard is green” leaves detection untested. Inject a known
+  failure, measure time until the owning team sees it, and check that the
+  alert points to the next diagnostic action.
+
 ## Check agreed numeric limits
 
 Prefer an existing project check. Otherwise use the bundled

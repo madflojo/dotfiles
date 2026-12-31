@@ -10,13 +10,17 @@ test('each canonical role has one complete, addressable brief', () => {
   assert.equal(roles.length, 14);
   assert.equal(new Set(roles.map(m => m[1])).size, roles.length);
   for (const [, id, title] of roles) {
-    const sections = catalog.split('## ' + title + '\n');
-    assert.equal(sections.length, 2, title);
-    const brief = sections[1].split('\n## ')[0];
+    const location = 'roles/' + id + '.md';
+    assert.ok(catalog.includes('[' + title + ' persona](' + location + ')'), id);
+    const brief = read('skills/engineering-tribunal/references/' + location);
+    assert.ok(brief.startsWith('# ' + title + '\n'), title);
     assert.ok(brief.includes('`' + id + '`'), id);
     for (const field of ['Prefer', 'Reconsider', 'Evidence']) {
       const value = brief.split('**' + field + '.** ')[1]?.split('\n')[0];
       assert.ok(value?.trim(), title + ' ' + field);
+    }
+    for (const section of ['What I care about', "What I don't care about", 'Uncompromising principles', 'Watch items']) {
+      assert.ok(brief.includes('## ' + section + '\n'), title + ' ' + section);
     }
   }
 });

@@ -25,13 +25,16 @@ same-round peer conclusions before submission. Use fresh independent contexts
 with the relevant coverage. A focused review follows the same bounds with one
 reviewer, not three fabricated perspectives in one context.
 
-At round 3, unresolved disagreement or blockers go to the user/competent
-existing authority with the assessed version, constraints, viable options,
-findings/dispositions, risks, and exact next decision/evidence required. Do not
-run round 4, automatically create another lifecycle, rename the question, or
-replace dissenters merely to obtain agreement. A genuinely changed scope can
-require a new review only under competent direction, not facilitator evasion.
-Subsequent edits are not covered by an earlier successful assessment.
+At round 3, close the review with the assessed version, unresolved findings,
+risks, and evidence needed. Keep clearance pending wherever a blocker remains.
+Continue authorized fixes, verification, and independent work. Ask the
+competent authority only for a specific missing decision, permission, or
+evidence they must provide. A round limit does not revoke a prior grant.
+
+Do not run round 4, reset the same assessment, or replace dissenters to
+obtain agreement. A materially revised artifact can need a fresh checkpoint
+under the governing review policy. Retain the closed review and its findings.
+New evidence and review must cover the revised artifact before clearance.
 
 ## Agreement and escalation
 
