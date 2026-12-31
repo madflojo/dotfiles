@@ -3,10 +3,10 @@
 .PHONY: help lint lint-markdown lint-links tests check
 
 help:
-	@printf '%s\n' 'npm ci first; Node 22+ and Lychee 0.24.2 required.' \
+	@printf '%s\n' 'npm ci first; Go 1.26+, Node 22.20+, gh skill, and Lychee 0.24.2 required.' \
 	  'make lint   Markdown and local links/fragments' \
 	  'make tests  Package validation, release fixtures and isolated installs' \
-	  'make test-blueprint  Handbook integration tests (Node 26.15+, 26.x)'
+	  'make test-blueprint  Handbook integration tests (Node 26.15.1+, 26.x)'
 
 lint: lint-markdown lint-links
 

@@ -1,11 +1,57 @@
 # dotfiles 🧰
 
-Terminal and editor settings, shared agent instructions, and reusable skills.
-Install individual skills or use the shared agent guidance below.
+This is a working configuration repository for terminal tools, editors, and
+coding agents. The skills and instructions evolve as experiments become useful
+or get retired. Use a reviewed commit for repeatable installs and refresh when
+you want the changes from a newer revision.
 
 [![License](https://img.shields.io/github/license/madflojo/dotfiles)](LICENSE)
 
+## Set up a new machine
+
+- **Basic setup.** Install Git and your coding agent. The selective install
+  examples use GitHub CLI with `gh skill install` support. The optional
+  Skills CLI path uses Node.js 22.20+ with npm.
+- **Full profile setup.** Also install Node.js 22+ to read the catalog.
+- **Use bundled helpers.** Install Go 1.26+. Workspace setup also uses Git
+  on macOS or Linux.
+- **Develop and validate.** Install Go 1.26+, Git, GitHub CLI with skill support,
+  Node.js 22.20+ with npm, Make, and Lychee 0.24.2. Use Node.js 26.15.1+ in the
+  26.x series for the optional Blueprint handbook.
+
+The repository also contains Vim, tmux and Carbon settings. Inspect each file
+before copying it over an existing configuration.
+
+```sh
+git clone https://github.com/madflojo/dotfiles.git
+cd dotfiles
+git checkout --detach REVIEWED_DOTFILES_SHA
+```
+
+Replace `REVIEWED_DOTFILES_SHA` with the commit you inspected.
+
+Choose how much to install.
+
+| Setup | What to install | Start here |
+| --- | --- | --- |
+| Minimal | One skill for a current task, or just the editor and terminal settings | [Install one skill](docs/skills.md#install-one-skill) |
+| Full engineering profile | Shared agent guidance and all skills listed under `required`. Add optional tools for the work you do. | [Agent guidance](#agent-guidance-installation) and [stage the full profile](docs/suite.md#set-up-or-refresh) |
+
+On a machine with existing customizations, back up the destinations first.
+After installation, start a fresh session and confirm it can find the
+guidance and selected skills. The checkout does not install anything by itself.
+
 ## Bundled agent skills
+
+See the [suite guide](docs/suite.md) for the default setup, optional
+skills and how to refresh a local installation.
+
+Interactive workflows cover setup, exploration, delegation and recovery
+with `repo-baseline-setup`, `kick-it-around`, `many-hands` and `once-bitten`.
+Engineering knowledge answers specific technical questions. Tribunal
+personas define what reviewers value. Use the optional
+[comparison guide](skills/once-bitten/references/dual-use.md) to evaluate
+a replacement alongside an installed skill.
 
 | Skill | What it does |
 | --- | --- |
@@ -16,6 +62,18 @@ Install individual skills or use the shared agent guidance below.
 | [learn-this-project](skills/learn-this-project/SKILL.md) | Explore a repository and explain how it works, with evidence |
 | [review-this](skills/review-this/SKILL.md) | Review code and documentation for concrete issues |
 | [dont-overcomplicate-things](skills/dont-overcomplicate-things/SKILL.md) | Choose the simplest design that meets the consumer’s needs and explain when extra complexity is worthwhile |
+| [repo-baseline-setup](skills/repo-baseline-setup/SKILL.md) | Bootstrap a repo and ignored local workspace |
+| [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
+| [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
+| [bug-detective](skills/bug-detective/SKILL.md) | Isolate the first wrong result |
+| [bye-bye-legacy](skills/bye-bye-legacy/SKILL.md) | Migrate callers and verify safe removal |
+| [should-i-script-it](skills/should-i-script-it/SKILL.md) | Decide which repeated checks to automate |
+| [once-bitten](skills/once-bitten/SKILL.md) | Recover safely and turn corrections into tests |
+| [validate-with-code](skills/validate-with-code/SKILL.md) | Test a disputed assumption before choosing a design |
+| [engineering-decision](skills/engineering-decision/SKILL.md) | Compare alternatives and preserve decision evidence |
+| [behavioral-testing](skills/behavioral-testing/SKILL.md) | Challenge weak tests at the public interface |
+| [concurrency-review](skills/concurrency-review/SKILL.md) | Trace competing owners, cancellation and cleanup |
+| [non-functional-requirements](skills/non-functional-requirements/SKILL.md) | Identify measurable operating requirements and evidence gaps |
 | [engineering-tribunal](skills/engineering-tribunal/SKILL.md) | Bring independent reviewers to consequential engineering decisions |
 | [diagram-quality](skills/diagram-quality/SKILL.md) | Make diagrams easier to follow while keeping them technically accurate |
 | [technical-writing](skills/technical-writing/SKILL.md) | Draft, edit, and review technical documentation, including ADRs, RFDs, PRDs, and architecture blueprints |

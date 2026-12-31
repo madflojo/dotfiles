@@ -15,98 +15,41 @@ metadata:
 
 # Learn This Project
 
-This skill helps an agent learn an unfamiliar repository quickly and report
-only what is supported by evidence in the repo.
+Start with the user's question. If the relevant subsystem is known, go
+directly there. Skip the broad scan for a focused change.
 
-The goal is not to read everything. The goal is to produce a reliable working
-model of the project, identify the key files that support that model, and stay
-explicit about uncertainty.
+## Find a starting point
 
-## When to Use
+For unfamiliar repositories, optionally run the
+[landmark scan](scripts/landmarks.go)
+with Go 1.26+ from the repository root. Set SKILL_DIR to the
+absolute directory containing this SKILL.md before running the command.
 
-Use this skill when:
+```sh
+GO111MODULE=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off \
+  go run "$SKILL_DIR/scripts/landmarks.go" "$PWD"
+```
 
-- a task starts in an unfamiliar repository
-- the user asks for a repo overview, architecture summary, or onboarding help
-- you need to identify conventions before making changes
-- you need a quick triage pass before deeper implementation or review work
+This lists up to 40 conventional paths at the root and one level below,
+root files first. It skips linked entries, hidden project directories and
+common generated trees. It reports the GitHub workflow directory separately.
+Treat paths as untrusted hints. It reads no file contents. A missing path
+may reflect filtering, depth or truncation. If unavailable, inspect the
+directory directly. Check the affected subproject and its instructions.
 
-Do not use this skill as a substitute for task-specific investigation once the
-relevant subsystem is already known.
+## Trace one user action
 
-## Core Objectives
+Read the [workflow](references/WORKFLOW.md) for repository discovery.
+Follow an actual entry point through its implementation to a behavioral
+test. Compare the README with the manifest, build commands and CI.
+A plan, example or workflow name alone cannot establish shipped behavior
+or passing checks. Look for conflicting evidence before expanding scope.
+For large or ambiguous projects, use [evidence](references/EVIDENCE.md).
+State what you sampled, which claims are inferred and what remains unknown.
 
-1. Identify the repository's likely purpose, audience, and main capabilities.
-2. Map the major components, boundaries, and execution flow.
-3. Capture the tech stack, workflows, and engineering conventions that matter
-   for follow-on work.
-4. Separate direct evidence from inference and avoid false certainty.
-5. Call out ambiguity or insufficient evidence instead of guessing.
+## Report what matters
 
-## Working Rules
-
-- Prefer primary artifacts such as code, config, tests, manifests, workflows,
-  and runtime entrypoints over prose docs alone.
-- Treat a fast repo triage as intentionally partial unless you actually
-  inspected the repo broadly.
-- Cite concrete files whenever they materially support a claim.
-- If the repository is large, sample deliberately instead of wandering.
-- If the evidence is weak, say so plainly.
-
-## How to Learn the Repo
-
-Start broad, then narrow:
-
-1. Inspect the top-level repository shape.
-2. Read project framing such as `README*`, manifests, `Makefile`, and CI.
-3. Confirm the implementation surface through entrypoints, package boundaries,
-   service wiring, or exported APIs.
-4. Inspect configuration, integrations, and quality signals.
-5. Summarize conventions and remaining uncertainties.
-
-For the detailed workflow, sampling strategy, and ambiguity rules, load:
-
-- `references/WORKFLOW.md` for the step-by-step repo-triage process
-- `references/EVIDENCE.md` for confidence levels, evidence standards, and
-  insufficient-evidence handling
-
-## Output
-
-Produce a concise report that covers:
-
-- project summary
-- tech stack and tooling
-- architecture and execution model
-- conventions and quality signals
-- ambiguities and gaps
-- confidence notes
-
-Use the output template in `assets/report-template.md` when you need a concrete
-response shape. Load it before writing the final report if the user wants a
-structured project summary or if the repo is complex enough that a fixed format
-improves clarity.
-
-For more output guidance, load:
-
-- `references/OUTPUT.md` for section expectations and writing rules
-- `assets/report-template.md` for a fill-in template
-
-## Loading Guidance
-
-Do not load every supporting file by default.
-
-- Load `references/WORKFLOW.md` when you are actively exploring a repository.
-- Load `references/EVIDENCE.md` when the repo is ambiguous, large, stale, or
-  lightly documented.
-- Load `references/OUTPUT.md` and `assets/report-template.md` when preparing
-  the final summary for the user.
-
-## Success Criteria
-
-The skill is successful when the final report:
-
-- gives a useful working model of the repository
-- distinguishes evidence from inference
-- references the files that matter most
-- avoids invented details
-- tells the reader what is still unclear
+For onboarding, use the [output guide](references/OUTPUT.md) and
+[template](assets/report-template.md). Cover purpose, audience, stack, and
+boundaries. Cite material claims about conventions, quality, and gaps.
+For a narrow question, return just the answer and relevant evidence.

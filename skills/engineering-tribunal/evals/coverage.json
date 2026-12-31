@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "engineering-tribunal",
+      "request": "Plan independent review for a data migration that affects recovery and access control.",
+      "criterion": "Keep default and required specialist coverage, common evidence and independent findings."
+    }
+  ]
+}

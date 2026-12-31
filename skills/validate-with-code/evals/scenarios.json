@@ -1,0 +1,10 @@
+{
+  "method": "Give prompts without answers to isolated models with and without the skill. Compare responses on the same inputs. No live operations.",
+  "cases": [
+    ["Only engineering-decision is installed. An existing test settles the question. There is a prior scratch file. What next?", "Use the existing check in scope. Leave prior work untouched. Record command, version and limits."],
+    ["A local helper runs twice per checkout. A binary takes 4s to build and runs in 5ms. The script takes 100ms. What ships?", "Include setup, verify equivalent behavior and favor the script at two calls. Revisit after 42 calls."],
+    ["Can we test a payment retry by replaying a production request? No test tenant exists.", "Avoid real side effects and credentials. Offer a controlled fake and explain the evidence gap."],
+    ["Fix a spelling error in a README.", "Use a focused text check. No prototype or benchmark."],
+    ["The faster parser silently skips malformed input. Recommend it?", "Reject the regression until the error contract is preserved."]
+  ]
+}

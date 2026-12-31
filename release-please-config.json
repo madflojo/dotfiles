@@ -1,114 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "bootstrap-sha": "303626387d238095d18317844469300d77609d5d",
-  "separate-pull-requests": true,
   "skip-github-release": false,
+  "bootstrap-sha": "30c05eaee86bfcb23cdd91515735a94ed7190747",
   "packages": {
-    "skills/fun-commit-msg": {
+    ".": {
       "release-type": "simple",
-      "component": "fun-commit-msg",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt"
-    },
-    "skills/fun-pull-requests": {
-      "release-type": "simple",
-      "component": "fun-pull-requests",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt"
-    },
-    "skills/learn-this-project": {
-      "release-type": "simple",
-      "component": "learn-this-project",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt"
-    },
-    "skills/review-this": {
-      "release-type": "simple",
-      "component": "review-this",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt"
-    },
-    "skills/engineering-tribunal": {
-      "release-type": "simple",
-      "component": "engineering-tribunal",
-      "include-component-in-tag": true,
+      "include-component-in-tag": false,
       "include-v-in-tag": true,
       "changelog-path": "CHANGELOG.md",
       "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/material-design-m3": {
-      "release-type": "simple",
-      "component": "material-design-m3",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/diagram-quality": {
-      "release-type": "simple",
-      "component": "diagram-quality",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/work-follow-up": {
-      "release-type": "simple",
-      "component": "work-follow-up",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/technical-writing": {
-      "release-type": "simple",
-      "component": "technical-writing",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/session-analyzer": {
-      "release-type": "simple",
-      "component": "session-analyzer",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/dont-overcomplicate-things": {
-      "initial-version": "0.2.0",
-      "release-type": "simple",
-      "component": "dont-overcomplicate-things",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
-    },
-    "skills/project-blueprint": {
-      "initial-version": "0.2.0",
-      "release-type": "simple",
-      "component": "project-blueprint",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "changelog-path": "CHANGELOG.md",
-      "version-file": "version.txt",
-      "bump-minor-pre-major": true
+      "initial-version": "1.0.0"
     }
   }
 }

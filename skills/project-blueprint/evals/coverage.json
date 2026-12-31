@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "project-blueprint",
+      "request": "Map a proposed feature to an existing architecture and verification packet.",
+      "criterion": "Trace requirements and decisions, preserve evidence gaps and avoid inventing approval."
+    }
+  ]
+}

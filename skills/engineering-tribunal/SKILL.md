@@ -25,6 +25,19 @@ artifact. Do not treat early clarification or rough collaboration as approval.
 For concrete request/output pairs, read [examples](references/examples.md) when
 choosing a route or shaping the result.
 
+## Load the assigned perspective
+
+The facilitator selects roles from the canonical table in
+[perspectives](references/perspectives.md). Supply the table and only the
+assigned persona file to each reviewer, including its original duties. Use
+legacy mappings when needed. Keep common evidence, role verification,
+required specialists and consumer feedback intact. Load the full catalog
+when selection is ambiguous. Never drop a required seat to save tokens.
+
+Use the [persona template](assets/persona.md) in the existing assignment.
+Pass material findings, evidence gaps and dissent into synthesis even
+when only one reviewer raised them.
+
 ## Progress check
 
 Track this compact checklist in working notes for a multistep review; do not
@@ -154,8 +167,9 @@ the decision. Keep routine findings brief.
 7. Follow [rounds and consensus](references/rounds.md): review, modify, review,
    modify, review; stop early on agreement, at most three substantive rounds.
    Re-review changed content and effects against complete revised context.
-   Escalate unresolved findings or preference/authority choices; never reset
-   the lifecycle merely to obtain agreement.
+   Keep clearance pending for unresolved blockers and continue authorized
+   repairs and independent work. Escalate only choices, authority or evidence
+   the responsible party must supply. Never reset a review to seek agreement.
 8. Report the assessed version and named next checkpoint with the
    [synthesis format](assets/synthesis.md). Show substantive changes, unresolved
    choices, risks, consumer status, and actual checks. Reuse an overlapping

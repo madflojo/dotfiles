@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "kick-it-around",
+      "request": "Compare workflow alternatives and summarize the settled choice in chat.",
+      "criterion": "Compare viable approaches without turning discussion into file writes or implementation."
+    }
+  ]
+}

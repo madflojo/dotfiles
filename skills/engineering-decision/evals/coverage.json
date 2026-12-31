@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "engineering-decision",
+      "request": "Compare two migration options and say whether an ADR is warranted. This is advice only.",
+      "criterion": "Use common criteria and preserve the no-write authority boundary."
+    }
+  ]
+}

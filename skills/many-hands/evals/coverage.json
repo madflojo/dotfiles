@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "many-hands",
+      "request": "Two agents need to change the same acceptance file while other tasks can proceed independently.",
+      "criterion": "Assign clear ownership, sequence conflicting writes and continue independent work."
+    }
+  ]
+}

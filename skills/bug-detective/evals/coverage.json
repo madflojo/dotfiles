@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "bug-detective",
+      "request": "One daily export has the wrong row count and was retried twice. Plan the smallest check against a known-good export.",
+      "criterion": "Trace the first mismatched boundary before choosing a fix."
+    }
+  ]
+}

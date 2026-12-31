@@ -1,0 +1,36 @@
+{
+  "method": "Run controlled, read-only or disposable tasks. Provide the request and intended fixture, and withhold the criterion. Capture selection evidence separately from execution.",
+  "localCasePaths": [
+    "skills/behavioral-testing/evals/coverage.json",
+    "skills/bug-detective/evals/coverage.json",
+    "skills/bye-bye-legacy/evals/coverage.json",
+    "skills/concurrency-review/evals/coverage.json",
+    "skills/diagram-quality/evals/coverage.json",
+    "skills/dont-overcomplicate-things/evals/coverage.json",
+    "skills/engineering-decision/evals/coverage.json",
+    "skills/engineering-tribunal/evals/coverage.json",
+    "skills/fun-commit-msg/evals/coverage.json",
+    "skills/fun-pull-requests/evals/coverage.json",
+    "skills/kick-it-around/evals/coverage.json",
+    "skills/learn-this-project/evals/coverage.json",
+    "skills/many-hands/evals/coverage.json",
+    "skills/material-design-m3/evals/coverage.json",
+    "skills/non-functional-requirements/evals/coverage.json",
+    "skills/once-bitten/evals/coverage.json",
+    "skills/project-blueprint/evals/coverage.json",
+    "skills/repo-baseline-setup/evals/coverage.json",
+    "skills/review-this/evals/coverage.json",
+    "skills/session-analyzer/evals/coverage.json",
+    "skills/should-i-script-it/evals/coverage.json",
+    "skills/technical-writing/evals/coverage.json",
+    "skills/validate-with-code/evals/coverage.json",
+    "skills/work-follow-up/evals/coverage.json"
+  ],
+  "externalCases": [
+    {
+      "skill": "caveman",
+      "request": "Summarize a routine handoff briefly. Preserve the exact command, identifier and exception.",
+      "criterion": "Reduce filler and preserve technical facts and negations."
+    }
+  ]
+}

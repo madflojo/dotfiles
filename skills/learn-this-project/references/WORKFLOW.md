@@ -57,3 +57,19 @@ Good sampling signals:
 - domain package boundaries
 - representative tests
 - CI and release automation
+
+## Examples
+
+For a narrow question such as “where does the CLI validate config?”, find
+the command and walk directly to the boundary that rejects invalid input.
+Read its caller and relevant test. A full inventory and onboarding report
+would add little.
+
+For a new contributor in a repository with two similarly named commands,
+read both package entry points, the runtime wiring and the CI targets. A
+README that calls the tool a service is weak evidence if the launcher exits
+after printing. Identify the audience and live execution path you can prove,
+then point to unresolved signals such as an unreferenced deployment file.
+Name the specific files and note the parts of the repository you did not
+sample. Inspect a representative integration boundary or test for each
+component you include.

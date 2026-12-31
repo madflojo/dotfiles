@@ -14,7 +14,9 @@ license: Apache-2.0
 # Don’t Overcomplicate Things
 
 Start with the simplest complete solution a maintainer can understand.
-A short function can still do too much.
+Make useful knowledge cheap to reach. Give the common path first and keep
+hard cases, exceptions and evidence in the references. Judge the correctness
+and completeness of the work before optimizing whole-task cost.
 
 ## Where to start
 
@@ -108,3 +110,11 @@ consumer observes the outcome, including failure and recovery. Revisit the
 decision if evidence changes. Lead with the result, checks and uncertainty.
 For approval or consequential decisions, show the deciding tradeoff,
 accepted downside and what evidence would change the choice.
+
+## One last look
+
+Read the final diff against the request. Remove accidental layers. Trace
+a real failure from the consumer to recovery. Check that the runtime
+supports every new safeguard and that ordinary work can still complete.
+Keep meaningful tests and independent review. A typo fix does not need
+a retry service. Report unrelated risks separately.

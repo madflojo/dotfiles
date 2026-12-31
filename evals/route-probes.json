@@ -1,0 +1,14 @@
+[
+  ["Debug a flaky checkout and isolate the root cause.", "bug-detective"],
+  ["Retire an old API after a staged migration.", "bye-bye-legacy"],
+  ["Should we automate this repeated manual check with a script?", "should-i-script-it"],
+  ["Map feature verification and unresolved decisions across sessions.", "project-blueprint"],
+  ["Compare deep modules and domain boundaries.", "engineering-decision"],
+  ["Check operating limits against measured thresholds.", "non-functional-requirements"],
+  ["Add regression tests for sequential pagination.", "behavioral-testing"],
+  ["Trace concurrent writers and stale cleanup.", "concurrency-review"],
+  ["Repair a deterministic failure and rerun safely.", "once-bitten"],
+  ["Correct a spelling mistake in a greeting.", null],
+  ["Schedule a coffee chat for Tuesday.", null],
+  ["Alphabetize the list of colors.", null]
+]

@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {
+      "skill": "dont-overcomplicate-things",
+      "request": "Consider adding a service to compare two existing local reports once a week.",
+      "criterion": "Establish the consumer and workload, check existing mechanisms and weigh maintenance."
+    }
+  ]
+}

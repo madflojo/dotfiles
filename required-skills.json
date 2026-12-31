@@ -1,0 +1,142 @@
+{
+  "required": {
+    "./skills": [
+      "behavioral-testing",
+      "bug-detective",
+      "bye-bye-legacy",
+      "concurrency-review",
+      "diagram-quality",
+      "dont-overcomplicate-things",
+      "engineering-decision",
+      "engineering-tribunal",
+      "fun-commit-msg",
+      "fun-pull-requests",
+      "kick-it-around",
+      "learn-this-project",
+      "many-hands",
+      "material-design-m3",
+      "non-functional-requirements",
+      "once-bitten",
+      "project-blueprint",
+      "repo-baseline-setup",
+      "review-this",
+      "session-analyzer",
+      "should-i-script-it",
+      "technical-writing",
+      "validate-with-code",
+      "work-follow-up"
+    ],
+    "juliusbrussee/caveman": [
+      "caveman"
+    ]
+  },
+  "onDemand": {
+    "anthropics/knowledge-work-plugins": [
+      "accessibility-review",
+      "design-critique",
+      "seo-audit",
+      "ux-copy",
+      "validate-data"
+    ],
+    "grafana/skills": [
+      "app-observability",
+      "dashboarding",
+      "opentelemetry",
+      "prometheus-cardinality-troubleshooter",
+      "prometheus-label-strategy",
+      "promql"
+    ],
+    "cathrynlavery/diagram-design": [
+      "diagram-design"
+    ],
+    "anthropics/skills": [
+      "frontend-design"
+    ],
+    "zarazhangrui/frontend-slides": [
+      "frontend-slides"
+    ],
+    "madflojo/go-style-agent-skill": [
+      "go-style-guide"
+    ],
+    "softaworks/agent-toolkit": [
+      "mermaid-diagrams"
+    ],
+    "microsoft/playwright-cli": [
+      "playwright-cli"
+    ],
+    "redis/agent-skills": [
+      "redis-connections",
+      "redis-core"
+    ],
+    "supabase/agent-skills": [
+      "supabase-postgres-best-practices"
+    ],
+    "vercel-labs/agent-skills": [
+      "web-design-guidelines"
+    ]
+  },
+  "compare": {
+    "obra/superpowers": [
+      "brainstorming",
+      "subagent-driven-development",
+      "test-driven-development"
+    ],
+    "pskoett/pskoett-ai-skills": [
+      "self-healing",
+      "simplify-and-harden"
+    ],
+    "pskoett/pskoett-skills": [
+      "self-improvement"
+    ]
+  },
+  "reserve": {
+    "anthropics/knowledge-work-plugins": [
+      "brand-review",
+      "business-pulse",
+      "campaign-plan",
+      "canva-creator",
+      "competitive-brief",
+      "compliance-check",
+      "content-creation",
+      "content-strategy",
+      "draft-content",
+      "email-sequence",
+      "growth-pulse",
+      "marketing-monday",
+      "monday-brief",
+      "performance-report",
+      "report-builder",
+      "report-pack",
+      "review-contract",
+      "review-reputation",
+      "seo-ai-visibility",
+      "social-content-engine",
+      "triage-nda"
+    ],
+    "coreyhaines31/marketingskills": [
+      "copywriting"
+    ],
+    "vercel-labs/skills": [
+      "find-skills"
+    ],
+    "grafana/skills": [
+      "alerting-irm",
+      "alloy",
+      "beyla",
+      "database-observability",
+      "grafana-oss",
+      "infrastructure",
+      "k6",
+      "k6-cloud-investigate-test",
+      "k6-docs",
+      "k6-manage",
+      "k6-perf-test-website",
+      "k6-test-maintenance",
+      "k6-trend-analysis",
+      "skill-authoring"
+    ],
+    "anthropics/skills": [
+      "skill-creator"
+    ]
+  }
+}

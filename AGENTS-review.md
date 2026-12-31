@@ -125,7 +125,8 @@ material residual risk, recommend acceptance/rejection with reasons, and
 identify competent ownership. Continue safe investigation; escalate unacceptable
 risks requiring user choice, authority, or expanded scope.
 
-After implementation/tests, use `simplify-and-harden` on the task diff only;
+After testing, check the task diff for simplification and failure recovery.
+Use `dont-overcomplicate-things` when installed. Keep safeguards in place and
 avoid unrelated refactors. For docs-only work, check clarity, jargon, audience,
 and duplication. Follow the required review checkpoints above. Fix supported
 in-scope Critical and Important findings before completing authorized changes;

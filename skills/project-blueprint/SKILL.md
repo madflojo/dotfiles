@@ -4,6 +4,7 @@ description: >-
   Guides software architecture decisions and maintains linked requirements,
   proposals, decision records, specifications, runbooks and CALM models. Use
   when working on project discovery, PRDs, engineering principles,
+  feature verification maps, unresolved decisions across sessions,
   architecture tradeoffs, contract changes, decision follow-up, delivery plans,
   user stories, acceptance criteria, delivery readiness or local HTML handbooks.
   Skip routine coding, copy edits and correspondence that leave
@@ -21,6 +22,9 @@ For discussion or review only, leave files unchanged.
 - **Start or change a design.** Follow the [architecture process](references/process.md).
   Walk through one user action and one failure. Identify the first unresolved
   choice and continue independent work within the user's authorization.
+- **Resume a decision or verify a feature.** Use the
+  [decision and verification maps](references/maps.md) for cross-session
+  questions, runnable user journeys and checks for misleading success.
 - **Write or revise a document.** Use the [authoring guide](references/authoring.md)
   for artifact selection, engineering principles and optional experiments.
   Open the matching template below for each new or materially changed
