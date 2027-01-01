@@ -2,6 +2,7 @@
 
 - Outcome and proof: `<consumer, desired result and acceptance evidence>`
 - Decision owner: `<human who approves scope, changes and exceptions>`
+- Project priority: `<operator-assigned class under local policy>`
 - Project lead: `<role accountable for the outcome>`
 - Workstreams: `<standing owners and tasks they may delegate temporarily>`
 - Next checkpoint: `<decision or delivery event, due time and return route>`

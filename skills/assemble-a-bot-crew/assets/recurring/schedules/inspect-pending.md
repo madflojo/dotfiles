@@ -1,6 +1,7 @@
 # Reconcile due evidence once
 
-Read the existing owner and assignment record. Check the due blocker against
+Read the latest keyed disposition and check eligibility in the approved
+crew operating guide. Check the due blocker against
 its authoritative source. Reuse a verified event-driven inspection of the
 same revision and evidence when it covers this wake. Preserve held or
 unavailable states and keep the existing owner.

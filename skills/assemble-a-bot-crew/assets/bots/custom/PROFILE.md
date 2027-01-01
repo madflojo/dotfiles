@@ -3,6 +3,7 @@
 - Stable role ID: `<directory-name>`
 - Purpose: `<one outcome and who benefits>`
 - Human decision owner: `<name>`
+- Project priority: `<operator-assigned class under local policy>`
 - Owns: `<decisions and deliverables, including where ownership ends>`
 
 ## When to act

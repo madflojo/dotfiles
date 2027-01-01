@@ -56,8 +56,10 @@ feedback resets the interval and can bring the next inspection forward.
 An unchanged result can be quiet. A failed or incomplete read stays
 unverified. It cannot clear the blocker. Other source or recovery modes
 may have different due conditions. Polling cadence grants no retry,
-notification or write authority. Preserve the same key, owner and
-checkpoint when an event and a fallback overlap.
+notification or write authority. Preserve the same assignment key, owner
+and checkpoint when an event and a fallback overlap. Use the same verified
+occurrence identity when both cover the same due work. See the
+[operating guide](operations.md#dormancy-and-resume).
 
 Routine supervision stays with the existing project lead or authorized
 supervisor. Friday receives meaningful outcomes and blockers through the

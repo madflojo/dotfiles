@@ -43,6 +43,9 @@ owning future events.
    [Check repeated delivery](references/setup.md#verify-repeated-delivery)
    before relying on a standing assignment route. Require a distinct later
    assignment, replay without duplicate effects, and verified receipts.
+6. Use the [operating guide](references/operations.md) for priority, dormant
+   work and a concise current disposition. Use the existing private record
+   and keep startup and active input evidence separate.
 
 For all schedules, [choose an idle policy](references/cadence.md) per
 role. Let the lead retire completed watches, pause verified event-backed

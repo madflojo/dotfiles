@@ -4,6 +4,7 @@
 - [One chief with temporary specialists](#one-chief-with-temporary-specialists)
 - [Group the crew](#group-the-crew)
 - [Inspect package inputs](#inspect-package-inputs)
+- [Maintain active input evidence](#maintain-active-input-evidence)
 - [Rehearse a fresh copy](#rehearse-a-fresh-copy)
 - [Provision before launch](#provision-before-launch)
 - [Verify discovery and authority](#verify-discovery-and-authority)
@@ -11,6 +12,12 @@
 - [Verify repeated delivery](#verify-repeated-delivery)
 
 ## Choose the smallest setup
+
+Set project priority with the operator during assembly, even for a
+standalone role. Record the class in the mission or standalone profile.
+Keep reserve thresholds, usage sources and overrides in approved
+machine-local policy. Apply the [work eligibility rules](operations.md)
+before dispatch or resume. Priority grants no authority.
 
 Open `PROFILE.md` with the outcome and who owns it. Use **When to act**
 for triggers and limits, **How to decide** for preferences and guarantees,
@@ -154,6 +161,27 @@ source trees stable through check and copy. The checker proves the local
 file selection for that snapshot. It supplies no protection against later
 changes to the listed paths.
 
+## Maintain active input evidence
+
+At launch, retain the checked source revision, exact selected paths and
+verified fingerprints as startup evidence. Keep current verification
+separate. In the private roster or existing input manifests, identify
+which roles depend on each shared input and which revisions or digests
+were last verified for active use.
+
+At resume, compare current inputs to that active record. For example,
+from the approved input root run `shasum -a 256 -c <role>/inputs.sha256`
+where that file is the existing active manifest. A successful structural
+check does not establish a digest match. If one shared handoff changes,
+mark it stale for every role that consumes it. Hold work that depends on
+it. Continue unaffected work within its grant.
+
+After an authorized edit, compare the changed input to the approved
+source or reviewed diff, check its effect on each consuming role, and
+reverify those inputs. Update active evidence only after verification.
+Preserve startup pins and prior receipts. An unexplained mismatch stays
+unverified. Hashing today's bytes supplies no approval or provenance.
+
 ## Rehearse a fresh copy
 
 The following starts a standalone custom definition in a disposable directory.
@@ -235,7 +263,11 @@ Hold creation of placeholder sessions until these checks are complete.
   Verify the locations of the role brief, shared and target instructions,
   handoff, and selected whole package trees. Make reference paths available.
   Record the planned loading method and intended tool grants in the
-  existing private roster or handoff. Supply the
+  existing private roster or handoff. For every standing role, record the
+  approved path or exact supplied copy of the [operating guide](operations.md)
+  and make it readable at launch and resume, including from scheduled
+  prompts. Verify this after moving the handoff out of the kit. Hold
+  eligibility-dependent work while its guide is unavailable. Supply the
   [grouping procedure](#group-the-crew) and [messaging guide](messaging.md)
   to the lead where applicable. Include the [cadence guide](cadence.md)
   for owners of adaptive watches.
@@ -250,6 +282,7 @@ cat > "$crew_demo/bots/MISSION.md" <<'MISSION'
 
 - Outcome and proof: compare two synthetic reports and retain a result.
 - Decision owner: fixture operator.
+- Project priority: essential.
 - Project lead: lead.
 - Workstreams: evidence owns the read-only comparison.
 - Next checkpoint: the operator reviews the local comparison after the run.
@@ -262,11 +295,11 @@ node skills/assemble-a-bot-crew/scripts/check.mjs --ready \
 ```
 
 Expect `role-files-ready` and the two required skill paths. Give the
-lead's first turn the pinned setup guide, filled mission and handoff paths.
-For this example use the guide at
-`"$crew_kit/references/setup.md"` and the mission and handoff in
-`"$crew_demo/bots/"`. Supply those reviewed files explicitly if the
-harness cannot expose the paths. Record the paths or copies in the roster.
+lead's first turn the pinned setup and operating guides and the filled
+mission and handoff. For this example record and verify the guide paths
+under `"$crew_kit/references/"` and mission and handoff paths under
+`"$crew_demo/bots/"`. Supply verified copies when the harness cannot
+expose those paths. The readiness checker does not verify this handoff.
 
 For a standalone bot, pass its own prepared directory and approved handoff.
 Put any selected on-demand skill names after the handoff path. Exit zero

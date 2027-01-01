@@ -18,7 +18,8 @@ Use a single lead watch when it can cover several idle specialists.
 
 ## Classify one observation
 
-Check the current grant, holds and owner first. Use
+Check the current grant, holds, owner and
+[work eligibility](operations.md) first. Use
 `sameObservation(previous, current)` only with verified receipts. Match
 all three strings, `work`, `revision` and `evidence`. Evidence identifies
 the exact event including edits and state transitions, or the specific
