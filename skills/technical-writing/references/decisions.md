@@ -84,9 +84,11 @@ invite evidence that could change the choice.
 
 If the team accepted a structured log format and is still comparing
 storage vendors, record the format as accepted with its evidence.
-Keep vendor choice in a separate open decision. Confirm that either
-vendor can use the agreed format before treating the choices as
-independent. Record each decision's actual status and owner.
+Keep vendor choice in a separate open decision. Cite the source for why
+the format decision stands regardless of the vendor. That independence
+establishes the scope of the decision. Compatibility is a separate
+claim and needs evidence for each option. Leave it unverified until
+that evidence exists. Record each decision's status and owner.
 
 ### Compare alternatives fairly
 

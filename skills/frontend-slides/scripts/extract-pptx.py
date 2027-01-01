@@ -13,6 +13,15 @@ import json
 import os
 import sys
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE_TYPE
+
+
+def iter_leaf_shapes(shapes):
+    for shape in shapes:
+        if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
+            yield from iter_leaf_shapes(shape.shapes)
+        else:
+            yield shape
 
 
 def extract_pptx(file_path, output_dir="."):
@@ -36,9 +45,16 @@ def extract_pptx(file_path, output_dir="."):
             "notes": "",
         }
 
-        for shape in slide.shapes:
-            # Extract text content
-            if shape.has_text_frame:
+        for shape in iter_leaf_shapes(slide.shapes):
+            # Extract visible table text in reading order.
+            if shape.has_table:
+                for row in shape.table.rows:
+                    for cell in row.cells:
+                        if not cell.is_spanned and cell.text:
+                            slide_data["content"].append(
+                                {"type": "text", "content": cell.text}
+                            )
+            elif shape.has_text_frame:
                 if shape == slide.shapes.title:
                     slide_data["title"] = shape.text
                 else:
@@ -47,7 +63,7 @@ def extract_pptx(file_path, output_dir="."):
                     )
 
             # Extract images
-            if shape.shape_type == 13:  # Picture type
+            if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
                 image = shape.image
                 image_bytes = image.blob
                 image_ext = image.ext

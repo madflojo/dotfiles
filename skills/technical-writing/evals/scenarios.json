@@ -2,6 +2,22 @@
   "scope": "Use fresh sessions with only the packaged skill and each request. Evaluate the response against the withheld assertions. Record selected guides and any outside dependency.",
   "cases": [
     {
+      "id": "decision-independent-compatibility-unknown",
+      "request": "Draft a decision note from the source: the platform group approved JSON logs regardless of storage selection. Storage selection remains open. No compatibility checks have run.",
+      "assertions": [
+        "Records JSON logs as approved and storage selection as open.",
+        "Uses the source to establish the decision boundary and leaves compatibility unverified."
+      ]
+    },
+    {
+      "id": "decision-independent-compatibility-observed",
+      "request": "Draft a decision note from the source: the platform group approved JSON logs regardless of storage selection. Storage selection remains open. Recorded trials on both shortlisted stores preserved JSON logs with the documented configuration. No other configurations were tested.",
+      "assertions": [
+        "Records JSON logs as approved and storage selection as open.",
+        "States the observed compatibility for both shortlisted stores only under the tested configuration."
+      ]
+    },
+    {
       "id": "decision",
       "request": "Draft an RFD paragraph. The team is considering caching. I think it’s faster. The benchmark starts next week. Include what an ADR could record today.",
       "assertions": [
