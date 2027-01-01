@@ -8,9 +8,10 @@ license: Apache-2.0
 
 Before committing to a design, name the claim, what would disprove it
 and which decision would change. Stop if the result cannot change the work.
-Return the result and its limits to the decision owner. Use
-`engineering-decision` when the evidence reopens a material tradeoff. Approval
-to run a trial does not authorize a design change or publication.
+Return the result and its limits to the decision owner. If the evidence
+reopens a material tradeoff, use `engineering-decision` when available.
+Otherwise tell the owner which choice the evidence affects. Approval to run
+a trial does not authorize a design change or publication.
 
 1. Prefer an existing check. Otherwise reproduce the uncertain behavior in
    disposable space with synthetic inputs. Stay within authorized access.
