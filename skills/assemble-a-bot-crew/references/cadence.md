@@ -57,8 +57,10 @@ If the harness only supports fixed timers, report the actual cadence and
 use an approved shared watch or verified event route where available.
 
 `nextRead(policy, observation)` takes the template's policy plus an
-`outcome`, optional `previousMinutes`, `dueInMinutes` rounded down to the
-nearest minute, and `verifiedWake`. Omit the deadline only when none exists.
+`outcome`, optional `previousMinutes`, `dueInMinutes`, and `verifiedWake`.
+Compute `dueInMinutes` as `Math.max(0, Math.floor(remainingMilliseconds / 60000))`.
+For a complete observation, a sub-minute or elapsed deadline is due.
+Omit the deadline only when none exists.
 Call once per fresh observation on an active adaptive watch. The helper
 returns advice and performs no reads, writes or scheduling.
 
