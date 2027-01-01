@@ -151,6 +151,13 @@
       transform: translate(-50%, 0) scale(1);
       filter: blur(0);
     }
+    /* Keep pointer reveal working in browsers without :has(). */
+    .overlay:has(.btn:focus-visible) {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+      filter: blur(0);
+    }
 
     .btn {
       appearance: none;
@@ -175,7 +182,7 @@
     .btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
     .btn:active { background: rgba(255,255,255,0.18); }
     .btn:focus { outline: none; }
-    .btn:focus-visible { outline: none; }
+    .btn:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
     .btn::-moz-focus-inner { border: 0; }
     .btn svg { width: 14px; height: 14px; display: block; }
     .btn.reset {
@@ -489,7 +496,7 @@
 
       if (broadcast) {
         // (1) Legacy: host-window postMessage for speaker-notes renderers.
-        try { window.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
+        try { window.parent.postMessage({ slideIndexChanged: curr }, '*'); } catch (e) {}
 
         // (2) In-page CustomEvent on the <deck-stage> element itself.
         //     Bubbles and composes out of shadow DOM so slide code can listen:
@@ -563,6 +570,8 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const key = e.key;
+      // Keep native Space activation when a toolbar button has focus.
+      if ((key === ' ' || key === 'Spacebar') && e.composedPath().includes(this._overlay)) return;
       let handled = true;
 
       if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {

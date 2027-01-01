@@ -112,6 +112,14 @@ svg {
         page-break-after: always;
     }
 
+    .slide .reveal {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
     .slide:last-child {
         break-after: auto;
         page-break-after: auto;

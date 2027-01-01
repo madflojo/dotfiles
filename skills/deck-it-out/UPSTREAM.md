@@ -34,3 +34,13 @@ using scratch space. The local shell tests use CLI stubs:
 bash tests/test_deploy_staging.sh
 bash tests/test_export_location.sh
 ```
+
+Deck Stage keeps keyboard-focused controls visible, preserves native Space
+activation and reports slide changes to its parent window. Native print shows
+reveal content on every slide. To exercise
+these behaviors offline, run the browser tests with Node.js, Playwright and
+Chrome available:
+
+```sh
+node --test tests/test_browser_behavior.cjs
+```
