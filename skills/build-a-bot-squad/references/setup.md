@@ -43,6 +43,7 @@ node skills/build-a-bot-squad/scripts/check.mjs \
 node skills/build-a-bot-squad/scripts/check.mjs bots/friday skills \
   build-a-bot-squad many-hands
 node skills/build-a-bot-squad/scripts/check.mjs bots/glados skills
+node skills/build-a-bot-squad/scripts/check.mjs bots/r2-d2 skills
 ```
 
 The same command applies from any project with explicit paths to the checker,
@@ -170,8 +171,10 @@ The other role's instructions and private packages stay out of that scope.
 A copied role, successful offline checker run, or thread lookup alone
 establishes neither runtime isolation nor native delivery.
 
-The dotfiles `bots/friday` and `bots/glados` definitions are reusable role
-sources. The existing Friday workspace and profile generator continue to
+The dotfiles `bots/friday`, `bots/glados` and `bots/r2-d2` definitions are
+reusable role sources. Supply the approved, existing Session Nudge prompt
+to R2-D2 as a reference. Apply the narrower role scope to its pass. The
+existing Friday workspace and profile generator continue to
 use their current source. Choose one session brief for a future authorized
 activation and verify what it loads. Keep current sessions, schedules and
 other integrations under their existing owners.

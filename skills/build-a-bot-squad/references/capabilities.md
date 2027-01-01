@@ -17,6 +17,7 @@ capability or authority to act.
 | Dependencies | None by default | `review-this`, `work-follow-up` | Native dependency notifications, diff, lockfile and registry metadata |
 | Friday | None by default | `build-a-bot-squad`, `many-hands`, `once-bitten` | Authorized lead lookup, handoff and readback |
 | GLaDOS | `session-analyzer`, `should-i-script-it`, `validate-with-code` | `once-bitten`, `behavioral-testing` | Target benchmark or test runner, approved evidence and fixtures |
+| R2-D2 | `work-follow-up` | `once-bitten` | Session Nudge procedure and approved readback. Nudge only the accountable lead or solo owner |
 
 <!-- markdownlint-enable MD013 -->
 

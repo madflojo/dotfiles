@@ -137,6 +137,10 @@ test('standalone metabot definitions resolve independently of any crew', () => {
   assert.deepEqual(selected(check('bots/glados', shared)), [
     'session-analyzer', 'should-i-script-it', 'validate-with-code',
   ]);
+  assert.deepEqual(selected(check('bots/r2-d2', shared)), ['work-follow-up']);
+  assert.deepEqual(selected(check('bots/r2-d2', shared, 'once-bitten')), [
+    'work-follow-up', 'once-bitten',
+  ]);
 });
 
 test('copied base crew accepts a private custom specialist without sharing its skill', context => {

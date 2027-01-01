@@ -4,9 +4,11 @@
 
 A user-chosen name, a job-related pun and a shared theme are all valid
 schemes. Use the user's name when provided. For example, the metabot theme
-is pop-culture robots and AI, with Friday for the main interface and GLaDOS
-for workflow learning. An engineering crew might choose job-related puns
-such as Linker Park for engineering and Diff of Duty for review.
+is pop-culture robots and AI, with Friday for the main interface, GLaDOS
+for workflow learning and R2-D2 for Session Nudge. An engineering crew
+might choose job-related puns such as Linker Park for engineering and
+Diff of Duty for review. **Startups with Lolz** uses playful startup-style
+names such as Backoffly for a recurring check or Handoffr for routing.
 
 Use [Bloody Brilliant Bot Names](https://github.com/madflojo/bloody-brilliant-bot-names)
 to generate candidates when an approved local copy is already available.
