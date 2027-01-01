@@ -59,6 +59,13 @@ For a one-day proof, use a small input to check the calculation and flag
 what remains unmeasured. A missing production target need not stop that
 experiment. Keep disposable code away from the production path.
 
+A package in a shared image appears to have one consumer. Before moving
+it, inspect when it was introduced and why. Inventory the images that
+inherit it, including scripts and entrypoints that might use the package
+without declaring it. Build and test the affected images with the new
+placement in isolation. Check the real startup or job paths. Treat a
+dependent image you cannot exercise as a verification gap.
+
 ## Test the deciding difference
 
 A report exporter writes to a slow destination. Would a streaming encoder

@@ -14,7 +14,9 @@ Keep approval with the authorized owner.
 
 1. Try the existing command, type, test, schema or linter first. Put a
    shared invariant beside the code that owns it. Use a skill helper for
-   a portable task across repositories.
+   a portable task across repositories. Before proposing a scheduled agent,
+   look for an existing script or scheduled job that already runs the
+   check. Keep an agent where the work still needs judgment.
 2. Compare manual effort over expected uses with authoring, setup, review
    and maintenance. Include tool calls and correction time. If the work
    rarely repeats or keeps changing, keep a short example instead.

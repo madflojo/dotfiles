@@ -5,6 +5,13 @@ status, and comments. Register follow-up for an explicitly assigned finite
 outcome. Do not silently adopt every linked ticket, create a second backlog, or
 change assignment/status merely because tracking was requested.
 
+When authorized to link a story and its implementation PR, add the
+canonical link in both directions. Reuse any correct link already present.
+Read back each record and verify
+that the links point to the correct story and PR. If one write is
+unavailable or unverified, report the gap and keep the verified link.
+Linking alone does not authorize a status change.
+
 Inspect new feedback, answered decisions, dependencies, and linked PRs that are
 material to acceptance. Bind implementation evidence to the relevant revision.
 “PR opened” does not mean implemented; “PR merged” does not satisfy a requested

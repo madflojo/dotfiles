@@ -104,6 +104,22 @@ matching the invoice ID alone could settle the wrong amount. Keep the invoice
 open unless the confirmation matches the approved revision. A proposed check
 could replay an older confirmation and verify that the invoice stays open.
 
+### Remote handoffs
+
+For authorized remote execution from a branch, verify the working tree is
+clean and the expected commit is pushed to the authorized branch. Name the
+base, revision, and files the owner may change. For other dispatch methods,
+identify the exact input version and scope.
+
+Check the receiving environment's tools, inherited instructions and access.
+Supply relevant context it cannot retrieve only when authorized to share
+it with that environment. Report missing prerequisites.
+If session creation is ambiguous, look up the session before retrying.
+If its state cannot be verified, leave dispatch unconfirmed.
+
+Review the returned diff and checks against the agreed files, consumer
+guarantees and revision. Verify any reported side effects at their source.
+
 ## Build sequence
 
 Follow the [independent review

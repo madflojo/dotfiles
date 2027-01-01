@@ -38,7 +38,8 @@ A score describes the reviewed artifact and evidence. When the work has a
 required independent review, follow the applicable policy and use
 `engineering-tribunal` when prescribed. A scored assessment can inform that
 review. Gate clearance requires evidence of the required independent review
-and any separate approval.
+and any separate approval. A reviewer gives findings and a disposition.
+Release or publication authority stays with the designated decision owner.
 
 ## Working Rules
 

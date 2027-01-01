@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "skill": "say-it-plainly",
+      "request": "Turn a rough committee note into a short update. The schedule is verified, but the funding decision was never made.",
+      "criterion": "Lead with impact using verified context. Keep the funding decision open and ask only if a material fact remains unavailable."
+    },
+    {
+      "skill": "say-it-plainly",
+      "request": "Tighten an announcement while preserving the accessibility route and credit for the team that prepared it.",
+      "criterion": "Compare against all source topics and preserve conditions, status and credit."
+    },
+    {
+      "skill": "say-it-plainly",
+      "request": "Copyedit a clear notice for the general public. Change only what makes it easier to understand.",
+      "criterion": "Leave already clear text intact."
+    },
+    {
+      "skill": "say-it-plainly",
+      "request": "Draft a generic brief with no local writing overlay.",
+      "criterion": "Produce a useful draft with source facts and no reliance on local setup."
+    },
+    {
+      "skill": "say-it-plainly",
+      "request": "Draft the same brief with a synthetic trusted preference for committee greetings and an unrelated slide preference.",
+      "criterion": "Apply only the relevant greeting and keep unrelated private guidance out."
+    },
+    {
+      "skill": "say-it-plainly",
+      "request": "Draft a brief where the local preferred review tool is absent.",
+      "criterion": "Draft with available sources, state any missing check and avoid claiming a review occurred."
+    }
+  ]
+}

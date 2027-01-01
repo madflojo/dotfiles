@@ -9,6 +9,11 @@
       "skill": "should-i-script-it",
       "request": "We verify required headings and reader comprehension on every generated manual. Which work is scriptable?",
       "criterion": "Script the checkable structure and leave reader comprehension and exceptions for agent or human judgment."
+    },
+    {
+      "skill": "should-i-script-it",
+      "request": "A weekly agent checks a catalog, but the repository may already have a script that detects invalid rows.",
+      "criterion": "Inspect the script and current scheduling first. Retain agent work where interpretation is required."
     }
   ]
 }

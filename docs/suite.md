@@ -86,10 +86,16 @@ Never copy private entries into shared instructions or release artifacts.
 | Implement | Behavioral Testing | Go Style or frontend design |
 | Review | Review This | Tribunal at [review gates](../AGENTS-review.md) |
 | Deliver | Commit, PR and follow-up skills | Project maintenance tools |
-| Explain | Technical Writing, Diagram Quality | Mermaid and slides |
+| Explain technical work | Technical Writing, Diagram Quality | Mermaid |
+| Write a general update or brief | Say It Plainly (trial) | Slide copy |
 | UI | Material Design | Accessibility, UX copy and Playwright |
 | Operate | Non-functional requirements | Telemetry, Redis or Postgres |
 | Improve | Session Analyzer, Once Bitten | Paired trials |
+
+[Say It Plainly](../skills/say-it-plainly/SKILL.md) is part of the full
+profile for general prose. Use it when the output fits its description.
+Keep personal voice and local writing defaults in the optional trusted
+`local-enchantments` mechanism described in [AGENTS.md](../AGENTS.md).
 
 For implementation, start with the
 [Write it right](../skills/dont-overcomplicate-things/references/write-it-right.md).

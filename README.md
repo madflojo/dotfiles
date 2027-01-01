@@ -76,6 +76,7 @@ a replacement alongside an installed skill.
 | [non-functional-requirements](skills/non-functional-requirements/SKILL.md) | Identify measurable operating requirements and evidence gaps |
 | [engineering-tribunal](skills/engineering-tribunal/SKILL.md) | Bring independent reviewers to consequential engineering decisions |
 | [diagram-quality](skills/diagram-quality/SKILL.md) | Make diagrams easier to follow while keeping them technically accurate |
+| [say-it-plainly](skills/say-it-plainly/SKILL.md) | Trial for clear updates, briefs, proposals, slide copy, and other general prose |
 | [technical-writing](skills/technical-writing/SKILL.md) | Draft, edit, and review technical documentation, including ADRs, RFDs, PRDs, and architecture blueprints |
 | [project-blueprint](skills/project-blueprint/SKILL.md) | Connect requirements, architecture decisions and implementation specs to CALM models and a local HTML handbook |
 | [material-design-m3](skills/material-design-m3/SKILL.md) | Build and review web interfaces using Material 3 |

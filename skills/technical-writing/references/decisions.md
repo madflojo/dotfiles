@@ -80,6 +80,14 @@ invite evidence that could change the choice.
   that exceed this deadline run in the background?
 - **Why.** The question identifies the decision and the constraint.
 
+### Split independent decisions
+
+If the team accepted a structured log format and is still comparing
+storage vendors, record the format as accepted with its evidence.
+Keep vendor choice in a separate open decision. Confirm that either
+vendor can use the agreed format before treating the choices as
+independent. Record each decision's actual status and owner.
+
 ### Compare alternatives fairly
 
 Use parallel criteria. Include the cost of keeping the current design,
