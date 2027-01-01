@@ -11,8 +11,13 @@
 
 ## Choose the smallest setup
 
-Use PROFILE.md for the role's outcomes, boundaries, evidence and stopping
-conditions. Use AGENTS.md for execution steps, failure handling and skill
+Open `PROFILE.md` with the outcome and who owns it. Use **When to act**
+for triggers and limits, **How to decide** for preferences and guarantees,
+and **What to return** for evidence, recipients and stopping conditions.
+Give one example where new evidence changes the decision. For instance,
+a passing retry can clear a failed check while its cause remains unknown.
+
+Use `AGENTS.md` for execution steps, failure handling and skill
 routing. Keep examples.md optional for worked cases that would distract
 from the procedure. Link it from the brief. Use the
 [custom profile](../assets/bots/custom/PROFILE.md) to fill gaps in a preset.
