@@ -22,9 +22,12 @@ owning future events.
 3. For a crew, use the [mission](assets/MISSION.md) and a
    [keyed handoff](assets/HANDOFF.md). Friday creates or reuses the project
    lead when authorized. The lead manages authorized crew members and routine
-   follow-up. Friday verifies acceptance and stays available to the human. Use
-   Many Hands for coordination and Work Follow-up for assigned unfinished
-   work if available. Keep one owner, verify fresh routes and reconcile
+   follow-up. Friday verifies acceptance and stays available to the human.
+   The lead [groups standing members](references/setup.md#group-the-crew)
+   natively when supported and authorized. Use the private roster and consistent
+   titles when native grouping is unavailable. Use Many Hands for coordination
+   and Work Follow-up for assigned unfinished work if available. Keep one
+   owner, verify fresh routes and reconcile
    acceptance, result and coordinator receipt separately. Readback is
    evidence of state. Sending, provisioning, scheduling and publishing
    each require their own current authority and supported tool grants.

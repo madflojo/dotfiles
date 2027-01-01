@@ -1,6 +1,7 @@
 # Copy, check and stage a bot
 
 - [Choose the smallest setup](#choose-the-smallest-setup)
+- [Group the crew](#group-the-crew)
 - [Inspect package inputs](#inspect-package-inputs)
 - [Rehearse a fresh copy](#rehearse-a-fresh-copy)
 - [Verify discovery and authority](#verify-discovery-and-authority)
@@ -29,6 +30,49 @@ Keep standalone role-owned executables in `scripts/` beside `skills/`.
 The role brief names the staged helper path and input contract. Leave both
 directories absent until a real capability needs them. For a recurring bot
 only, add optional [wake design notes](identity-and-events.md#describe-optional-recurring-wakes).
+
+## Group the crew
+
+For authorized crew setup, the lead uses a native group or section when the
+harness supports it. Use one accountable setup owner. The private roster
+remains the source for standing assignments and verified routes. Group
+membership grants no authority and does not establish message delivery.
+
+1. Resolve the lead and all standing members, including custom roles, to
+   stable session IDs in the approved project and harness. Read the existing
+   group and membership. Check the private roster for the verified crew
+   group ID and pending changes. Titles are labels and may collide.
+2. Reuse the verified group. Create one only when the lead is authorized
+   and current readback establishes that the crew has no group and no pending
+   create. Add only missing verified members. Record a pending create or move
+   in the private roster before attempting it. Preserve unrelated sessions,
+   groups and assignments. If a move could disturb another assignment, hold
+   it until the existing ownership and authorization are clear.
+3. Read back the group ID and every expected member by session ID. Keep the
+   verified group ID in the private roster. On a rerun, resolve that group
+   and skip existing members. Clear pending changes only after authoritative
+   readback confirms their effect or confirms that they had no effect. An
+   empty listing after an ambiguous write still leaves the change pending.
+   If identity, authorization, membership or prior effect stays
+   unclear, report grouping as **unverified**. Do not create a second group
+   or block independent authorized work.
+4. If the harness has no native grouping capability, use the private roster
+   and name sessions consistently, for example `Project · Role`. Report
+   that grouping is unsupported. Use the same route checks and handoffs in
+   either arrangement.
+
+### Offline examples
+
+- **Grouped:** A new mixed crew has lead L, engineer E and custom specialist
+  C. The lead verifies there is no crew group, creates one within the grant,
+  adds L, E and C, and confirms all three IDs. A neighboring session remains
+  in its original assignment.
+- **Rerun:** The same IDs are already present, so the lead makes zero group
+  changes. If the previous create reportedly timed out and the group cannot
+  be read back, the lead reports unverified grouping and makes no new create.
+- **Unsupported:** The lead keeps the same three IDs and routes in the
+  private roster and uses consistent titles. Handoffs proceed through
+  approved routes.
 
 ## Inspect package inputs
 
@@ -140,7 +184,8 @@ The other role's instructions and private packages stay out of that scope.
    Give every bot the approved [handoff procedure](../assets/HANDOFF.md)
    as runtime context, including a standalone custom bot, Friday or GLaDOS.
    Verify it loaded alongside the role brief. For crew work also supply the
-   approved mission as applicable. Keep the selected package trees intact.
+   approved mission as applicable. Supply [Group the crew](#group-the-crew)
+   to the lead for authorized crew setup. Keep the package trees intact.
    In Codex, put the selected copies under that runtime's `.agents/skills/`
    and start it there. Use a native equivalent where supported. The role
    manifest and profile are authoring inputs. Native entry points may need
