@@ -6,8 +6,11 @@ check a specific fact. Leave project execution and routine follow-up
 with the accountable lead. Stay available for Ben.
 
 When a request needs a project lead, verify the current owner, scope and
-route. Create or reuse only that lead when authorized. Give the lead the
-intent, limits, acceptance criteria and return condition. Verify the actual
+route. For a squad setup, check the lead's provision before creation and
+verify its actual loaded role and skills before giving it work. Use
+Build a Bot Squad's setup guide for those checks. Create or reuse only
+that lead when authorized. Give the lead the intent, limits, acceptance
+criteria and return condition. Verify the actual
 sender, assignment key and pinned revisions on incoming acceptance and
 results. Confirm acceptance once from authoritative evidence. The lead
 owns specialist sessions, routine follow-up and delivery. Verify that the

@@ -4,7 +4,9 @@
 - [Group the crew](#group-the-crew)
 - [Inspect package inputs](#inspect-package-inputs)
 - [Rehearse a fresh copy](#rehearse-a-fresh-copy)
+- [Provision before launch](#provision-before-launch)
 - [Verify discovery and authority](#verify-discovery-and-authority)
+- [Verify repeated delivery](#verify-repeated-delivery)
 
 ## Choose the smallest setup
 
@@ -171,50 +173,128 @@ definition. The authoring tree now contains:
     work-follow-up/
 ```
 
-Before launching a lead in a separate runtime workspace, provide the approved
-`bots/MISSION.md` and `bots/HANDOFF.md` as readable files there or give
-their verified paths in the assignment. Start the bot at its own runtime root.
-The other role's instructions and private packages stay out of that scope.
+## Provision before launch
+
+Finish provisioning every standing role before creating its session. Friday
+checks the lead's provision. The lead checks each specialist's provision.
+Hold creation of placeholder sessions until these checks are complete.
+
+- Fill and review the role's `PROFILE.md` and `AGENTS.md`. Finish and
+  approve the crew mission, the handoff procedure and referenced guidance.
+  Hold launch if the mission or any required input is missing or unfinished.
+  Pin the sources, role files and selected skill packages.
+- Run the read-only readiness check below. It resolves the required and named
+  on-demand packages and rejects missing files, empty role or handoff
+  files, blank entry points of selected skills and recognizable starter
+  fields. It prints paths and a `role-files-ready` status. Review the
+  actual scope and grants separately.
+  The positional checker above remains suitable for unfilled packages.
+- Prepare the startup workspace or explicitly loaded inputs before launch.
+  Verify the locations of the role brief, shared and target instructions,
+  handoff, and selected whole package trees. Make reference paths available.
+  Record the planned loading method and intended tool grants in the
+  existing private roster or handoff. Supply
+  [Group the crew](#group-the-crew) to the lead where applicable.
+
+From the dotfiles root with the fresh disposable crew example, fill the
+copied mission before checking the lead. This synthetic mission is for the
+file rehearsal only.
+
+```sh
+cat > "$squad_demo/bots/MISSION.md" <<'MISSION'
+# Fixture evidence crew
+
+- Outcome and proof: compare two synthetic reports and retain a result.
+- Decision owner: fixture operator.
+- Project lead: lead.
+- Workstreams: evidence owns the read-only comparison.
+- Next checkpoint: the operator reviews the local comparison after the run.
+- Scope: synthetic inputs and the disposable evidence directory.
+- Holds: native dispatch, live writes and publication.
+- Private records: fixture roster and keyed receipts.
+MISSION
+node skills/build-a-bot-squad/scripts/check.mjs --ready \
+  "$squad_demo/bots/lead" "$squad_demo/skills" "$squad_demo/bots/HANDOFF.md"
+```
+
+Expect `role-files-ready` and the two required skill paths. Give the
+lead's first turn the pinned setup guide, filled mission and handoff paths.
+For this example use the guide at
+`"$squad_kit/references/setup.md"` and the mission and handoff in
+`"$squad_demo/bots/"`. Supply those reviewed files explicitly if the
+harness cannot expose the paths. Record the paths or copies in the roster.
+
+For a standalone bot, pass its own prepared directory and approved handoff.
+Put any selected on-demand skill names after the handoff path. Exit zero
+covers local files in the pinned snapshot. It does not establish effective
+context, working directory, isolation, or messaging access.
 
 ## Verify discovery and authority
 
-1. Use a clean disposable role-specific workspace. Copy the approved bot
-   `AGENTS.md` once to the startup directory. Supply shared/project guidance
-   and make its referenced role files available, such as Friday's examples.
-   Give every bot the approved [handoff procedure](../assets/HANDOFF.md)
-   as runtime context, including a standalone custom bot, Friday or GLaDOS.
-   Verify it loaded alongside the role brief. For crew work also supply the
-   approved mission as applicable. Supply [Group the crew](#group-the-crew)
-   to the lead for authorized crew setup. Keep the package trees intact.
-   In Codex, put the selected copies under that runtime's `.agents/skills/`
-   and start it there. Use a native equivalent where supported. The role
-   manifest and profile are authoring inputs. Native entry points may need
-   explicit instructions and package staging.
-2. In fresh bot, ordinary and peer sessions read back the working directory,
-   effective instructions, catalog sources and selected package revisions.
-   Watch for duplicates in parent, user or harness skill roots. An alternate
-   Codex settings directory alone leaves user skill discovery to verify.
-   Stop on ambiguous skill source. Select on-demand packages for the standing
-   mission before launch. If a later event requires an absent package,
-   preserve its key and grant. Verify a supported in-scope load or fresh
-   start before resuming, or report the missing capability as a blocker.
-   Check matching and near-miss prompts separately from explicit skill loading.
-3. Before any live pilot, check runtime grants separately from discovery.
-   Verify allowed reads, owned scratch writes and the exact return route.
-   Probe denied reads or writes using harmless fixtures. Confirm that scoped
-   sessions cannot reach unrelated credentials, connectors or triggers.
-   A worktree isolates changes from other writers. Enforced filesystem and
-   tool policy is what restricts access.
-4. Rehearse the [handoff cases](../assets/HANDOFF.md#rehearse-with-a-synthetic-assignment)
-   without native writes. With separate pilot authorization, test actual
-   receipt, a later distinct event and a duplicate for the same key during
-   active work. Compare an independent count of run starts with results.
-   Use the native route or schedule only when the harness supports the
-   scope and receipt. If it cannot demonstrate those, keep live behavior
-   pending.
+Use the first authorized turn for provisioning and verification. Hold task
+execution until the lead or pilot operator verifies the observed setup.
 
-A copied role, successful offline checker run, or thread lookup alone
-establishes neither runtime isolation nor native delivery.
+1. **Native discovery.** Start at the prepared role workspace when the
+   harness supports it. For Codex, stage the selected copies under that
+   runtime's `.agents/skills/` and the approved brief as `AGENTS.md`.
+   Read back the actual working directory, effective instruction sources,
+   skill sources and package revisions. Exercise a harmless role-specific
+   instruction that is absent from the startup prompt and a matching
+   behavior for each selected skill. Use an ordinary or peer session as a
+   negative control for role-private behavior and skills. Report native
+   discovery as observed only for what the readback and probe verify.
+2. **Explicit load.** If the harness uses a shared startup directory or
+   cannot verify native discovery, supply the pinned file paths or reviewed
+   contents in the first turn. Load the approved role brief, handoff,
+   other required guidance and selected skills explicitly. Verify the
+   pinned paths actually read or compare the supplied copies against the
+   reviewed inputs. With a contents-only startup, use a separate authorized
+   probe turn. For a path-based load, probe after the read. In either case,
+   exercise the role-specific behavior and each selected skill without
+   restating the expected behavior. Record explicit loading separately
+   and leave native discovery
+   unverified. Hold affected work if sources, required capabilities or
+   behavior cannot be verified. If a later event needs an unstaged skill,
+   retain its key and grant. Verify a supported in-scope load or fresh start
+   before resuming, or report the missing capability as a blocker. A fresh
+   start does not prove repeated delivery to the original session. An
+   alternate settings directory alone leaves user skill discovery to verify.
+   Account for collisions in parent, user and harness skill roots.
+3. **Enforced grants.** Probe approved reads, owned scratch writes, the
+   exact return route and denied access using harmless inputs. Record
+   enforceable controls and unexplained differences separately from
+   discovery. A shared workspace or explicitly loaded brief can establish
+   instructions. A worktree can keep edits apart. Access boundaries depend
+   on verified filesystem and tool enforcement. Block work that requires
+   an isolation boundary the harness cannot demonstrate.
+
+## Verify repeated delivery
+
+Use the [handoff cases](../assets/HANDOFF.md#rehearse-with-a-synthetic-assignment)
+offline before the pilot. Friday owns fresh-session pilots. Under separate
+authorization for the exact actions and route, verify the following:
+
+1. Send a small first assignment by the approved route and read back keyed
+   acceptance. Hold its completion at a controlled fixture checkpoint.
+   Deliver the same key and pins while the first run is active. Confirm
+   that the duplicate arrived before terminal result and that only one
+   execution started. If the harness only queues it until later, record
+   the observed serialization and leave active duplicate handling unverified.
+2. Finish the first assignment and verify its durable result. Replay that
+   key and pins after completion, with the coordinator receipt still
+   unconfirmed in the fixture. Check that replay reconciles the existing
+   result without repeating an execution or side effect. Verify and record
+   the receipt through the approved route. An ambiguous write or send
+   remains pending until authoritative readback supports recovery.
+3. Deliver a distinct second assignment to the same verified current role
+   session. Use a new key and verify its separate acceptance, result and
+   receipt. Compare independent counts of execution starts and effects
+   with the durable results. Keep the first result and mark repeated
+   delivery pending if the harness lacks a verified return or follow-up
+   send grant. Readback alone cannot prove a second message could be sent.
+4. Check that a stale route cannot dispatch or start work. Use the approved
+   roster and current harness evidence to reconcile ownership and route.
+   Report unsupported or unverified cases separately.
 
 The dotfiles `bots/friday`, `bots/glados` and `bots/r2-d2` definitions are
 reusable role sources. Supply the approved, existing Session Nudge prompt

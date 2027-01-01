@@ -49,8 +49,7 @@ function entries(manifest) {
   return skills;
 }
 
-function check(rolePath, sharedPath, requested) {
-  const role = realpathSync(rolePath);
+function check(role, sharedPath, requested) {
   const shared = realpathSync(sharedPath);
   directory(role);
   directory(shared);
@@ -81,10 +80,38 @@ function check(rolePath, sharedPath, requested) {
   });
 }
 
+function filled(path, starterMarker) {
+  file(path);
+  const content = readFileSync(path, 'utf8');
+  if (!content.trim()) throw new Error(`${path}: empty file`);
+  if (starterMarker?.test(content)) throw new Error(`${path}: unfinished template`);
+  return path;
+}
+
 try {
-  const [role, shared, ...requested] = process.argv.slice(2);
-  if (!role || !shared) throw new Error('usage: node check.mjs BOT_DIR SHARED_SKILLS_DIR [ON_DEMAND_SKILL ...]');
-  console.log(JSON.stringify(check(role, shared, requested), null, 2));
+  const args = process.argv.slice(2);
+  const ready = args[0] === '--ready';
+  if (ready) args.shift();
+  const [rolePath, shared, ...requested] = args;
+  const handoff = ready ? requested.shift() : undefined;
+  if (!rolePath || !shared || (ready && !handoff)) {
+    throw new Error(
+      'usage: node check.mjs [--ready] BOT_DIR SHARED_SKILLS_DIR [HANDOFF_FILE for --ready] [ON_DEMAND_SKILL ...]',
+    );
+  }
+  const role = realpathSync(rolePath);
+  const skills = check(role, shared, requested);
+  if (ready) {
+    for (const { source } of skills) filled(join(source, 'SKILL.md'));
+  }
+  const result = ready ? {
+    status: 'role-files-ready',
+    profile: filled(join(role, 'PROFILE.md'), /^- [^:\n]+: `<[^>\n]+>`[ \t]*$/mu),
+    instructions: filled(join(role, 'AGENTS.md'), /^Replace this paragraph\b/mu),
+    handoff: filled(resolve(handoff)),
+    skills,
+  } : skills;
+  console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(`Build a Bot Squad: ${error.message}`);
   process.exitCode = 1;

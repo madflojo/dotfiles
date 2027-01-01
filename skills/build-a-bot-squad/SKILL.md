@@ -31,10 +31,14 @@ owning future events.
    acceptance, result and coordinator receipt separately. Readback is
    evidence of state. Sending, provisioning, scheduling and publishing
    each require their own current authority and supported tool grants.
-4. Follow [setup and validation](references/setup.md). Check pinned
-   package inputs before staging. Keep routes, credentials and schedules
-   in the approved private harness or record. Distinguish checked files
-   from actual discovery, effective permissions and delivery.
+4. [Provision before launch](references/setup.md#provision-before-launch).
+   Use the role-file readiness check after filling the role and choosing its
+   packages. Verify the actual role and skills in the fresh session before
+   task work. Record native discovery or explicit loading separately from
+   effective permissions. Keep routes, credentials and schedules private.
+5. [Check repeated delivery](references/setup.md#verify-repeated-delivery)
+   before relying on a standing assignment route. Require a distinct later
+   assignment, replay without duplicate effects, and verified receipts.
 
 Choose a [display name and optional recurring-event design](references/identity-and-events.md)
 without changing the stable role or live route.

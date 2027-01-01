@@ -78,7 +78,14 @@ reads. No tool sends, role creation or external writes are needed.
 
 <!-- markdownlint-enable MD013 -->
 
-Also replay a result for `draft-v1`; it cannot close `draft-v2`. Repeat the
-rehearsal from unchanged inputs. The outcomes should agree. This checks the
-written procedure. Permission, event delivery and duplicate execution
-need evidence from the chosen runtime.
+For the replay rehearsal, hold the first result while the original
+assignment is active. Present a duplicate with the same key and pins.
+Reconcile the existing acceptance and verify a single execution. Finish
+the first assignment, then replay it with its coordinator receipt still
+unconfirmed. Reconcile the existing result without repeating work.
+Read back and record the receipt. Use a distinct key for a second review
+on the same verified session. Check its separate acceptance, result and
+receipt. Replay a result for `draft-v1` as well. It cannot close `draft-v2`.
+
+This checks the written procedure. Permission, event delivery and duplicate
+execution need evidence from the chosen runtime.

@@ -191,6 +191,78 @@ test('copied skill package can check role assets outside the dotfiles checkout',
   assert.deepEqual(selected(result), ['many-hands', 'work-follow-up']);
 });
 
+test('role files must be filled before standing setup even when packages resolve', context => {
+  const { role, source } = fixture(context);
+  mkdirSync(source);
+  const handoff = join(dirname(role), 'HANDOFF.md');
+  cpSync(join(kit, 'assets/HANDOFF.md'), handoff);
+  const readiness = (...names) => spawnSync(process.execPath, [
+    checker, '--ready', role, source, handoff, ...names,
+  ], { encoding: 'utf8' });
+
+  assert.deepEqual(selected(check(role, source)), []);
+  rejected(readiness(), /PROFILE\.md.*unfinished/u);
+
+  const profile = join(role, 'PROFILE.md');
+  const instructions = join(role, 'AGENTS.md');
+  const completedProfile = `# Observer
+
+- Purpose: Read fixture counts.
+- Human decision owner: Fixture operator.
+- Capabilities: Read fixture inputs and return a count to the lead.
+- Events: Verified read-only assignments from the lead.
+- Return: Count, inspected fixture version and any blocked reads.
+`;
+  writeFileSync(profile, completedProfile);
+  rejected(readiness(), /AGENTS\.md.*unfinished/u);
+  writeFileSync(instructions, '# Observer\nRead fixtures only. Return to the lead.\n');
+
+  packageAt(source, 'inspector');
+  const key = relative(role, source);
+  manifest(role, {
+    required: { [key]: ['inspector'] },
+    onDemand: { [key]: ['extra-inspector'] },
+  });
+  const first = readiness();
+  assert.equal(first.status, 0, first.stderr);
+  assert.deepEqual(JSON.parse(first.stdout), {
+    status: 'role-files-ready',
+    profile: realpathSync(profile),
+    instructions: realpathSync(instructions),
+    handoff: resolve(handoff),
+    skills: [{ name: 'inspector', group: 'required', source: realpathSync(join(source, 'inspector')) }],
+  });
+  assert.equal(readiness().stdout, first.stdout);
+  rejected(readiness('extra-inspector'), /extra-inspector/u);
+  packageAt(source, 'extra-inspector');
+  const optional = readiness('extra-inspector');
+  assert.equal(optional.status, 0, optional.stderr);
+  assert.deepEqual(JSON.parse(optional.stdout).skills.map(skill => skill.name), [
+    'inspector', 'extra-inspector',
+  ]);
+  const requiredEntry = join(source, 'inspector', 'SKILL.md');
+  writeFileSync(requiredEntry, '');
+  assert.deepEqual(selected(check(role, source)), ['inspector']);
+  rejected(readiness(), /inspector.*SKILL\.md.*empty/u);
+  packageAt(source, 'inspector');
+
+  writeFileSync(join(source, 'extra-inspector', 'SKILL.md'), ' \t\n');
+  assert.equal(readiness().status, 0);
+  rejected(readiness('extra-inspector'), /extra-inspector.*SKILL\.md.*empty/u);
+  assert.equal(readFileSync(profile, 'utf8'), completedProfile);
+
+  writeFileSync(instructions, '   \n');
+  rejected(readiness(), /AGENTS\.md.*empty/u);
+  writeFileSync(instructions, '# Observer\nRead fixtures only. Return to the lead.\n');
+  rmSync(handoff);
+  rejected(readiness(), /HANDOFF\.md/u);
+  writeFileSync(handoff, '\n');
+  rejected(readiness(), /HANDOFF\.md.*empty/u);
+  cpSync(join(kit, 'assets/HANDOFF.md'), handoff);
+  manifest(role, { required: { [key]: ['missing-inspector'] } });
+  rejected(readiness(), /missing-inspector/u);
+});
+
 test('recurring example documents an inline event and a relative fallback prompt', () => {
   const recurring = join(kit, 'assets/recurring');
   const design = JSON.parse(readFileSync(join(recurring, 'schedules.json'), 'utf8'));

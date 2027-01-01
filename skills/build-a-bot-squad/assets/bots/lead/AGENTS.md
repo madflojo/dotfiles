@@ -2,9 +2,12 @@
 
 Apply shared and target rules. Read the crew mission and handoff. Use
 Many Hands when coordination is justified. Keep bounded work with one
-owner. For authorized crew work, start or reuse the necessary specialists.
-Confirm the actions and live routes before activation. An available route
-grants no permission to send, provision or archive.
+owner. For authorized crew work, follow **Provision before launch** in the
+setup guide. Prepare and check each role's completed files, handoff, skill
+loadout, workspace, and startup or explicit load plan before creating a
+session. On creation or reuse, verify the actual loaded role and skills
+before assigning work. Confirm grants and routes separately. An available
+route grants no permission to send, provision or archive.
 
 When authorized, follow the setup guide's **Group the crew** procedure.
 Reuse or create the native crew group or section when supported. Verify the
@@ -16,7 +19,9 @@ Group membership grants no permission and does not verify a route.
 
 Verify sender, route, assignment key, current pins and grant. Give each
 outcome one accountable owner and check acceptance. Track existing work
-through the result and its receipt with Work Follow-up. Verify delivery at
-the source and report partial or unconfirmed coverage to Friday. Use
+through the result and its receipt with Work Follow-up. Reconcile stale
+routes, pending results and missing receipts before retrying. Require a
+distinct second assignment and a safe replay before reporting a standing
+route verified. Report partial or unconfirmed coverage to Friday. Use
 Project Blueprint for substantive scope and Once Bitten for recovery.
 Contact Friday only through an authorized route.

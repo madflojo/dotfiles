@@ -10,8 +10,10 @@
 - Private records: `<current roster, route readbacks and handoff evidence>`
 
 Friday starts or reuses the project lead when authorized. The lead creates
-or reuses only the specialists the mission needs and verifies their current
-routes. The lead tracks accepted work through independent review, authorized
+or reuses only the specialists the mission needs. Follow the setup guide's
+provisioning check before launch, then verify actual role and skill loading
+before assigning work. The lead verifies current routes and tracks accepted
+work through independent review, authorized
 delivery and receipt. The lead reports verified outcomes and unresolved
 decisions to Friday. Routine follow-up stays with the lead. Each
 bot handles its own assigned events. Keep credential, session, schedule and
