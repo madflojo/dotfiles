@@ -1,0 +1,14 @@
+{
+  "required": {
+    "../../../..": [
+      "behavioral-testing"
+    ]
+  },
+  "onDemand": {
+    "../../../..": [
+      "project-blueprint",
+      "bug-detective",
+      "work-follow-up"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": {
+    "../../../..": [
+      "many-hands",
+      "work-follow-up"
+    ]
+  },
+  "onDemand": {
+    "../../../..": [
+      "project-blueprint",
+      "once-bitten"
+    ]
+  }
+}

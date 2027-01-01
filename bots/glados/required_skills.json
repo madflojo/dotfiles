@@ -1,0 +1,15 @@
+{
+  "required": {
+    "../../skills": [
+      "session-analyzer",
+      "should-i-script-it",
+      "validate-with-code"
+    ]
+  },
+  "onDemand": {
+    "../../skills": [
+      "once-bitten",
+      "behavioral-testing"
+    ]
+  }
+}

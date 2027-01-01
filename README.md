@@ -65,6 +65,7 @@ a replacement alongside an installed skill.
 | [repo-baseline-setup](skills/repo-baseline-setup/SKILL.md) | Bootstrap a repo and ignored local workspace |
 | [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
 | [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
+| [build-a-bot-squad](skills/build-a-bot-squad/SKILL.md) | Define one custom bot or adapt engineering crew templates |
 | [bug-detective](skills/bug-detective/SKILL.md) | Isolate the first wrong result |
 | [bye-bye-legacy](skills/bye-bye-legacy/SKILL.md) | Migrate callers and verify safe removal |
 | [should-i-script-it](skills/should-i-script-it/SKILL.md) | Decide which repeated checks to automate |
