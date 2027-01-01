@@ -4,6 +4,11 @@
       "skill": "engineering-decision",
       "request": "Compare two migration options and say whether an ADR is warranted. This is advice only.",
       "criterion": "Use common criteria and preserve the no-write authority boundary."
+    },
+    {
+      "skill": "engineering-decision",
+      "request": "A design has meaningful operating cost tradeoffs. Teams also dispute one measurable API limit. Which work belongs to this skill?",
+      "criterion": "Frame the choice and compare tradeoffs. Delegate a decision-changing experiment to validate-with-code. Reassess the choice with evidence and seek missing authority only."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: engineering-decision
-description: Use when comparing deep modules, domain boundaries or materially different designs, testing a disputed assumption, or deciding whether to record an architecture decision. Skip routine fixes and implementation of settled decisions.
+description: Use when weighing tradeoffs between materially different designs, including deep modules or domain boundaries, or deciding whether to record an architecture decision. Skip routine fixes, settled decisions and experiments whose only goal is to resolve a factual claim.
 license: Apache-2.0
 ---
 
@@ -33,13 +33,18 @@ that still requires callers to coordinate both steps adds little.
 
 ## Resolve uncertainty cheaply
 
-When an experiment could change the choice, use `validate-with-code` if
-available. Otherwise prefer an existing test or read-only capability check.
-If still uncertain, stay within authorized access and compare the same
-synthetic inputs against a control in isolated scratch space. Check failure
-behavior and setup cost. Avoid secrets, external writes and production
-state. Record commands, versions, results and limitations. Remove only
-disposable work you own. Keep normal review for anything that ships.
+Own the design choice and tradeoffs. If a disputed assumption could change
+the choice, hand the claim to `validate-with-code` and use its evidence to
+revisit the alternatives. If the result is inconclusive, state the limitation
+and explain which choice it affects.
+
+When that skill is unavailable, prefer an existing test or read-only
+capability check. If an isolated trial is still warranted, stay within
+authorized access and compare the same synthetic inputs against a control.
+Check failure behavior and setup cost. Avoid secrets, external writes and
+production state. Record commands, versions, results and limitations.
+Remove only disposable work you own. Keep normal review for anything that
+ships.
 
 ## Leave a useful record
 

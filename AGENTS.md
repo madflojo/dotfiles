@@ -38,6 +38,7 @@ applicability.
 
 | Trigger | Required guidance |
 | --- | --- |
+| Assign or summarize delegated engineering work that affects a consumer guarantee, failure handling or approval decision | [Engineering handoffs](AGENTS-workflow.md#engineering-handoffs) |
 | Change code or configuration; perform external writes | [Workflow](AGENTS-workflow.md), [validation](AGENTS-validation.md), [review](AGENTS-review.md) |
 | Before presenting substantive options/proposals for user choice or approval; review a deliverable | [Review](AGENTS-review.md); [validation](AGENTS-validation.md) when judging checks or readiness |
 | Change documentation or other artifacts | [Environment](AGENTS-workflow.md#environment-and-isolation), [build sequence](AGENTS-workflow.md#build-sequence), [increment sizing](AGENTS-workflow.md#change-sizing-and-planning-artifacts), [documentation](AGENTS-workflow.md#documentation), [validation](AGENTS-validation.md), [review](AGENTS-review.md) |
@@ -110,6 +111,10 @@ Escalate when new risks require distinct perspectives.
 - Inspect repository status and remotes before synchronizing or editing.
   Preserve user-owned edits, deletions, scope, branches, worktrees, and
   untracked files.
+- Use conversation as context. Check authoritative records before claiming a
+  decision is accepted or an action is delivered. Direct user authorization
+  applies within its stated scope. Ask only when a material decision or
+  permission remains unresolved.
 - Separate verified facts from inference, proposals, and unknowns. Name material
   evidence gaps and source dates or revisions. Never report blocked or unrun
   verification as success.

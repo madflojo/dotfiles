@@ -1,4 +1,16 @@
 {
+  "deck-it-out": {
+    "repository": "https://github.com/zarazhangrui/frontend-slides",
+    "revision": "9906a34d640d2111f724544cbc50f7f130569ae1",
+    "files": {
+      "SKILL.md": "832994fe1dfcce2aa7ceca9a1b7b708eca94becef242713999855f4e946cf4d5"
+    },
+    "sourceLicense": {
+      "path": "LICENSE",
+      "sha256": "62928eb197fe4662d1efc3af0735b3ba5df3c0308badd9a2baf2b619009f5366",
+      "bundled": true
+    }
+  },
   "fun-commit-msg": {
     "repository": "https://github.com/madflojo/fun-commit-msg",
     "revision": "aab2a16544b9d3d230f34ee1043b58f474756887",

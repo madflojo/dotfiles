@@ -20,6 +20,7 @@
       "project-blueprint",
       "repo-baseline-setup",
       "review-this",
+      "say-it-plainly",
       "session-analyzer",
       "should-i-script-it",
       "technical-writing",
@@ -52,8 +53,8 @@
     "anthropics/skills": [
       "frontend-design"
     ],
-    "zarazhangrui/frontend-slides": [
-      "frontend-slides"
+    "./skills": [
+      "deck-it-out"
     ],
     "madflojo/go-style-agent-skill": [
       "go-style-guide"

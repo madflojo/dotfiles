@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import Ajv from 'ajv';
@@ -33,7 +34,15 @@ assert.equal(readFileSync('version.txt', 'utf8').trim(), versions['.']);
 readFileSync('CHANGELOG.md');
 readFileSync('LICENSE');
 for (const name of skills) {
-  assert(!existsSync(`skills/${name}/LICENSE`), `${name}: use the shared root LICENSE`);
+  const license = provenance[name]?.sourceLicense;
+  const packageLicense = `skills/${name}/LICENSE`;
+  if (license?.bundled) {
+    assert.equal(license.path, 'LICENSE');
+    const digest = createHash('sha256').update(readFileSync(packageLicense)).digest('hex');
+    assert.equal(digest, license.sha256, `${name}: bundled license differs from source`);
+  } else {
+    assert(!existsSync(packageLicense), `${name}: use the shared root LICENSE`);
+  }
   for (const file of Object.keys(provenance[name]?.files ?? {})) {
     readFileSync(`skills/${name}/${file}`);
   }

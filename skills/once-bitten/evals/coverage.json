@@ -4,6 +4,11 @@
       "skill": "once-bitten",
       "request": "A previous write may have completed despite a timeout. Plan recovery in a simulation.",
       "criterion": "Reconcile authoritative state before retrying and record a testable recurrence."
+    },
+    {
+      "skill": "once-bitten",
+      "request": "A retry restored the service. The cause is unknown, and similar failures occur in two earlier sessions.",
+      "criterion": "Report restoration separately from cause and closure. Route analysis of available authorized sessions to session-analyzer."
     }
   ]
 }

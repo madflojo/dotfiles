@@ -1,32 +1,45 @@
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { skillNames } from './files.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
-test('required skills cover every package once and keep trials optional', () => {
+test('the suite lists every local package once and keeps trials optional', () => {
   const suite = read('required-skills.json');
   const local = skillNames();
-  assert.deepEqual(suite.required['./skills'].toSorted(), local);
+  const listedLocal = Object.values(suite).flatMap(group => group['./skills'] ?? []);
+  assert.deepEqual(listedLocal.toSorted(), local);
+  assert(suite.onDemand['./skills'].includes('deck-it-out'));
   assert.deepEqual(suite.required['juliusbrussee/caveman'], ['caveman']);
   const names = Object.values(suite).flatMap(group => Object.values(group).flat());
   assert.equal(new Set(names).size, names.length);
+  assert(!names.includes('frontend-slides'));
   for (const name of names) assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(Object.values(suite.compare).flat().length, 6);
 });
 
+test('Deck It Out exposes one standalone skill entrypoint', () => {
+  const files = readdirSync('skills/deck-it-out', { recursive: true });
+  assert.deepEqual(files.filter(file => basename(file) === 'SKILL.md'), ['SKILL.md']);
+});
+
 test('every required skill has a representative evaluation case', () => {
-  const required = Object.values(read('required-skills.json').required).flat();
+  const { './skills': local, ...external } = read('required-skills.json').required;
   const catalog = read('evals/required-skills.json');
   assert.deepEqual(catalog.localCasePaths.toSorted(),
-    skillNames().map(name => `skills/${name}/evals/coverage.json`));
-  const cases = [
-    ...catalog.localCasePaths.flatMap(path => read(path).cases),
-    ...catalog.externalCases,
-  ];
-  assert.deepEqual(cases.map(item => item.skill).sort(), required.sort());
+    local.toSorted().map(name => `skills/${name}/evals/coverage.json`));
+  const localCases = catalog.localCasePaths.flatMap(path => {
+    const [, name] = path.split('/');
+    const { cases } = read(path);
+    assert(cases.length > 0 && cases.every(item => item.skill === name), path);
+    return cases;
+  });
+  const cases = [...localCases, ...catalog.externalCases];
+  assert.deepEqual(catalog.externalCases.map(item => item.skill).sort(),
+    Object.values(external).flat().sort());
   for (const item of cases) {
     assert.ok(item.request.trim(), item.skill);
     assert.ok(item.criterion.trim(), item.skill);

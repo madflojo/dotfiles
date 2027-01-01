@@ -4,7 +4,7 @@ description: >-
   Produces a structured code review or documentation review with category
   ratings, an overall score, a checklist, and actionable improvement
   suggestions. Use when the task involves code review, documentation review,
-  PR review, feedback, or critique.
+  PR review, feedback, or critique where a scored assessment is useful.
 license: Apache-2.0
 metadata:
   version: "1.0.0"
@@ -31,6 +31,15 @@ Use this skill when:
 
 Do not use this skill as a substitute for implementation or bug fixing when the
 user already wants changes rather than a review.
+
+## Review gates
+
+A score describes the reviewed artifact and evidence. When the work has a
+required independent review, follow the applicable policy and use
+`engineering-tribunal` when prescribed. A scored assessment can inform that
+review. Gate clearance requires evidence of the required independent review
+and any separate approval. A reviewer gives findings and a disposition.
+Release or publication authority stays with the designated decision owner.
 
 ## Working Rules
 

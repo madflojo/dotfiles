@@ -59,7 +59,10 @@ only the task-specific packages you need. The full profile starts with
    In a fresh Codex session, ask it to use `learn-this-project` for one repo and
    confirm it found the installed skill. If verification fails, restore the
    previous packages and matching instructions together.
-4. Add `onDemand` packages by activity. Keep `compare` for explicit
+4. Add `onDemand` packages by activity. Install
+   [Deck It Out](../skills/deck-it-out/UPSTREAM.md) from dotfiles by
+   selecting its skill name. Check for an existing copy before replacing it.
+   Keep `compare` for explicit
    [paired trials](../skills/once-bitten/references/dual-use.md).
    `reserve` records alternatives outside the default setup. No section
    authorizes removal. Keep private editorial guidance separate.
@@ -83,10 +86,22 @@ Never copy private entries into shared instructions or release artifacts.
 | Implement | Behavioral Testing | Go Style or frontend design |
 | Review | Review This | Tribunal at [review gates](../AGENTS-review.md) |
 | Deliver | Commit, PR and follow-up skills | Project maintenance tools |
-| Explain | Technical Writing, Diagram Quality | Mermaid and slides |
+| Explain technical work | Technical Writing, Diagram Quality | Mermaid |
+| Write a general update or brief | Say It Plainly (trial) | Slide copy |
 | UI | Material Design | Accessibility, UX copy and Playwright |
 | Operate | Non-functional requirements | Telemetry, Redis or Postgres |
 | Improve | Session Analyzer, Once Bitten | Paired trials |
+
+[Say It Plainly](../skills/say-it-plainly/SKILL.md) is part of the full
+profile for general prose. Use it when the output fits its description.
+Keep personal voice and local writing defaults in the optional trusted
+`local-enchantments` mechanism described in [AGENTS.md](../AGENTS.md).
+
+For implementation, start with the
+[Write it right](../skills/dont-overcomplicate-things/references/write-it-right.md).
+Follow a section when ownership, failure, compatibility, or cost can change
+the implementation. For public entrypoint
+changes, check [wiring and discovery](../skills/behavioral-testing/references/entrypoints.md).
 
 Keep external tools available for specialized checks. A minimal install
 loses automatic discovery of those checks and the comparison workflows.
@@ -112,9 +127,8 @@ syntax and rendering. Preserve direction, failure paths and the meaning
 of line styles. Test a rendered example at its actual reading size.
 Diagram Design and Mermaid Diagrams are candidates for consolidation into
 the diagram workflow. Keep their current catalog routes until the bundled
-skill covers their distinct layout and syntax tasks. Keep slides separate
-from technical diagrams. Evaluate whether local tailoring warrants a copy
-of the slides guidance before adding one.
+skill covers their distinct layout and syntax tasks. For slide decks, use
+the maintained [Deck It Out package](../skills/deck-it-out/UPSTREAM.md).
 
 Use Playwright CLI as a tool-specific reference. Compare any proposed local
 copy on freshness, supported commands, and maintenance before choosing it.
@@ -167,3 +181,9 @@ The suite tests verify that every required skill has a case.
 Send only the prompt and shared instruction. Record which files the agent
 requested and score its answer against the expectation independently. Use
 fresh cases before drawing conclusions about transfer to unfamiliar tasks.
+
+## Coding guidance sources
+
+The ownership, capability and verification guidance draws on the
+[Blood skill and references](https://github.com/anomalyco/blood/tree/28be0190c321b4931529a9ff4384b8f5f8667dcd/skills/blood).
+The guidance uses local language conventions and tooling.

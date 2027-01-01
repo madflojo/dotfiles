@@ -19,6 +19,15 @@ a deterministic cause such as a syntax error, rerun the failed check
 and verify the expected state. In both cases confirm authorization
 and safety before repeating any side effect.
 
+Report recovery, cause and closure separately. A restored service or a
+successful rerun shows recovery. Confirm the cause with evidence of the
+failure mechanism and state what remains unknown. Claim closure only
+when the applicable closure criteria and authority are satisfied.
+
+When the question is about patterns across sessions, use
+`session-analyzer` when available and inspect authorized transcripts.
+Keep this skill for the current recovery and any local regression.
+
 Separate the user's correction from your inference. Repeated attempts in
 one incident count once. Seek a second independent example before suggesting
 a general rule. One serious defect can earn a local regression immediately.

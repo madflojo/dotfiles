@@ -151,6 +151,17 @@ fix.
 - **Why.** The author can verify the issue and correct it without rewriting
   the section.
 
+### Test the example as printed
+
+Start from the stated prerequisites and run the steps as the reader sees
+them. Supply only documented setup for a fragment, and report what
+the check actually exercised.
+
+- **Incorrect.** A test changes into a subdirectory to make a quickstart
+  command work, even though the quickstart begins at the project root.
+- **Correct.** Run the printed command from the project root. If it needs
+  a directory change, show that step and test the revised sequence.
+
 ## Final checks
 
 1. Scan headings and the opening. Can readers identify the purpose, status,

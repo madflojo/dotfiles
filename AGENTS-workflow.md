@@ -4,6 +4,7 @@
 
 - [Environment and isolation](#environment-and-isolation)
 - [Local checkpoints](#local-checkpoints)
+- [Engineering handoffs](#engineering-handoffs)
 - [Build sequence](#build-sequence)
   - [Shape and plan](#shape-and-plan)
   - [Build and verify](#build-and-verify)
@@ -78,6 +79,46 @@ publication still requires user authorization.
   untracked files for task work that was missed. Report the checkpoint hash and
   any remaining exposure. Checkpoint authorization does not authorize pushes,
   PRs, merges, or publication.
+
+## Engineering handoffs
+
+Keep routine handoffs brief. Apply this section to consequential work
+when delegation is already authorized.
+
+When assigning or summarizing consequential engineering work, state what
+callers or users must still be able to rely on. When assigning work, ask the owner
+to pass on the details that affect the decision. Preserve those details in
+each handoff and the final summary.
+
+- Explain how the change could fail, what must match and what to do if
+  the preferred path fails or is unavailable.
+- Give the decisive check. Distinguish a proposed check and expected result
+  from what actually ran and what it showed. A suggested test does not
+  establish a new requirement.
+- Keep unresolved risks visible. State which action is authorized and
+  exactly what still needs approval. Preserve existing holds and approvals.
+  Continue independent work within scope.
+
+For example, if a payment confirmation can arrive after an invoice changes,
+matching the invoice ID alone could settle the wrong amount. Keep the invoice
+open unless the confirmation matches the approved revision. A proposed check
+could replay an older confirmation and verify that the invoice stays open.
+
+### Remote handoffs
+
+For authorized remote execution from a branch, verify the working tree is
+clean and the expected commit is pushed to the authorized branch. Name the
+base, revision, and files the owner may change. For other dispatch methods,
+identify the exact input version and scope.
+
+Check the receiving environment's tools, inherited instructions and access.
+Supply relevant context it cannot retrieve only when authorized to share
+it with that environment. Report missing prerequisites.
+If session creation is ambiguous, look up the session before retrying.
+If its state cannot be verified, leave dispatch unconfirmed.
+
+Review the returned diff and checks against the agreed files, consumer
+guarantees and revision. Verify any reported side effects at their source.
 
 ## Build sequence
 
@@ -174,7 +215,9 @@ authorize implementation merge.
   explicit contracts; use short names only in tiny scopes.
 - Test boundary behavior with idiomatic table-driven/parameterized tests where
   appropriate. Cover happy, error, boundary, and regression cases. Use
-  mocks/fakes only at controlled boundaries; no BDD frameworks or Gherkin.
+  mocks and fakes only at controlled boundaries. Prefer the ecosystem's
+  idiomatic tests by default. Use BDD frameworks or Gherkin when explicitly
+  requested or established by project conventions.
 - Keep tests deterministic: readiness signals, synchronization, and bounded
   condition checks replace arbitrary sleeps/timing-dependent polling. Prefer
   isolated dynamic resources, such as ephemeral ports, over fixed shared
@@ -201,6 +244,10 @@ authorize implementation merge.
   the audience needs to understand, or a required disclosure applies. Preserve
   reader-relevant sources, methodology, limitations, and uncertainty; do not
   confuse these with internal authoring notes.
+- Lead the README with what the project does, who it serves, how to set it up,
+  and a first useful task. Put contributor setup, testing, maintenance and
+  release procedures in the contributor guide. Link both from the relevant
+  entry point and update them when the workflows change.
 - Preserve intentional user edits, deletions, scope, and structure; do not
   restore or narrow material merely because supporting details are incomplete,
   and label unknowns explicitly.
@@ -289,6 +336,10 @@ scoped to the projects that require them.
 - Distinguish drafting content from publishing it. Reuse existing user
   authorization within its scope; do not infer push or publication authority
   from a request to draft text.
+- Keep concurrent open PRs within actual review capacity. Check active PRs,
+  reviewer availability and repository limits before opening another. Sequence
+  ready work when reviewers cannot take more. Apply repository rules and
+  explicit user limits.
 - For PRs, determine the intended integration base from explicit instructions,
   the existing PR, or repository conventions. A branch's tracking upstream is
   not necessarily its PR base. Use a merge-base/three-dot diff for PR file

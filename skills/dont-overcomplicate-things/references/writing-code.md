@@ -9,6 +9,15 @@
 - [Revisit old assumptions](#revisit-old-assumptions)
 - [Check that a test can catch the mistake](#check-that-a-test-can-catch-the-mistake)
 
+Before writing a helper, check the standard library, nearby project code and
+dependencies already in use. Compare their contracts. Add a helper only if
+it removes meaningful repetition, expresses a reusable boundary or makes an
+important behavior testable. Explain why existing code falls short. Add a
+dependency only when it earns its upkeep.
+
+If the change stores, shares or publishes data, crosses an I/O boundary, or
+has a tight resource budget, read [ownership and effects](ownership-effects.md).
+
 ## Decide what belongs in the change
 
 If working code looks odd, read the tests and check the expectations against
@@ -38,6 +47,10 @@ Extract a helper when its name and contract explain enough to understand
 the call. Keep a short sequence together if readers would have to follow
 mutable state through several helpers to see why it works.
 
+Use idiomatic formatting and blank lines to show related steps. Keep helpers
+private until another consumer needs them. Make a private boundary's inputs,
+effects and errors clear where readers would otherwise have to infer them.
+
 Suppose a service is retiring one of two message formats. Keep each format’s
 setup and expectations easy to delete. Share the transport fixture if both
 formats use it the same way. For several errors from one database operation
@@ -63,6 +76,11 @@ recovery, reporting or an assertion according to the system’s obligations.
 
 ## Look one call earlier
 
+Give each effective default or supported-version rule one authoritative
+owner. Derive or validate dependent values from it. A deployment pin can
+record a chosen version separately from a compatibility range when both
+purposes are explicit.
+
 A parser already knows which token is an option. Carry that fact forward.
 If a library leaks a private marker for an omitted value, check whether the
 library can normalize it before every consumer learns about its internals.
@@ -81,7 +99,9 @@ identify what provides it now. An assertion repeating the condition just
 tested may add little. Checking a record when writing it and again when
 reading it can catch corruption between those operations.
 
-Check that a familiar tool accepts the right inputs on supported platforms.
+Check supported runtime versions before adopting an API or argument. Test
+the minimum supported version when a behavior depends on it. Check that a
+familiar tool accepts the right inputs on supported platforms.
 A language’s integer parser might accept digit separators that a wire
 protocol forbids. Check for a strict mode first. If a dedicated parser is
 necessary, explain the difference beside the code so the next maintainer
@@ -94,6 +114,15 @@ Choose the smallest stable boundary where the test can reach the decision
 and observe its effect. If a defect escaped, look for a missing input,
 action, ordering or observation. A generator that never deletes a record
 cannot expose a stale lookup after deletion. More runs will not help.
+
+Match the scope of the check to the promise. Test each format when each
+must work. An overall success rate can hide a broken format. Measure
+total throughput on a representative mix when the target covers the
+whole workload.
+
+Keep fixture setup from repairing the behavior under test. Pass unsorted
+records when the reader promises to handle them. If sorting belongs to
+the caller, verify that handoff and test the reader with its defined input.
 
 Suppose deleting a scheduled task should let a running callback finish
 without scheduling another run. An empty registry alone would miss a timer

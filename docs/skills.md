@@ -57,10 +57,10 @@ that selected directory and install `material-design-m3`. Avoid leaving both
 installed, which would expose the same instructions under two names. Pins to
 older repository revisions still provide the original `m3` name and path.
 
-All skills use this repository's single [Apache-2.0 license](../LICENSE).
-Selective skill installers copy the chosen skill directory; they do not copy
-the root license into it. Refer to the repository license when using or
-redistributing the skills.
+The repository uses the [Apache-2.0 license](../LICENSE). Selective installers
+copy the chosen skill directory. [Deck It Out](../skills/deck-it-out/UPSTREAM.md)
+ships its upstream [MIT license](../skills/deck-it-out/LICENSE) with the
+package. For the other skills, refer to the root license.
 
 The [technical writing bibliography](technical-writing-sources.md) records
 editorial sources for maintainers and stays outside the installed skill.
@@ -113,12 +113,10 @@ validate versions and selective installs in isolated fixtures.
 ## Migration and original sources
 
 [The provenance inventory](../skills/provenance.json) records each imported
-repository, exact commit, published version, original file SHA-256 hashes, and
-the original repository license hash.
-The hashes describe the import, not a restriction on future skill maintenance.
-Imported instructions are unchanged. Each imported package includes its source
-changelog and complete references/assets. Licensing is shared at the root;
-original license text remains accessible at the recorded source revision.
+repository, exact commit, published version when available, original file
+hashes, and source license hash. File hashes describe the import baseline.
+Deck It Out retains its original license inside the package. The other
+imports use the shared root license and record their original license hashes.
 
 Original repositories and historical tags/SHAs remain available. No history
 rewrite, mirrored maintenance, archive, or deletion is part of this migration.
