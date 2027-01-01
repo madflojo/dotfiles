@@ -58,8 +58,8 @@ installed, which would expose the same instructions under two names. Pins to
 older repository revisions still provide the original `m3` name and path.
 
 The repository uses the [Apache-2.0 license](../LICENSE). Selective installers
-copy the chosen skill directory. [Frontend Slides](../skills/frontend-slides/UPSTREAM.md)
-ships its upstream [MIT license](../skills/frontend-slides/LICENSE) with the
+copy the chosen skill directory. [Deck It Out](../skills/deck-it-out/UPSTREAM.md)
+ships its upstream [MIT license](../skills/deck-it-out/LICENSE) with the
 package. For the other skills, refer to the root license.
 
 The [technical writing bibliography](technical-writing-sources.md) records
@@ -115,7 +115,7 @@ validate versions and selective installs in isolated fixtures.
 [The provenance inventory](../skills/provenance.json) records each imported
 repository, exact commit, published version when available, original file
 hashes, and source license hash. File hashes describe the import baseline.
-Frontend Slides retains its original license inside the package. The other
+Deck It Out retains its original license inside the package. The other
 imports use the shared root license and record their original license hashes.
 
 Original repositories and historical tags/SHAs remain available. No history

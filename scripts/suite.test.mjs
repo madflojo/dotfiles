@@ -12,16 +12,17 @@ test('the suite lists every local package once and keeps trials optional', () =>
   const local = skillNames();
   const listedLocal = Object.values(suite).flatMap(group => group['./skills'] ?? []);
   assert.deepEqual(listedLocal.toSorted(), local);
-  assert(suite.onDemand['./skills'].includes('frontend-slides'));
+  assert(suite.onDemand['./skills'].includes('deck-it-out'));
   assert.deepEqual(suite.required['juliusbrussee/caveman'], ['caveman']);
   const names = Object.values(suite).flatMap(group => Object.values(group).flat());
   assert.equal(new Set(names).size, names.length);
+  assert(!names.includes('frontend-slides'));
   for (const name of names) assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(Object.values(suite.compare).flat().length, 6);
 });
 
-test('Frontend Slides exposes one standalone skill entrypoint', () => {
-  const files = readdirSync('skills/frontend-slides', { recursive: true });
+test('Deck It Out exposes one standalone skill entrypoint', () => {
+  const files = readdirSync('skills/deck-it-out', { recursive: true });
   assert.deepEqual(files.filter(file => basename(file) === 'SKILL.md'), ['SKILL.md']);
 });
 

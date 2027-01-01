@@ -7,7 +7,13 @@ is distributed under the [MIT License](LICENSE). This copy comes from
 The standalone skill, its resources and upstream README are retained.
 The upstream Claude marketplace wrapper, its duplicate skill tree and the
 upstream checkout's ignore file are excluded. For dotfiles installs,
-select the frontend-slides skill from the local checkout.
+select `deck-it-out` from the local checkout. Commands and names in the
+upstream README refer to the original distribution. To install the maintained
+copy from a dotfiles checkout, select the package by its current name:
+
+```sh
+gh skill install . deck-it-out --from-local --agent codex --scope project
+```
 
 ## Local maintenance
 

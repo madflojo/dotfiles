@@ -208,5 +208,5 @@ and the release process.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). Frontend Slides retains its upstream
-[MIT license](skills/frontend-slides/LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Deck It Out retains its upstream
+[MIT license](skills/deck-it-out/LICENSE).

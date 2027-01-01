@@ -60,7 +60,7 @@ only the task-specific packages you need. The full profile starts with
    confirm it found the installed skill. If verification fails, restore the
    previous packages and matching instructions together.
 4. Add `onDemand` packages by activity. Install
-   [Frontend Slides](../skills/frontend-slides/UPSTREAM.md) from dotfiles by
+   [Deck It Out](../skills/deck-it-out/UPSTREAM.md) from dotfiles by
    selecting its skill name. Check for an existing copy before replacing it.
    Keep `compare` for explicit
    [paired trials](../skills/once-bitten/references/dual-use.md).
@@ -128,7 +128,7 @@ of line styles. Test a rendered example at its actual reading size.
 Diagram Design and Mermaid Diagrams are candidates for consolidation into
 the diagram workflow. Keep their current catalog routes until the bundled
 skill covers their distinct layout and syntax tasks. For slide decks, use
-the maintained [Frontend Slides package](../skills/frontend-slides/UPSTREAM.md).
+the maintained [Deck It Out package](../skills/deck-it-out/UPSTREAM.md).
 
 Use Playwright CLI as a tool-specific reference. Compare any proposed local
 copy on freshness, supported commands, and maintenance before choosing it.
