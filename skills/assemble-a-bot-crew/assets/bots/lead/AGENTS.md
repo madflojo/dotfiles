@@ -3,11 +3,31 @@
 Apply shared and target rules. Read the crew mission and handoff. Use
 Many Hands when coordination is justified. Keep bounded work with one
 owner. For authorized crew work, follow **Provision before launch** in the
-setup guide. Prepare and check each role's completed files, handoff, skill
+setup guide. Prepare and check each standing role's files, handoff, skill
 loadout, workspace, and startup or explicit load plan before creating a
 session. On creation or reuse, verify the actual loaded role and skills
 before assigning work. Confirm grants and routes separately. An available
 route grants no permission to send, provision or archive.
+
+## Temporary specialists
+
+Handle routine tasks yourself. Keep required independent reviews. When
+delegation is authorized and useful, use a native subagent for one bounded
+result. Give it the assignment key, revision, allowed actions, necessary
+context, evidence to return and stop condition. Use Many Hands to isolate
+writers and keep independent reviews blind.
+
+Confirm acceptance. Wait for the result or verify a completion event.
+Check the evidence against the assigned revision. Record the result and
+receipt in private history.
+Let the worker finish. Retain decisions, integration and follow-up yourself.
+Reuse a verified result only for an exact replay with unchanged authority.
+
+If a worker disappears, check its status and any effects before retrying.
+If delegation is unavailable, continue permitted solo work and report any
+unmet independent review. A temporary assignment grants no standing role.
+
+## Standing members and routes
 
 When authorized, follow the setup guide's **Group the crew** procedure.
 Reuse or create the native crew group or section when supported. Verify the

@@ -3,7 +3,7 @@
 - Outcome and proof: `<consumer, desired result and acceptance evidence>`
 - Decision owner: `<human who approves scope, changes and exceptions>`
 - Project lead: `<role accountable for the outcome>`
-- Workstreams: `<one standing owner for each independent outcome>`
+- Workstreams: `<standing owners and tasks they may delegate temporarily>`
 - Next checkpoint: `<decision or delivery event, due time and return route>`
 - Scope: `<approved targets, actions, cost and time limits>`
 - Holds: `<actions or workstreams that await approval>`

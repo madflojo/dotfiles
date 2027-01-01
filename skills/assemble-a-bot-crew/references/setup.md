@@ -1,6 +1,7 @@
 # Copy, check and stage a bot
 
 - [Choose the smallest setup](#choose-the-smallest-setup)
+- [One chief with temporary specialists](#one-chief-with-temporary-specialists)
 - [Group the crew](#group-the-crew)
 - [Inspect package inputs](#inspect-package-inputs)
 - [Rehearse a fresh copy](#rehearse-a-fresh-copy)
@@ -34,6 +35,9 @@ private links before publishing it.
   session brief. The empty required group works with the selected tools
   it already has. Give the bot an event source it owns and a private
   route to its human. A crew mission is optional.
+- **One chief with temporary specialists:** choose this when a project needs
+  continuity but specialist work ends with each assignment. Follow the
+  [chief-only setup](#one-chief-with-temporary-specialists).
 - **Engineering crew or mixed crew:** copy the [mission](../assets/MISSION.md),
   [handoff](../assets/HANDOFF.md) and the needed directories from `assets/bots/`.
   Start with `lead` and add `engineering`, `review` and `research` as
@@ -49,6 +53,27 @@ Keep standalone role-owned executables in `scripts/` beside `skills/`.
 The role brief names the staged helper path and input contract. Leave both
 directories absent until a real capability needs them. For a recurring bot
 only, add optional [wake design notes](identity-and-events.md#describe-optional-recurring-wakes).
+
+## One chief with temporary specialists
+
+Copy the full `assets/bots/lead` directory, the
+[mission](../assets/MISSION.md) and the [handoff](../assets/HANDOFF.md).
+Name the chief as the sole standing owner. Record which events reach the
+chief, which work can be delegated and how results return. Provision and
+verify the chief before launch. Direct requests can be the only trigger.
+In that case, name the authorized requesters in the chief’s `PROFILE.md`
+and update the return route to match.
+
+For each bounded assignment, follow the
+[temporary specialist procedure](../assets/bots/lead/AGENTS.md#temporary-specialists).
+Keep the chief in the project group. Temporary workers need no standing
+roster entry, role directory, separate sidebar chat or schedule.
+
+For example, a release owner can ask a reviewer to inspect a single
+candidate. The reviewer finishes after returning evidence. If the build
+changes, the chief owns the new review request. If someone must handle
+future release events independently, seek authorization to provision
+that role through the standing crew procedure.
 
 ## Group the crew
 

@@ -12,7 +12,9 @@ owning future events.
 
 1. Start with the smallest arrangement. Give a one-off task to one owner.
    For a standing bot, copy the [custom role](assets/bots/custom/PROFILE.md).
-   In a mixed crew, adapt only the roles that own distinct outcomes.
+   When one owner can handle future events, choose a
+   [persistent chief with temporary specialists](references/setup.md#one-chief-with-temporary-specialists).
+   Add standing specialists only for independent ongoing responsibilities.
 2. Define the bot's purpose in `PROFILE.md`, its operating instructions in
    `AGENTS.md` and its selected skills in `required_skills.json`. Fill in
    allowed actions, trusted event sources, outputs, accountable human and
