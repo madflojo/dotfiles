@@ -1,0 +1,12 @@
+{
+  "role": "friday",
+  "enabled": false,
+  "triggers": [
+    {
+      "key": "lead-return",
+      "kind": "event",
+      "event": "An assigned lead returns a result or requests a decision.",
+      "promptFile": "schedules/lead-return.md"
+    }
+  ]
+}

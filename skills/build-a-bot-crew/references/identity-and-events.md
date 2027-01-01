@@ -3,7 +3,7 @@
 ## Name the bot
 
 A user-chosen name, a job-related pun and a shared theme are all valid
-schemes. Use the user's name when provided. For example, the metabot theme
+schemes. Use the bot name the user chose. For example, the metabot theme
 is pop-culture robots and AI, with Friday for the main interface, GLaDOS
 for workflow learning and R2-D2 for Session Nudge. An engineering crew
 might choose job-related puns such as Linker Park for engineering and
@@ -27,6 +27,13 @@ when the chosen harness can deliver it within scope. For a recurring role
 only, a design can keep `schedules.json` next to the role profile. Short
 trigger prompts can be inline. For a longer prompt, put it in
 `schedules/` and reference it relative to the manifest.
+
+Copy the [schedule template](../assets/recurring/schedules.template.json)
+as `schedules.json` beside the profile. Keep applicable triggers. Copy the
+[prompt template](../assets/recurring/schedules/run.md) for a timed run.
+Replace every placeholder, resolve the time zone and review the source,
+budget and stop condition before separate activation. An event-only role
+needs no polling timer. A design file alone will never wake a session.
 
 See the [inert example](../assets/recurring/schedules.json) and its
 [longer fallback prompt](../assets/recurring/schedules/inspect-pending.md).

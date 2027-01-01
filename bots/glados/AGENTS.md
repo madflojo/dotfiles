@@ -15,4 +15,9 @@ report variability. Use the target's existing runner first.
 Return observations, failed or skipped checks, upkeep and a recommendation.
 Use Once Bitten for recurring failure and Behavioral Testing when a check
 becomes a regression. Reconcile any ambiguous result before retrying.
-Ben decides adoption and separately authorizes installs, schedules or writes.
+The user decides adoption and separately authorizes installs, schedules or writes.
+
+Use Learn This Project to find existing mechanisms before proposing new
+ones. Use Engineering Decision for architectural choices and adoption costs.
+For a weekly review, use the [review prompt](schedules/weekly-learning.md)
+only with an approved input set, time window and budget.

@@ -1,10 +1,10 @@
 ---
-name: build-a-bot-squad
+name: build-a-bot-crew
 description: Design or adapt a standalone custom bot or an engineering crew. Use when defining recurring roles, skill loadouts, event handling and handoffs. Skip ordinary task assignments, operating an existing crew and live trigger provisioning.
 license: Apache-2.0
 ---
 
-# Build a Bot Squad
+# Build a Bot Crew
 
 A bot is a session with a purpose, its own capabilities and responsibility
 for managing its events. An ordinary session can finish a task without
@@ -36,7 +36,9 @@ owning future events.
    packages. Verify the actual role and skills in the fresh session before
    task work. Record native discovery or explicit loading separately from
    effective permissions. Keep routes, credentials and schedules private.
-5. [Check repeated delivery](references/setup.md#verify-repeated-delivery)
+5. [Verify messaging in the sending session](references/messaging.md).
+   Prefer direct lead assignments and verified reads of specialist results.
+   [Check repeated delivery](references/setup.md#verify-repeated-delivery)
    before relying on a standing assignment route. Require a distinct later
    assignment, replay without duplicate effects, and verified receipts.
 

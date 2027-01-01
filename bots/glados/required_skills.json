@@ -9,7 +9,9 @@
   "onDemand": {
     "../../skills": [
       "once-bitten",
-      "behavioral-testing"
+      "behavioral-testing",
+      "engineering-decision",
+      "learn-this-project"
     ]
   }
 }

@@ -113,6 +113,6 @@ try {
   } : skills;
   console.log(JSON.stringify(result, null, 2));
 } catch (error) {
-  console.error(`Build a Bot Squad: ${error.message}`);
+  console.error(`Build a Bot Crew: ${error.message}`);
   process.exitCode = 1;
 }

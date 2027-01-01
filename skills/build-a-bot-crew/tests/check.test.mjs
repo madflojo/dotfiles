@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
-const kit = resolve('skills/build-a-bot-squad');
+const kit = resolve('skills/build-a-bot-crew');
 const shared = resolve('skills');
 const checker = join(kit, 'scripts/check.mjs');
 
@@ -25,7 +25,7 @@ function rejected(result, message) {
 }
 
 function fixture(context) {
-  const directory = mkdtempSync(join(tmpdir(), 'build-a-bot-squad-'));
+  const directory = mkdtempSync(join(tmpdir(), 'build-a-bot-crew-'));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
   const role = join(directory, 'bots', 'observer');
   cpSync(join(kit, 'assets/bots/custom'), role, { recursive: true });
@@ -130,10 +130,10 @@ test('rejects undeclared source, duplicate name and symlinked package resources'
 
 test('standalone metabot definitions resolve independently of any crew', () => {
   assert.deepEqual(selected(check('bots/friday', shared)), []);
-  assert.deepEqual(selected(check('bots/friday', shared, 'build-a-bot-squad', 'many-hands')), [
-    'build-a-bot-squad', 'many-hands',
+  assert.deepEqual(selected(check('bots/friday', shared, 'build-a-bot-crew', 'many-hands')), [
+    'build-a-bot-crew', 'many-hands',
   ]);
-  rejected(check('bots/friday', shared, 'work-follow-up'), /unknown on-demand skill/u);
+  rejected(check('bots/friday', shared, 'behavioral-testing'), /unknown on-demand skill/u);
   assert.deepEqual(selected(check('bots/glados', shared)), [
     'session-analyzer', 'should-i-script-it', 'validate-with-code',
   ]);
@@ -180,7 +180,7 @@ test('copied base crew accepts a private custom specialist without sharing its s
 
 test('copied skill package can check role assets outside the dotfiles checkout', context => {
   const { source } = fixture(context);
-  const copy = join(source, 'build-a-bot-squad');
+  const copy = join(source, 'build-a-bot-crew');
   cpSync(kit, copy, { recursive: true });
   for (const name of ['many-hands', 'work-follow-up']) {
     cpSync(join(shared, name), join(source, name), { recursive: true });
@@ -273,4 +273,30 @@ test('recurring example documents an inline event and a relative fallback prompt
   assert.equal(fallback.kind, 'fallback');
   assert.match(readFileSync(join(recurring, fallback.promptFile), 'utf8'), /read-only reconciliation/u);
   assert.deepEqual(fallback.backoffHours, { initial: 2, multiplier: 2, maximum: 24 });
+});
+
+test('metabot plans resolve to scoped prompts and stay inert', () => {
+  for (const role of ['friday', 'glados']) {
+    const root = join('bots', role);
+    const plan = JSON.parse(readFileSync(join(root, 'schedules.json'), 'utf8'));
+    assert.equal(plan.role, role);
+    assert.equal(plan.enabled, false);
+    assert.ok(plan.triggers.length);
+    for (const trigger of plan.triggers) {
+      assert.match(trigger.promptFile, /^schedules\/[a-z-]+\.md$/u);
+      assert.ok(readFileSync(join(root, trigger.promptFile), 'utf8').trim());
+    }
+    if (role === 'friday') assert.ok(plan.triggers.every(t => t.kind === 'event'));
+    else assert.ok(plan.triggers.some(t => t.kind === 'scheduled' && t.cadence));
+  }
+});
+
+test('coordinators can select additional evidence and decision skills on demand', () => {
+  for (const [role, names] of [
+    ['friday', ['work-follow-up', 'say-it-plainly', 'learn-this-project']],
+    ['glados', ['engineering-decision', 'learn-this-project']],
+  ]) {
+    const base = selected(check('bots/' + role, shared));
+    assert.deepEqual(selected(check('bots/' + role, shared, ...names)), [...base, ...names]);
+  }
 });

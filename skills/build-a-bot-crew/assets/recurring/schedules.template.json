@@ -1,0 +1,18 @@
+{
+  "role": "<stable-role-id>",
+  "enabled": false,
+  "triggers": [
+    {
+      "key": "<unique-event-key>",
+      "kind": "event",
+      "event": "<trusted source and condition>",
+      "prompt": "<verify sender, reconcile key, act within grant and return evidence>"
+    },
+    {
+      "key": "<unique-time-key>",
+      "kind": "scheduled",
+      "cadence": "<frequency, local time and time zone>",
+      "promptFile": "schedules/run.md"
+    }
+  ]
+}

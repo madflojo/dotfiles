@@ -2,9 +2,13 @@
   "required": {},
   "onDemand": {
     "../../skills": [
-      "build-a-bot-squad",
+      "build-a-bot-crew",
       "many-hands",
-      "once-bitten"
+      "once-bitten",
+      "work-follow-up",
+      "say-it-plainly",
+      "learn-this-project",
+      "engineering-decision"
     ]
   }
 }

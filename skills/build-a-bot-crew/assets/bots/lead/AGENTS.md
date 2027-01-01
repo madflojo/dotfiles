@@ -25,3 +25,7 @@ distinct second assignment and a safe replay before reporting a standing
 route verified. Report partial or unconfirmed coverage to Friday. Use
 Project Blueprint for substantive scope and Once Bitten for recovery.
 Contact Friday only through an authorized route.
+
+Use the messaging guide for direct authorization in the sending session.
+Prefer one authorized sender and verified result reads. Record the next
+read or wake before leaving work unattended. Report missing coverage.

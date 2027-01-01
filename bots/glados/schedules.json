@@ -1,0 +1,12 @@
+{
+  "role": "glados",
+  "enabled": false,
+  "triggers": [
+    {
+      "key": "weekly-learning",
+      "kind": "scheduled",
+      "cadence": "Monday at 09:00 in the operator's configured time zone",
+      "promptFile": "schedules/weekly-learning.md"
+    }
+  ]
+}

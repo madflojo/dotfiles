@@ -6,9 +6,21 @@
 - [Rehearse a fresh copy](#rehearse-a-fresh-copy)
 - [Provision before launch](#provision-before-launch)
 - [Verify discovery and authority](#verify-discovery-and-authority)
+- [Verify messaging](messaging.md)
 - [Verify repeated delivery](#verify-repeated-delivery)
 
 ## Choose the smallest setup
+
+Use PROFILE.md for the role's outcomes, boundaries, evidence and stopping
+conditions. Use AGENTS.md for execution steps, failure handling and skill
+routing. Keep examples.md optional for worked cases that would distract
+from the procedure. Link it from the brief. Use the
+[custom profile](../assets/bots/custom/PROFILE.md) to fill gaps in a preset.
+
+Keep private crews under an ignored `.local/bots/` after checking that Git
+ignores the paths. Shared templates use role names and synthetic examples.
+Check the staged diff for names, local paths, real session IDs, secrets and
+private links before publishing it.
 
 - **One ordinary assignment:** use its [handoff](../assets/HANDOFF.md). A one-off
   session needs no standing role, trigger or roster.
@@ -84,12 +96,12 @@ dependencies may point at a local empty directory. The package comes from
 the directory that contains this reference. From the dotfiles root:
 
 ```sh
-node skills/build-a-bot-squad/scripts/check.mjs \
-  skills/build-a-bot-squad/assets/bots/lead skills project-blueprint
-node skills/build-a-bot-squad/scripts/check.mjs bots/friday skills \
-  build-a-bot-squad many-hands
-node skills/build-a-bot-squad/scripts/check.mjs bots/glados skills
-node skills/build-a-bot-squad/scripts/check.mjs bots/r2-d2 skills
+node skills/build-a-bot-crew/scripts/check.mjs \
+  skills/build-a-bot-crew/assets/bots/lead skills project-blueprint
+node skills/build-a-bot-crew/scripts/check.mjs bots/friday skills \
+  build-a-bot-crew many-hands
+node skills/build-a-bot-crew/scripts/check.mjs bots/glados skills
+node skills/build-a-bot-crew/scripts/check.mjs bots/r2-d2 skills
 ```
 
 The same command applies from any project with explicit paths to the checker,
@@ -118,12 +130,12 @@ The following starts a standalone custom definition in a disposable directory.
 Run from the reviewed dotfiles root with Node.js 22 or later.
 
 ```sh
-squad_kit="$PWD/skills/build-a-bot-squad"
-squad_demo=$(mktemp -d)
-mkdir -p "$squad_demo/bots" "$squad_demo/skills"
-cp -R "$squad_kit/assets/bots/custom" "$squad_demo/bots/evidence"
-node "$squad_kit/scripts/check.mjs" \
-  "$squad_demo/bots/evidence" "$squad_demo/skills"
+crew_kit="$PWD/skills/build-a-bot-crew"
+crew_demo=$(mktemp -d)
+mkdir -p "$crew_demo/bots" "$crew_demo/skills"
+cp -R "$crew_kit/assets/bots/custom" "$crew_demo/bots/evidence"
+node "$crew_kit/scripts/check.mjs" \
+  "$crew_demo/bots/evidence" "$crew_demo/skills"
 ```
 
 The empty custom manifest prints `[]`. Fill its profile and session brief
@@ -131,10 +143,10 @@ before use. For a mixed crew, keep that role and add the lead and common
 files as follows:
 
 ```sh
-cp -R "$squad_kit/assets/bots/lead" "$squad_demo/bots/lead"
-cp "$squad_kit/assets/MISSION.md" "$squad_kit/assets/HANDOFF.md" "$squad_demo/bots/"
-cp -R skills/many-hands skills/work-follow-up "$squad_demo/skills/"
-cat > "$squad_demo/bots/lead/required_skills.json" <<'JSON'
+cp -R "$crew_kit/assets/bots/lead" "$crew_demo/bots/lead"
+cp "$crew_kit/assets/MISSION.md" "$crew_kit/assets/HANDOFF.md" "$crew_demo/bots/"
+cp -R skills/many-hands skills/work-follow-up "$crew_demo/skills/"
+cat > "$crew_demo/bots/lead/required_skills.json" <<'JSON'
 {
   "required": {
     "../../skills": ["many-hands", "work-follow-up"]
@@ -144,8 +156,8 @@ cat > "$squad_demo/bots/lead/required_skills.json" <<'JSON'
   }
 }
 JSON
-node "$squad_kit/scripts/check.mjs" \
-  "$squad_demo/bots/lead" "$squad_demo/skills"
+node "$crew_kit/scripts/check.mjs" \
+  "$crew_demo/bots/lead" "$crew_demo/skills"
 ```
 
 This checks only the required packages and prints `many-hands` and
@@ -156,7 +168,7 @@ Run the copy block in a fresh directory so it cannot overwrite a live
 definition. The authoring tree now contains:
 
 ```text
-<squad_demo>/
+<crew_demo>/
   bots/
     MISSION.md
     HANDOFF.md
@@ -193,15 +205,16 @@ Hold creation of placeholder sessions until these checks are complete.
   Verify the locations of the role brief, shared and target instructions,
   handoff, and selected whole package trees. Make reference paths available.
   Record the planned loading method and intended tool grants in the
-  existing private roster or handoff. Supply
-  [Group the crew](#group-the-crew) to the lead where applicable.
+  existing private roster or handoff. Supply the
+  [grouping procedure](#group-the-crew) and [messaging guide](messaging.md)
+  to the lead where applicable.
 
 From the dotfiles root with the fresh disposable crew example, fill the
 copied mission before checking the lead. This synthetic mission is for the
 file rehearsal only.
 
 ```sh
-cat > "$squad_demo/bots/MISSION.md" <<'MISSION'
+cat > "$crew_demo/bots/MISSION.md" <<'MISSION'
 # Fixture evidence crew
 
 - Outcome and proof: compare two synthetic reports and retain a result.
@@ -213,15 +226,15 @@ cat > "$squad_demo/bots/MISSION.md" <<'MISSION'
 - Holds: native dispatch, live writes and publication.
 - Private records: fixture roster and keyed receipts.
 MISSION
-node skills/build-a-bot-squad/scripts/check.mjs --ready \
-  "$squad_demo/bots/lead" "$squad_demo/skills" "$squad_demo/bots/HANDOFF.md"
+node skills/build-a-bot-crew/scripts/check.mjs --ready \
+  "$crew_demo/bots/lead" "$crew_demo/skills" "$crew_demo/bots/HANDOFF.md"
 ```
 
 Expect `role-files-ready` and the two required skill paths. Give the
 lead's first turn the pinned setup guide, filled mission and handoff paths.
 For this example use the guide at
-`"$squad_kit/references/setup.md"` and the mission and handoff in
-`"$squad_demo/bots/"`. Supply those reviewed files explicitly if the
+`"$crew_kit/references/setup.md"` and the mission and handoff in
+`"$crew_demo/bots/"`. Supply those reviewed files explicitly if the
 harness cannot expose the paths. Record the paths or copies in the roster.
 
 For a standalone bot, pass its own prepared directory and approved handoff.
