@@ -85,6 +85,7 @@ fi
 # Resolve output to absolute path
 OUTPUT_DIR=$(dirname "$OUTPUT_PDF")
 mkdir -p "$OUTPUT_DIR"
+OUTPUT_DIR=$(cd "$OUTPUT_DIR" && pwd)
 OUTPUT_PDF="$OUTPUT_DIR/$(basename "$OUTPUT_PDF")"
 
 echo ""
@@ -135,11 +136,10 @@ cat > "$TEMP_SCRIPT" << 'EXPORT_SCRIPT'
 
 import { chromium } from 'playwright';
 import { createServer } from 'http';
-import { readFileSync, existsSync, mkdirSync, unlinkSync, writeFileSync } from 'fs';
-import { join, extname, resolve } from 'path';
-import { execSync } from 'child_process';
+import { readFileSync, realpathSync, statSync, mkdirSync, unlinkSync } from 'fs';
+import { join, extname, relative, isAbsolute, sep } from 'path';
 
-const SERVE_DIR = process.argv[2];
+const SERVE_DIR = realpathSync(process.argv[2]);
 const HTML_FILE = process.argv[3];
 const OUTPUT_PDF = process.argv[4];
 const SCREENSHOT_DIR = process.argv[5];
@@ -167,10 +167,16 @@ const MIME_TYPES = {
 };
 
 const server = createServer((req, res) => {
-  // Decode URL-encoded characters (e.g., %20 → space) so filenames with spaces resolve correctly
-  const decodedUrl = decodeURIComponent(req.url);
-  let filePath = join(SERVE_DIR, decodedUrl === '/' ? HTML_FILE : decodedUrl);
   try {
+    const requestPath = decodeURIComponent(req.url.split('?', 1)[0]);
+    const filePath = realpathSync(join(SERVE_DIR, requestPath === '/' ? HTML_FILE : requestPath));
+    const localPath = relative(SERVE_DIR, filePath);
+    if (!localPath || localPath === '..' || localPath.startsWith('..' + sep)
+        || isAbsolute(localPath) || !statSync(filePath).isFile()) {
+      res.writeHead(404);
+      res.end('Not found');
+      return;
+    }
     const content = readFileSync(filePath);
     const ext = extname(filePath).toLowerCase();
     res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
@@ -183,7 +189,7 @@ const server = createServer((req, res) => {
 
 // Find a free port
 const port = await new Promise((resolve) => {
-  server.listen(0, () => resolve(server.address().port));
+  server.listen(0, '127.0.0.1', () => resolve(server.address().port));
 });
 
 console.log(`  Local server on port ${port}`);
@@ -196,7 +202,7 @@ const page = await browser.newPage({
 });
 
 // Load the presentation
-await page.goto(`http://localhost:${port}/`, { waitUntil: 'networkidle' });
+await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
 
 // Wait for fonts to load
 await page.evaluate(() => document.fonts.ready);
@@ -394,6 +400,7 @@ node "$TEMP_SCRIPT" "$SERVE_DIR" "$HTML_FILENAME" "$OUTPUT_PDF" "$SCREENSHOT_DIR
 
 # ─── Step 5: Cleanup and success ──────────────────────────
 
+cd "$OUTPUT_DIR"
 rm -rf "$TEMP_DIR"
 
 echo ""

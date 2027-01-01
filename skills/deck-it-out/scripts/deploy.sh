@@ -34,50 +34,76 @@ err()   { echo -e "${RED}✗${NC} $*" >&2; }
 # ─── Input validation ─────────────────────────────────────
 
 if [[ $# -lt 1 ]]; then
-    err "Usage: bash scripts/deploy.sh <path-to-slide-folder-or-html>"
+    err "Usage: bash scripts/deploy.sh <path-to-slide-folder-or-html> [local-asset ...]"
     err ""
     err "Examples:"
     err "  bash scripts/deploy.sh ./my-pitch-deck/"
-    err "  bash scripts/deploy.sh ./presentation.html"
+    err "  bash scripts/deploy.sh ./presentation.html assets/logo.svg"
     exit 1
 fi
 
 INPUT="$1"
+shift
 
 # If input is a single HTML file, create a temp directory with it as index.html
 if [[ -f "$INPUT" && "$INPUT" == *.html ]]; then
-    DEPLOY_DIR=$(mktemp -d)
-    cp "$INPUT" "$DEPLOY_DIR/index.html"
-    PARENT_DIR=$(dirname "$INPUT")
-
-    # Parse the HTML for local file references (src="...", url('...'), href="...")
-    # and copy any referenced local files into the deploy directory
-    grep -oE '(src|href|url\()["'"'"']?[^"'"'"'>)]+' "$INPUT" 2>/dev/null | \
-        sed "s/^src=//; s/^href=//; s/^url(//; s/[\"']//g" | \
-        grep -v '^http' | grep -v '^data:' | grep -v '^#' | grep -v '^/' | \
-        sort -u | while read -r ref; do
-            # Resolve the reference relative to the HTML file's directory
-            SOURCE_FILE="$PARENT_DIR/$ref"
-            if [[ -e "$SOURCE_FILE" ]]; then
-                # Preserve directory structure for nested paths (e.g., assets/img.png)
-                TARGET_DIR="$DEPLOY_DIR/$(dirname "$ref")"
-                mkdir -p "$TARGET_DIR"
-                cp -r "$SOURCE_FILE" "$TARGET_DIR/"
-            fi
-        done
-
-    # Also copy any assets/ folder if it exists (common convention)
-    if [[ -d "$PARENT_DIR/assets" ]]; then
-        cp -r "$PARENT_DIR/assets" "$DEPLOY_DIR/assets" 2>/dev/null || true
+    if ! command -v node >/dev/null; then
+        err "Node.js is required to stage a single HTML file."
+        exit 1
     fi
+    TEMP_ROOT=$(mktemp -d)
+    trap 'rm -rf -- "$TEMP_ROOT"' EXIT
+    DEPLOY_DIR="$TEMP_ROOT/stage"
+    mkdir "$DEPLOY_DIR"
+    node - "$INPUT" "$DEPLOY_DIR" "$@" <<'STAGE_DECK'
+const fs = require('node:fs');
+const path = require('node:path');
+
+const [input, output, ...assets] = process.argv.slice(2);
+const root = fs.realpathSync(path.dirname(input));
+fs.copyFileSync(input, path.join(output, 'index.html'));
+
+function inside(file) {
+    const relative = path.relative(root, file);
+    return relative && relative !== '..' && !relative.startsWith('..' + path.sep)
+        && !path.isAbsolute(relative);
+}
+
+for (const asset of assets) {
+    const candidate = path.resolve(root, asset);
+    if (path.isAbsolute(asset) || !inside(candidate)) {
+        throw new Error('Specify asset files relative to the deck directory.');
+    }
+    const source = fs.realpathSync(candidate);
+    if (!inside(source) || !fs.statSync(source).isFile()) {
+        throw new Error('Each asset must be a file inside the deck directory.');
+    }
+
+    const dest = path.join(output, path.relative(root, candidate));
+    if (dest === path.join(output, 'index.html')) {
+        throw new Error('The name index.html is reserved for the deck.');
+    }
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(source, dest);
+}
+STAGE_DECK
 
     CLEANUP_TEMP=true
     info "Single HTML file detected — preparing for deployment..."
 elif [[ -d "$INPUT" ]]; then
+    if [[ $# -ne 0 ]]; then
+        err "List asset files only when deploying a single HTML file."
+        exit 1
+    fi
     # Verify the folder has an index.html
     if [[ ! -f "$INPUT/index.html" ]]; then
         err "Folder '$INPUT' does not contain an index.html file."
         err "Make sure your presentation folder has an index.html."
+        exit 1
+    fi
+    SYMLINK=$(find "$INPUT" -type l -print -quit)
+    if [[ -n "$SYMLINK" ]]; then
+        err "The deployment folder must contain only audience files, with no symbolic links."
         exit 1
     fi
     DEPLOY_DIR="$INPUT"
@@ -146,8 +172,7 @@ if ! $VERCEL_CMD whoami &>/dev/null 2>&1; then
     echo ""
     $VERCEL_CMD login || {
         err "Login failed. Please run 'vercel login' manually and try again."
-        [[ "$CLEANUP_TEMP" == "true" ]] && rm -rf "$DEPLOY_DIR"
-        exit 1
+            exit 1
     }
     echo ""
     ok "Logged in to Vercel!"
@@ -180,15 +205,19 @@ DECK_NAME=$(echo "$DECK_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9._-]
 # Vercel uses the directory name as the project name, so rename the deploy
 # directory to the sanitized deck name (avoids deprecated --name flag)
 if [[ "$CLEANUP_TEMP" == "true" ]]; then
-    RENAMED_DIR="$(dirname "$DEPLOY_DIR")/$DECK_NAME"
-    mv "$DEPLOY_DIR" "$RENAMED_DIR"
-    DEPLOY_DIR="$RENAMED_DIR"
+    case "$DECK_NAME" in
+        ''|.|..) DECK_NAME=deck ;;
+    esac
+    RENAMED_DIR="$TEMP_ROOT/$DECK_NAME"
+    if [[ "$DEPLOY_DIR" != "$RENAMED_DIR" ]]; then
+        mv "$DEPLOY_DIR" "$RENAMED_DIR"
+        DEPLOY_DIR="$RENAMED_DIR"
+    fi
 fi
 
 DEPLOY_OUTPUT=$($VERCEL_CMD deploy "$DEPLOY_DIR" --yes --prod 2>&1) || {
     err "Deployment failed:"
     echo "$DEPLOY_OUTPUT"
-    [[ "$CLEANUP_TEMP" == "true" ]] && rm -rf "$DEPLOY_DIR"
     exit 1
 }
 
@@ -210,9 +239,3 @@ echo -e "  ${CYAN}Tip:${NC} To take it down later, visit https://vercel.com/dash
 echo -e "       and delete the project '${DECK_NAME}'."
 echo -e "${BOLD}════════════════════════════════════════${NC}"
 echo ""
-
-# ─── Cleanup ──────────────────────────────────────────────
-
-if [[ "$CLEANUP_TEMP" == "true" ]]; then
-    rm -rf "$DEPLOY_DIR"
-fi

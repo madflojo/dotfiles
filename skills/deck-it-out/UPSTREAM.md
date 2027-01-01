@@ -24,3 +24,13 @@ cell text in row order. To test conversion with the optional
 ```sh
 python3 -B -m unittest discover -s tests -v
 ```
+
+Single-file deployment stages only explicitly selected assets
+and cleans up an owned staging directory. PDF export serves files only
+from the deck directory over loopback and resolves the output path before
+using scratch space. The local shell tests use CLI stubs:
+
+```sh
+bash tests/test_deploy_staging.sh
+bash tests/test_export_location.sh
+```

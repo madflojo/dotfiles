@@ -32,7 +32,13 @@ account and plan terms before deployment.
    bash scripts/deploy.sh <path-to-presentation>
    ```
 
-   The script accepts either a folder (with index.html) or a single HTML file.
+   The script accepts a folder with `index.html` or a self-contained HTML
+   file. If the HTML uses local assets, list approved files relative to
+   the HTML directory. For example:
+
+   ```bash
+   bash scripts/deploy.sh ./presentation.html assets/logo.svg
+   ```
 
 4. **Share the URL** — Tell the user:
    - The live URL (from the script output)
@@ -42,14 +48,10 @@ account and plan terms before deployment.
 
 **⚠ Deployment gotchas:**
 
-- **Local images/videos must travel with the HTML.** The deploy script
-  auto-detects files referenced via `src="..."` in the HTML and bundles them.
-  But if the presentation references files via CSS `background-image` or unusual
-  paths, those may be missed. Check assets locally before deploying.
-  After authorized deployment, open the URL and verify that images load.
-  If any are broken, the safest fix is to
-  put the HTML and all its assets into a single folder and deploy the folder
-  instead of a standalone HTML file.
+- **Local images and videos must travel with the HTML.** Include each
+  approved file as an argument or use a reviewed folder. Check assets
+  locally before deploying. After authorized deployment, open the URL
+  and verify that images load.
 - **Prefer folder deployments when the presentation has many assets.** If the
   presentation lives in a folder with images alongside it (e.g.,
   `my-deck/index.html` + `my-deck/logo.png`), deploy the folder directly:
