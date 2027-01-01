@@ -71,6 +71,10 @@ status below.
 
 ## Poll, report, and stop
 
+Default new schedules to bounded exponential backoff. Double the interval
+after each complete quiet read up to the agreed detection limit. Reset on
+meaningful change. Honor fixed deadlines. Treat failed reads separately.
+
 Use the existing owner's polling policy and next-check time; do not change the
 schedule implicitly. With no policy, propose a bounded interval and end this
 pass without claiming another run will occur. Batch shared dependency reads.

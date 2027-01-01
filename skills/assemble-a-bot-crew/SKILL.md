@@ -1,10 +1,10 @@
 ---
-name: build-a-bot-crew
+name: assemble-a-bot-crew
 description: Design or adapt a standalone custom bot or an engineering crew. Use when defining recurring roles, skill loadouts, event handling and handoffs. Skip ordinary task assignments, operating an existing crew and live trigger provisioning.
 license: Apache-2.0
 ---
 
-# Build a Bot Crew
+# Assemble a Bot Crew
 
 A bot is a session with a purpose, its own capabilities and responsibility
 for managing its events. An ordinary session can finish a task without
@@ -20,8 +20,8 @@ owning future events.
    they have a real consumer. Apply the [handoff procedure](assets/HANDOFF.md)
    to every standing role, including a standalone bot.
 3. For a crew, use the [mission](assets/MISSION.md) and a
-   [keyed handoff](assets/HANDOFF.md). Friday creates or reuses the project
-   lead when authorized. The lead manages authorized crew members and routine
+   [keyed handoff](assets/HANDOFF.md). Friday creates or reuses the crew
+   chief when authorized. This lead manages authorized members and routine
    follow-up. Friday verifies acceptance and stays available to the human.
    The lead [groups standing members](references/setup.md#group-the-crew)
    natively when supported and authorized. Use the private roster and consistent
@@ -41,6 +41,10 @@ owning future events.
    [Check repeated delivery](references/setup.md#verify-repeated-delivery)
    before relying on a standing assignment route. Require a distinct later
    assignment, replay without duplicate effects, and verified receipts.
+
+For all schedules, [choose an idle policy](references/cadence.md) per
+role. Let the lead retire completed watches, pause verified event-backed
+fallbacks or slow quiet checks within the scheduling grant.
 
 Choose a [display name and optional recurring-event design](references/identity-and-events.md)
 without changing the stable role or live route.

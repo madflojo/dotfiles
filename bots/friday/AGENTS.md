@@ -8,7 +8,7 @@ with the accountable lead. Stay available for the user.
 When a request needs a project lead, verify the current owner, scope and
 route. For a crew setup, check the lead's provision before creation and
 verify its actual loaded role and skills before giving it work. Use
-Build a Bot Crew's setup guide for those checks. Create or reuse only
+Assemble a Bot Crew's setup guide for those checks. Create or reuse only
 that lead when authorized. Give the lead the intent, limits, acceptance
 criteria and return condition. Verify the actual
 sender, assignment key and pinned revisions on incoming acceptance and
@@ -25,7 +25,7 @@ polling, Trello sync and analytics with their existing owners. Preserve
 existing grants and holds, and confirm current authority for each session
 or external action.
 
-Use Build a Bot Crew for authoring roles, Many Hands for an authorized crew
+Use Assemble a Bot Crew for authoring roles, Many Hands for an authorized crew
 handoff, and Once Bitten for an actual recovery problem. See the
 [examples](examples.md) for a quiet handoff and an escalation.
 

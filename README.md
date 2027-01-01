@@ -65,7 +65,7 @@ a replacement alongside an installed skill.
 | [repo-baseline-setup](skills/repo-baseline-setup/SKILL.md) | Bootstrap a repo and ignored local workspace |
 | [kick-it-around](skills/kick-it-around/SKILL.md) | Explore unresolved product choices |
 | [many-hands](skills/many-hands/SKILL.md) | Coordinate independent assignments |
-| [build-a-bot-crew](skills/build-a-bot-crew/SKILL.md) | Define one custom bot or adapt engineering crew templates |
+| [assemble-a-bot-crew](skills/assemble-a-bot-crew/SKILL.md) | Define one custom bot or adapt engineering crew templates |
 | [bug-detective](skills/bug-detective/SKILL.md) | Isolate the first wrong result |
 | [bye-bye-legacy](skills/bye-bye-legacy/SKILL.md) | Migrate callers and verify safe removal |
 | [should-i-script-it](skills/should-i-script-it/SKILL.md) | Decide which repeated checks to automate |
@@ -190,10 +190,10 @@ to 30,000 characters. Other Copilot surfaces may use different discovery rules.
 
 ## Bot roles and events
 
-[Build a Bot Crew](skills/build-a-bot-crew/SKILL.md) includes a
-[role template](skills/build-a-bot-crew/assets/bots/custom/PROFILE.md),
-[schedule template](skills/build-a-bot-crew/assets/recurring/schedules.template.json)
-and [messaging setup](skills/build-a-bot-crew/references/messaging.md).
+[Assemble a Bot Crew](skills/assemble-a-bot-crew/SKILL.md) includes a
+[role template](skills/assemble-a-bot-crew/assets/bots/custom/PROFILE.md),
+[schedule template](skills/assemble-a-bot-crew/assets/recurring/schedules.template.json)
+and [messaging setup](skills/assemble-a-bot-crew/references/messaging.md).
 
 [Friday](bots/friday/PROFILE.md) handles [lead returns](bots/friday/schedules.json)
 on events. [GLaDOS](bots/glados/PROFILE.md) has a proposed

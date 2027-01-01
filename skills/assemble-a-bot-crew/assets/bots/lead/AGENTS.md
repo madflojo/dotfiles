@@ -1,4 +1,4 @@
-# Project lead session
+# Crew chief session
 
 Apply shared and target rules. Read the crew mission and handoff. Use
 Many Hands when coordination is justified. Keep bounded work with one
@@ -25,6 +25,11 @@ distinct second assignment and a safe replay before reporting a standing
 route verified. Report partial or unconfirmed coverage to Friday. Use
 Project Blueprint for substantive scope and Once Bitten for recovery.
 Contact Friday only through an authorized route.
+
+For each watch, use the crew cadence guide. When work clears, verify
+handback and pause only eligible fallback timers. Back off quiet checks
+and restore active polling on relevant change. Verify scheduler readback
+and retain the next wake or recovery owner in the roster.
 
 Use the messaging guide for direct authorization in the sending session.
 Prefer one authorized sender and verified result reads. Record the next

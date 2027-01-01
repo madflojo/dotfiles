@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { test } from 'node:test';
 
-const kit = resolve('skills/build-a-bot-crew');
+const kit = resolve('skills/assemble-a-bot-crew');
 const shared = resolve('skills');
 const checker = join(kit, 'scripts/check.mjs');
 
@@ -25,7 +25,7 @@ function rejected(result, message) {
 }
 
 function fixture(context) {
-  const directory = mkdtempSync(join(tmpdir(), 'build-a-bot-crew-'));
+  const directory = mkdtempSync(join(tmpdir(), 'assemble-a-bot-crew-'));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
   const role = join(directory, 'bots', 'observer');
   cpSync(join(kit, 'assets/bots/custom'), role, { recursive: true });
@@ -130,8 +130,8 @@ test('rejects undeclared source, duplicate name and symlinked package resources'
 
 test('standalone metabot definitions resolve independently of any crew', () => {
   assert.deepEqual(selected(check('bots/friday', shared)), []);
-  assert.deepEqual(selected(check('bots/friday', shared, 'build-a-bot-crew', 'many-hands')), [
-    'build-a-bot-crew', 'many-hands',
+  assert.deepEqual(selected(check('bots/friday', shared, 'assemble-a-bot-crew', 'many-hands')), [
+    'assemble-a-bot-crew', 'many-hands',
   ]);
   rejected(check('bots/friday', shared, 'behavioral-testing'), /unknown on-demand skill/u);
   assert.deepEqual(selected(check('bots/glados', shared)), [
@@ -180,7 +180,7 @@ test('copied base crew accepts a private custom specialist without sharing its s
 
 test('copied skill package can check role assets outside the dotfiles checkout', context => {
   const { source } = fixture(context);
-  const copy = join(source, 'build-a-bot-crew');
+  const copy = join(source, 'assemble-a-bot-crew');
   cpSync(kit, copy, { recursive: true });
   for (const name of ['many-hands', 'work-follow-up']) {
     cpSync(join(shared, name), join(source, name), { recursive: true });

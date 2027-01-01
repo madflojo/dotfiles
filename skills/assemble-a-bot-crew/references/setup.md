@@ -96,12 +96,12 @@ dependencies may point at a local empty directory. The package comes from
 the directory that contains this reference. From the dotfiles root:
 
 ```sh
-node skills/build-a-bot-crew/scripts/check.mjs \
-  skills/build-a-bot-crew/assets/bots/lead skills project-blueprint
-node skills/build-a-bot-crew/scripts/check.mjs bots/friday skills \
-  build-a-bot-crew many-hands
-node skills/build-a-bot-crew/scripts/check.mjs bots/glados skills
-node skills/build-a-bot-crew/scripts/check.mjs bots/r2-d2 skills
+node skills/assemble-a-bot-crew/scripts/check.mjs \
+  skills/assemble-a-bot-crew/assets/bots/lead skills project-blueprint
+node skills/assemble-a-bot-crew/scripts/check.mjs bots/friday skills \
+  assemble-a-bot-crew many-hands
+node skills/assemble-a-bot-crew/scripts/check.mjs bots/glados skills
+node skills/assemble-a-bot-crew/scripts/check.mjs bots/r2-d2 skills
 ```
 
 The same command applies from any project with explicit paths to the checker,
@@ -130,7 +130,7 @@ The following starts a standalone custom definition in a disposable directory.
 Run from the reviewed dotfiles root with Node.js 22 or later.
 
 ```sh
-crew_kit="$PWD/skills/build-a-bot-crew"
+crew_kit="$PWD/skills/assemble-a-bot-crew"
 crew_demo=$(mktemp -d)
 mkdir -p "$crew_demo/bots" "$crew_demo/skills"
 cp -R "$crew_kit/assets/bots/custom" "$crew_demo/bots/evidence"
@@ -207,7 +207,8 @@ Hold creation of placeholder sessions until these checks are complete.
   Record the planned loading method and intended tool grants in the
   existing private roster or handoff. Supply the
   [grouping procedure](#group-the-crew) and [messaging guide](messaging.md)
-  to the lead where applicable.
+  to the lead where applicable. Include the [cadence guide](cadence.md)
+  for owners of adaptive watches.
 
 From the dotfiles root with the fresh disposable crew example, fill the
 copied mission before checking the lead. This synthetic mission is for the
@@ -226,7 +227,7 @@ cat > "$crew_demo/bots/MISSION.md" <<'MISSION'
 - Holds: native dispatch, live writes and publication.
 - Private records: fixture roster and keyed receipts.
 MISSION
-node skills/build-a-bot-crew/scripts/check.mjs --ready \
+node skills/assemble-a-bot-crew/scripts/check.mjs --ready \
   "$crew_demo/bots/lead" "$crew_demo/skills" "$crew_demo/bots/HANDOFF.md"
 ```
 

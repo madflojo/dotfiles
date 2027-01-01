@@ -322,6 +322,12 @@ scoped to the projects that require them.
 
 ## External writes
 
+- Default all recurring schedules to bounded exponential backoff. Double
+  the delay after complete quiet runs up to the agreed cap. Reset on
+  meaningful change. Preserve fixed deliveries and earlier deadlines.
+  Handle failed reads separately. Prefer delaying the wake itself. Respect
+  existing grants and verify scheduler changes before claiming savings.
+
 - For created or explicitly adopted work that needs continued follow-up, use
   `work-follow-up` when available and record a finite objective, canonical item,
   origin, accountable owner, per-action authority, next check, and stopping

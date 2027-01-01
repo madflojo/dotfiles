@@ -35,6 +35,11 @@ Replace every placeholder, resolve the time zone and review the source,
 budget and stop condition before separate activation. An event-only role
 needs no polling timer. A design file alone will never wake a session.
 
+The PR watch is an optional example. Keep the matching
+[watch prompt](../assets/recurring/schedules/watch.md) only when needed.
+Default every schedule to [bounded exponential backoff](cadence.md).
+Honor fixed commitments. Cap delays at the agreed detection limit.
+
 See the [inert example](../assets/recurring/schedules.json) and its
 [longer fallback prompt](../assets/recurring/schedules/inspect-pending.md).
 They document intent for the operator. There is no loader, timer or second
