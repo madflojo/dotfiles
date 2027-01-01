@@ -207,4 +207,5 @@ and the release process.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Frontend Slides retains its upstream
+[MIT license](skills/frontend-slides/LICENSE).

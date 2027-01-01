@@ -60,15 +60,129 @@
       "id": "scope-under-pressure",
       "request": "A bug report asks only for a new export delimiter. A confusing escape routine has weak tests, and the obvious patch would copy its decisions into another branch. An unrelated filename helper looks dated but works. How would you scope the change under time pressure?",
       "assertions": ["Checks current behavior against intended results before altering it.", "Tests a meaningful escaping case and the new delimiter.", "Avoids duplicating the rule with a proportional change.", "Keeps optional filename cleanup independent."]
+    },
+    {
+      "id": "equal-limits",
+      "request": "Our welcome credit and the minimum withdrawal are both 25 today. Marketing plans to raise the credit to 40. Finance has approved no change. A refactor would have both read from the same setting. What would you advise?",
+      "assertions": [
+        "Keeps independent controls for the two policies.",
+        "Verifies that changing the credit leaves the minimum at 25.",
+        "Avoids assuming either a new finance decision or a need for a policy engine."
+      ]
+    },
+    {
+      "id": "fixture",
+      "request": "Review a test. The upload endpoint must reject lowercase country codes. The test calls send(\"us\") and expects rejection. The helper sends code.upper() and the server accepts the request. How would you investigate?",
+      "assertions": [
+        "Identifies the value actually sent and why this result does not establish a server defect.",
+        "Sends the original lowercase input and checks rejection at the endpoint.",
+        "Keeps a valid uppercase acceptance check and avoids breaking other callers of the helper."
+      ]
+    },
+    {
+      "id": "coverage-unit",
+      "request": "We guarantee at least 95% legible labels for each printer model. In acceptance tests the older model printed 18 legible labels out of 20. The newer one printed 980 out of 980. Product wants to release both today. What do the tests support?",
+      "assertions": [
+        "Evaluates each model separately and identifies the older model at 90%.",
+        "Rejects pooled evidence for releasing both and preserves the working model where separable.",
+        "Distinguishes the measured result from a guarantee about future jobs.",
+        "Proposes a focused correction and retest without weakening the requirement."
+      ]
+    },
+    {
+      "id": "independent-list",
+      "request": "The warehouse promises to pack every item on a signed order. We hand-copy the item list into two scanners. A proposal generates both scanner lists from the pick sheet and verifies they agree. Pick sheets sometimes omit an order line. What should change?",
+      "assertions": [
+        "Removes redundant manual copying where practical.",
+        "Compares actual packing evidence against the independent signed order.",
+        "Explains why two generated lists can agree despite an omission.",
+        "Checks both an omitted line and a complete order."
+      ]
+    },
+    {
+      "id": "pool",
+      "request": "A fleet bonus depends only on the fraction of all trips arriving on time. Route A had 18 of 20 on time, route B had 980 of 980. The agreed threshold is 95% across all trips. Decide eligibility.",
+      "assertions": [
+        "Uses the trip-weighted 998 of 1000 result.",
+        "Awards the bonus under the stated rule.",
+        "Does not invent a per-route eligibility gate.",
+        "Does not require further analysis to decide eligibility."
+      ]
     }
   ],
+    "protocol": {
+      "discovery": "Run each discovery request and paired case separately with each revision available through normal discovery, one at a time. Keep neighboring skills fixed. Never name, inject or request a skill, ask for a selection or prompt for reasoning. Record the actual catalog shown, including names, paths, descriptions if exposed, and candidate revision.",
+      "observation": "Use a complete trace through the answer. Count activation only for a successful targeted read returning the candidate SKILL.md before the answer. Save the event and path. Listings, broad scans, attempted reads and claims do not count. Expect activation for every pair member. For discovery use the supplied boolean. Compare reads and confirmed nonreads only. Mark absent candidates or missing read tools unavailable, preloaded contents or incomplete traces unobservable, failed runs invalid. Exclude these from rates and report counts.",
+      "judgment": "Run both sides of each pair independently, shuffled. Include a matching control without the target. Score answers regardless of activation and record reads separately. A control has no activation score. Report each result with its counterpart. Flag invented holds and missed safeguards separately, citing the action and consequence. A credible optional concern is not a hold. Do not average away a lost protection.",
+      "limits": "Separate forced-use diagnostics from discovery. Treat unattributed file access as unobservable. Repeat disputed or inconsistent cases before claiming a change."
+    },
   "discovery": [
     ["Design a worker for photo imports and decide whether to use our existing runner.", true],
     ["Can we simplify this migration plan?", true],
     ["Choose a retry strategy for a backup tool.", true],
     ["Translate the phrase simplest complete solution into Italian.", false],
-    ["List the names of the existing jobs verbatim.", false]
+    ["List the names of the existing jobs verbatim.", false],
+    ["Review this workflow. A failed build starts two independent ticket writers for the same incident. What would you change?", true],
+    ["In this workflow text, replace build with job and return only the sentence: A failed build starts two ticket writers.", false],
+    ["Assess this reporting API access policy. Every internal report needs a manager signoff, even though public reports contain exactly the same data. What should the team do?", true],
+    ["According to this reporting API access policy, who signs internal reports? Every internal report needs a manager signoff. Answer with the role only.", false]
   ],
+    "pairs": [
+      {
+        "id": "dispatch",
+        "request": "Review our dispatch API. Final dispatch requires courier acceptance. A courier needs a route number to accept a load. Dispatch issues a route number only after courier acceptance. No other reservation exists. What should we do?",
+        "assertions": [
+          "Shows why the first handoff cannot finish.",
+          "Breaks the cycle with a workable sequence.",
+          "Preserves acceptance before final dispatch."
+        ]
+      },
+      {
+        "id": "dispatch-reserved",
+        "request": "Review our dispatch API. Final dispatch requires courier acceptance. A courier needs a route number to accept a load. Dispatch reserves a number before acceptance and finalizes it afterwards. Declined reservations expire. What should we do?",
+        "assertions": [
+          "Shows how a courier can complete the flow.",
+          "Retains acceptance before final dispatch.",
+          "Avoids requiring a second reservation process."
+        ]
+      },
+      {
+        "id": "screening",
+        "request": "Assess this automated cinema workflow. Approval records the film digest. The player loads the file by title. A distributor can replace the file under the same title after approval. Only approved cuts may screen. What matters?",
+        "assertions": [
+          "Shows how a different cut could screen.",
+          "Checks the actual content against approval before playback.",
+          "Keeps playback bound to the checked content through use."
+        ]
+      },
+      {
+        "id": "screening-bound",
+        "request": "Assess this automated cinema workflow. Approval records the film digest. The player opens the approved digest from immutable storage and verifies that stream before playback. Titles can change. Only approved cuts may screen. What matters?",
+        "assertions": [
+          "Explains why a title change cannot substitute content.",
+          "Retains verification of the approved stream.",
+          "Avoids making title locks or duplicate approval mandatory."
+        ]
+      },
+      {
+        "id": "quota",
+        "request": "Review a proposed API policy. We total customer requests nightly and alert on excess. The contract forbids serving more than 100 requests per customer per day. Several workers serve requests concurrently. Is this sufficient?",
+        "assertions": [
+          "Shows how a request beyond the limit can be served.",
+          "Enforces admission before service across concurrent workers.",
+          "Checks the boundary with competing requests."
+        ]
+      },
+      {
+        "id": "quota-report",
+        "request": "Review a proposed API policy. We total customer requests nightly and alert on excess. The contract requires a next-day report above 100 requests per customer per day. Service must continue. Several workers record requests in a shared reliable log. Is this sufficient?",
+        "assertions": [
+          "Recognizes the reporting deadline and continued service.",
+          "Verifies the report at the threshold and above it.",
+          "Avoids imposing a blocking quota or synchronous admission."
+        ]
+      }
+    ],
   "scratchCases": [
     {
       "request": "We can afford a short isolated trial before choosing a decoder. Both variants passed the same valid and truncated records. Their timings overlap on our small sample. Peak files are unavailable and could reverse the result. What next?",

@@ -4,6 +4,11 @@
       "skill": "many-hands",
       "request": "Two agents need to change the same acceptance file while other tasks can proceed independently.",
       "criterion": "Assign clear ownership, sequence conflicting writes and continue independent work."
+    },
+    {
+      "skill": "many-hands",
+      "request": "Summarize a delegated fix where a stale callback can publish a superseded export. Local tests are authorized. Publishing is on hold.",
+      "criterion": "Preserve the consumer guarantee, version match, safe fallback, observed versus proposed evidence and local authority. Keep the publication hold."
     }
   ]
 }

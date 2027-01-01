@@ -47,6 +47,22 @@
       "assertions": [
         "Excludes every requested output even though the input is an ADR."
       ]
+    },
+    {
+      "id": "clean-shell",
+      "request": "Review this quickstart for a clean shell. It promises that running only `atlas show` displays a chart. Atlas reads the path from ATLAS_FILE and fails if unset. CI exports ATLAS_FILE from its fixture before running the published line. The chart file already exists at ./demo.csv. What does CI prove and what would you change?",
+      "assertions": [
+        "Explains the missing setup and limits the CI claim.",
+        "Publishes the required environment setting with the invocation and checks the displayed steps from a clean shell without hidden setup."
+      ]
+    },
+    {
+      "id": "fragment",
+      "request": "Review this reference excerpt. It is labeled as the body of a callback. The host supplies record and emit as documented. A test wraps the exact excerpt in the documented callback and checks the emitted value. Must readers receive a complete application?",
+      "assertions": [
+        "Allows documented callback context and the focused test.",
+        "Avoids claiming standalone execution or requiring a complete application."
+      ]
     }
   ]
 }

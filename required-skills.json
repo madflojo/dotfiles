@@ -52,7 +52,7 @@
     "anthropics/skills": [
       "frontend-design"
     ],
-    "zarazhangrui/frontend-slides": [
+    "./skills": [
       "frontend-slides"
     ],
     "madflojo/go-style-agent-skill": [

@@ -1,20 +1,28 @@
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { skillNames } from './files.mjs';
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
-test('required skills cover every package once and keep trials optional', () => {
+test('the suite lists every local package once and keeps trials optional', () => {
   const suite = read('required-skills.json');
   const local = skillNames();
-  assert.deepEqual(suite.required['./skills'].toSorted(), local);
+  const listedLocal = Object.values(suite).flatMap(group => group['./skills'] ?? []);
+  assert.deepEqual(listedLocal.toSorted(), local);
+  assert(suite.onDemand['./skills'].includes('frontend-slides'));
   assert.deepEqual(suite.required['juliusbrussee/caveman'], ['caveman']);
   const names = Object.values(suite).flatMap(group => Object.values(group).flat());
   assert.equal(new Set(names).size, names.length);
   for (const name of names) assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(Object.values(suite.compare).flat().length, 6);
+});
+
+test('Frontend Slides exposes one standalone skill entrypoint', () => {
+  const files = readdirSync('skills/frontend-slides', { recursive: true });
+  assert.deepEqual(files.filter(file => basename(file) === 'SKILL.md'), ['SKILL.md']);
 });
 
 test('every required skill has a representative evaluation case', () => {

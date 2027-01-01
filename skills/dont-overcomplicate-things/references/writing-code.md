@@ -115,6 +115,15 @@ and observe its effect. If a defect escaped, look for a missing input,
 action, ordering or observation. A generator that never deletes a record
 cannot expose a stale lookup after deletion. More runs will not help.
 
+Match the scope of the check to the promise. Test each format when each
+must work. An overall success rate can hide a broken format. Measure
+total throughput on a representative mix when the target covers the
+whole workload.
+
+Keep fixture setup from repairing the behavior under test. Pass unsorted
+records when the reader promises to handle them. If sorting belongs to
+the caller, verify that handoff and test the reader with its defined input.
+
 Suppose deleting a scheduled task should let a running callback finish
 without scheduling another run. An empty registry alone would miss a timer
 that the scheduler rearms after the callback returns.

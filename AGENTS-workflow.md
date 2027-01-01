@@ -4,6 +4,7 @@
 
 - [Environment and isolation](#environment-and-isolation)
 - [Local checkpoints](#local-checkpoints)
+- [Engineering handoffs](#engineering-handoffs)
 - [Build sequence](#build-sequence)
   - [Shape and plan](#shape-and-plan)
   - [Build and verify](#build-and-verify)
@@ -78,6 +79,30 @@ publication still requires user authorization.
   untracked files for task work that was missed. Report the checkpoint hash and
   any remaining exposure. Checkpoint authorization does not authorize pushes,
   PRs, merges, or publication.
+
+## Engineering handoffs
+
+Keep routine handoffs brief. Apply this section to consequential work
+when delegation is already authorized.
+
+When assigning or summarizing consequential engineering work, state what
+callers or users must still be able to rely on. When assigning work, ask the owner
+to pass on the details that affect the decision. Preserve those details in
+each handoff and the final summary.
+
+- Explain how the change could fail, what must match and what to do if
+  the preferred path fails or is unavailable.
+- Give the decisive check. Distinguish a proposed check and expected result
+  from what actually ran and what it showed. A suggested test does not
+  establish a new requirement.
+- Keep unresolved risks visible. State which action is authorized and
+  exactly what still needs approval. Preserve existing holds and approvals.
+  Continue independent work within scope.
+
+For example, if a payment confirmation can arrive after an invoice changes,
+matching the invoice ID alone could settle the wrong amount. Keep the invoice
+open unless the confirmation matches the approved revision. A proposed check
+could replay an older confirmation and verify that the invoice stays open.
 
 ## Build sequence
 

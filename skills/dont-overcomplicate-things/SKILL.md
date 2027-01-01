@@ -6,7 +6,8 @@ description: >-
   test change that involves engineering judgment, including small fixes,
   refactoring and new features. Use when choosing tools, dependencies or
   operational practices, investigating a proposed fix or asking “Do we need
-  this?” Skip factual lookups, translation and purely mechanical edits with
+  this?” Also use when assessing an engineering proposal, workflow or
+  policy. Skip factual lookups, translation and purely mechanical edits with
   no engineering choice. This skill does not conduct independent reviews.
 license: Apache-2.0
 ---
@@ -28,6 +29,11 @@ references that match the decision as it comes up.
 - Changing code or tests? Use [Write it right](references/write-it-right.md).
 - Deciding where work belongs or what a simplification must preserve?
   Compare the [code examples](references/code-examples.md).
+
+For proposal or workflow review, trace an ordinary request through each
+handoff. Check whether the next step can act using the evidence and
+permissions it receives. Change one fact that matters and look for lost
+protections or stranded work. Use the required independent review process.
 
 ## Six principles
 

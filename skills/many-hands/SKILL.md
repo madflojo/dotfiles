@@ -16,7 +16,10 @@ isolation and lifecycle controls. This skill grants no delegation authority.
    Tell every writer who else is active and preserve their changes.
 2. Give each worker the smallest useful context, relevant project rules,
    acceptance example and authority limits. Include the failure path for
-   consequential work. Keep routine handoffs short.
+   consequential work. Keep routine handoffs short. When shared Engineering
+   handoffs guidance is available, follow it for consequential assignments
+   and summaries. Pass through existing approvals and holds and retain
+   the consumer guarantee and decisive evidence.
 3. Review the integrated change at the required depth. Give independent
    reviewers the same revision and evidence without other verdicts.
    Keep public claims and operating risks with qualified reviewers.

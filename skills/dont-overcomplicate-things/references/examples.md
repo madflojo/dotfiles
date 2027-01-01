@@ -1,5 +1,16 @@
 # How much should we build?
 
+## Contents
+
+- [Follow the consumer](#follow-the-consumer)
+- [Put a boundary where it helps](#put-a-boundary-where-it-helps)
+- [Prefer a familiar tool when it fits](#prefer-a-familiar-tool-when-it-fits)
+- [Test the deciding difference](#test-the-deciding-difference)
+- [Add a capability only when the outcome requires it](#add-a-capability-only-when-the-outcome-requires-it)
+- [Decide whether to add a control](#decide-whether-to-add-a-control)
+- [Keep independent evidence through final use](#keep-independent-evidence-through-final-use)
+- [Make the migration easier to follow](#make-the-migration-easier-to-follow)
+
 ## Follow the consumer
 
 Suppose a registration form needs an email address. A general validator for
@@ -88,12 +99,29 @@ violates the price guarantee even if it is faster.
 
 ## Decide whether to add a control
 
+Trace one legitimate request with the actual tools and permissions before
+making a control mandatory. A storage API may expose a version on reads
+without allowing conditional deletes. An audit can detect the wrong
+deletion after the fact. If prevention is required, use a conditional
+operation or pause the affected deletion while retaining other work.
+
 An optional metrics exporter can exhaust memory. If a restart safely
 resumes a batch, a runtime switch may cost more to support than it saves.
 If a restart drops active sessions, disabling just the exporter could
 keep customers connected. Compare the time to recover with each option.
 Ask the user to approve the switch and its ongoing testing and support
 costs before adding it. Keep essential audit records intact either way.
+
+## Keep independent evidence through final use
+
+A backup dashboard can compare completed jobs with the independent backup
+plan. Deriving both lists from job history hides a skipped job. Test by
+omitting one expected job from the results.
+
+A successful restore drill applies to the snapshot tested. If a backup
+can be replaced under the same name, use an immutable identifier and
+check it when the team actually selects the backup. A record of an earlier
+check can support that choice only if it identifies the same material.
 
 ## Make the migration easier to follow
 
