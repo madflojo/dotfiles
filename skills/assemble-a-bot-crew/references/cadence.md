@@ -1,9 +1,10 @@
 # Let idle specialists sleep
 
-The crew chief owns coverage. Default every recurring schedule to bounded
-exponential backoff on quiet runs. Record owner, trigger, detection cap,
-deadline and authority to adjust that specific timer. Leave fixed promises
-and unrelated schedules alone. A Git grant does not cover scheduling.
+The crew chief owns coverage. For adaptive recurring checks, default to
+5 minutes initially and a 24-hour cap unless an explicit policy applies.
+Record owner, trigger, detection cap, deadline and authority to adjust that
+specific timer. Preserve fixed promises and unrelated schedules. A Git grant
+does not cover scheduling.
 
 | Work | When the backlog clears |
 | --- | --- |
@@ -46,9 +47,10 @@ Use the earliest outstanding obligation across all work served by the timer.
 ## Apply the result before the agent wakes
 
 Use the [fallback template](../assets/recurring/schedules.template.json).
-For a PR watch at 20 minutes, quiet intervals become 40, 80, 160 and then
-240 minutes. A missed event could leave a PR unseen for four hours.
-Choose a smaller cap if that delay would break the service promise.
+At the default, quiet checks extend the initial 5-minute delay to 10,
+20, 40 minutes and so on, up to 24 hours. Choose a shorter cap when the
+service promise requires faster detection. For example, an explicit
+20-minute start and 4-hour cap yields 40, 80, 160 and then 240 minutes.
 
 Where the scheduler supports it, use its native backoff or consult the
 [optional Node helper](../scripts/next-read.mjs) in a deterministic dispatcher

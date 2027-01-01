@@ -14,8 +14,8 @@
       "cadence": "<set activeMinutes and maxMinutes for this job, specify fixed deadlines and time zone>",
       "promptFile": "schedules/run.md",
       "policy": {
-        "activeMinutes": 20,
-        "maxMinutes": 240,
+        "activeMinutes": 5,
+        "maxMinutes": 1440,
         "idle": "poll"
       }
     },
@@ -25,8 +25,8 @@
       "condition": "Check assigned PRs when no verified event covered the due read.",
       "promptFile": "schedules/watch.md",
       "policy": {
-        "activeMinutes": 20,
-        "maxMinutes": 240,
+        "activeMinutes": 5,
+        "maxMinutes": 1440,
         "idle": "poll"
       }
     }

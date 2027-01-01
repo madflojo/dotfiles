@@ -37,7 +37,7 @@ needs no polling timer. A design file alone will never wake a session.
 
 The PR watch is an optional example. Keep the matching
 [watch prompt](../assets/recurring/schedules/watch.md) only when needed.
-Default every schedule to [bounded exponential backoff](cadence.md).
+For adaptive checks, use the [default backoff policy](cadence.md).
 Honor fixed commitments. Cap delays at the agreed detection limit.
 
 See the [inert example](../assets/recurring/schedules.json) and its
@@ -49,7 +49,8 @@ credentials and approval records private. Verify an existing trigger and
 owner before proposing another wake for the same work.
 
 For a due unchanged manual blocker, reuse the Session Nudge pattern
-adapted to the assignment's evidence and budget. Use native events first.
+adapted to the assignment's evidence and budget. This source-specific
+policy overrides the general default. Use native events first.
 Where the authorized owner needs a read-only fallback, back off from two
 hours to four, eight and sixteen, with a cap at 24 hours. Relevant verified
 feedback resets the interval and can bring the next inspection forward.

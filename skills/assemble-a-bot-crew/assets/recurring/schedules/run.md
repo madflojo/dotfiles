@@ -10,6 +10,8 @@
 Check due window, ownership, eligibility and the latest keyed disposition
 using the approved crew operating guide before performing work.
 
-Default to bounded exponential backoff. After a complete quiet run, double
-the delay to the agreed cap. Reset on meaningful change. Honor fixed due
-times. Treat incomplete reads as failures. Verify actual timer changes.
+Use the approved polling policy. For adaptive checks, the default starts
+at 5 minutes and caps at 24 hours. Double the delay after a complete quiet
+run and reset to the starting interval on meaningful change. Honor fixed
+due times. Treat incomplete reads as failures. Verify any authorized timer
+change.
