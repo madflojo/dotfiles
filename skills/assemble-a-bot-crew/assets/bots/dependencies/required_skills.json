@@ -1,0 +1,9 @@
+{
+  "required": {},
+  "onDemand": {
+    "../../../..": [
+      "review-this",
+      "work-follow-up"
+    ]
+  }
+}

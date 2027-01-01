@@ -322,6 +322,14 @@ scoped to the projects that require them.
 
 ## External writes
 
+- Default adaptive recurring checks to 5 minutes initially and 24 hours
+  maximum. Double the delay after each complete quiet run and reset to the
+  starting interval on meaningful change. Follow any explicit polling
+  policy, fixed deliveries, and earlier deadlines. Handle failed reads
+  separately. Prefer delaying the wake itself. Obtain authority before
+  creating or changing schedules, and verify scheduler changes before
+  claiming savings.
+
 - For created or explicitly adopted work that needs continued follow-up, use
   `work-follow-up` when available and record a finite objective, canonical item,
   origin, accountable owner, per-action authority, next check, and stopping

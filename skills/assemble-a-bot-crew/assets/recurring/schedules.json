@@ -1,0 +1,24 @@
+{
+  "purpose": "design example",
+  "role": "evidence-monitor",
+  "triggers": [
+    {
+      "key": "relevant-feedback",
+      "kind": "event",
+      "event": "relevant feedback on assigned evidence",
+      "prompt": "Verify the source and assignment, then reconcile the changed evidence once."
+    },
+    {
+      "key": "pending-evidence",
+      "kind": "fallback",
+      "condition": "An assigned manual blocker is due and no relevant event covered it.",
+      "promptFile": "schedules/inspect-pending.md",
+      "backoffHours": {
+        "initial": 2,
+        "multiplier": 2,
+        "maximum": 24
+      },
+      "resetOn": "Relevant verified feedback changes the blocker."
+    }
+  ]
+}

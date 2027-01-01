@@ -1,0 +1,9 @@
+{
+  "required": {},
+  "onDemand": {
+    "../../../..": [
+      "learn-this-project",
+      "validate-with-code"
+    ]
+  }
+}

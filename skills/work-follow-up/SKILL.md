@@ -71,9 +71,13 @@ status below.
 
 ## Poll, report, and stop
 
-Use the existing owner's polling policy and next-check time; do not change the
-schedule implicitly. With no policy, propose a bounded interval and end this
-pass without claiming another run will occur. Batch shared dependency reads.
+Use the existing owner's polling policy and next-check time. When no
+policy is set, propose an initial 5-minute interval with a 24-hour cap.
+Double the delay after each complete quiet read and reset to the starting
+interval on meaningful change. Honor fixed deliveries and earlier deadlines.
+Treat failed reads separately. Confirm scheduling authority before creating
+or changing a timer. Report future follow-up as pending until a wake is
+verified. Batch shared dependency reads.
 Cache by canonical item and separate code, check, review, and comment markers.
 Refresh due feedback even when code is unchanged. Defer access failures with a
 named retry or human action; do not discard them or mark them complete.

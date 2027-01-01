@@ -1,0 +1,34 @@
+{
+  "role": "<stable-role-id>",
+  "enabled": false,
+  "triggers": [
+    {
+      "key": "<unique-event-key>",
+      "kind": "event",
+      "event": "<trusted source and condition>",
+      "prompt": "<verify sender, reconcile key, act within grant and return evidence>"
+    },
+    {
+      "key": "<unique-time-key>",
+      "kind": "scheduled",
+      "cadence": "<set activeMinutes and maxMinutes for this job, specify fixed deadlines and time zone>",
+      "promptFile": "schedules/run.md",
+      "policy": {
+        "activeMinutes": 5,
+        "maxMinutes": 1440,
+        "idle": "poll"
+      }
+    },
+    {
+      "key": "pr-watch",
+      "kind": "fallback",
+      "condition": "Check assigned PRs when no verified event covered the due read.",
+      "promptFile": "schedules/watch.md",
+      "policy": {
+        "activeMinutes": 5,
+        "maxMinutes": 1440,
+        "idle": "poll"
+      }
+    }
+  ]
+}

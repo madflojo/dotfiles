@@ -1,0 +1,13 @@
+{
+  "required": {
+    "../../../..": [
+      "review-this"
+    ]
+  },
+  "onDemand": {
+    "../../../..": [
+      "engineering-tribunal",
+      "behavioral-testing"
+    ]
+  }
+}

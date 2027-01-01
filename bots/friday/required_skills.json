@@ -1,0 +1,14 @@
+{
+  "required": {},
+  "onDemand": {
+    "../../skills": [
+      "assemble-a-bot-crew",
+      "many-hands",
+      "once-bitten",
+      "work-follow-up",
+      "say-it-plainly",
+      "learn-this-project",
+      "engineering-decision"
+    ]
+  }
+}

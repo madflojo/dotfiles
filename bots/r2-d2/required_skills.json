@@ -1,0 +1,8 @@
+{
+  "required": {
+    "../../skills": ["work-follow-up"]
+  },
+  "onDemand": {
+    "../../skills": ["once-bitten"]
+  }
+}

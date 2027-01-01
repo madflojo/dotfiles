@@ -54,6 +54,7 @@
       "frontend-design"
     ],
     "./skills": [
+      "assemble-a-bot-crew",
       "deck-it-out"
     ],
     "madflojo/go-style-agent-skill": [
